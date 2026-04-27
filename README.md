@@ -49,18 +49,6 @@ Cada role possui 7 módulos:
 - ✅ **Check Out**
 - ✅ **Finance//Contabilità**
 
-## 🎯 Como Usar
-
-### 1. Abrir o Site
-```bash
-# Opção 1: Duplo clique no arquivo
-index.html
-
-# Opção 2: Usar um servidor local
-npm install -g http-server
-http-server
-# Acesse: http://localhost:8080
-```
 
 ### 2. Navegação
 1. **Selecione seu cargo** - Clique em um dos 5 cards de role
@@ -93,11 +81,6 @@ Onboarding ADC group - beta/
 └── node_modules/           ✅ Bibliotecas instaladas
 ```
 
-## 🔐 Credenciais Gmail (quando necessário)
-```
-Email: hradcohub@gmail.com
-Senha: Hubadco2025!
-```
 
 ## 📱 Compatibilidade
 
