@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onboarding ADC Group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue-dark: #0D3B6E;
+      --blue-mid: #1565C0;
+      --blue-light: #1E88E5;
+      --blue-pale: #E3F2FD;
+      --blue-glow: rgba(21,101,192,0.12);
+      --accent: #00ACC1;
+      --accent-light: #E0F7FA;
+      --surface: #FFFFFF;
+      --bg: #F4F7FC;
+      --bg-card: #FFFFFF;
+      --text-primary: #0D1B2A;
+      --text-secondary: #4A5568;
+      --text-muted: #8A9BB0;
+      --border: rgba(13,59,110,0.10);
+      --border-strong: rgba(13,59,110,0.22);
+      --shadow-sm: 0 2px 8px rgba(13,59,110,0.07);
+      --shadow-md: 0 6px 24px rgba(13,59,110,0.10);
+      --shadow-lg: 0 16px 48px rgba(13,59,110,0.14);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(160deg, #0D3B6E 0%, #1565C0 55%, #0097A7 100%);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+      pointer-events: none;
+    }
+
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -120px; left: -60px;
+      width: 340px; height: 340px;
+      border-radius: 50%;
+      background: rgba(0,172,193,0.12);
+      pointer-events: none;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 52px 40px 48px;
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo-wrap {
+      background: rgba(255, 255, 255, 0);
+      border: none;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .logo-wrap img {
+      max-height: 64px;
+      max-width: 220px;
+      display: block;
+      filter: brightness(0) invert(1);
+    }
+
+    .header-text { flex: 1; }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0,172,193,0.25);
+      border: 1px solid rgba(0,172,193,0.5);
+      color: #B2EBF2;
+      font-size: 0.75em;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 100px;
+      margin-bottom: 14px;
+    }
+
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9em, 4vw, 2.8em);
+      font-weight: 700;
+      color: white;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+
+    .header-sub {
+      color: rgba(255,255,255,0.72);
+      font-size: 1.05em;
+      font-weight: 300;
+      letter-spacing: 0.2px;
+    }
+
+    .header-stats {
+      display: flex;
+      gap: 28px;
+      margin-top: 28px;
+    }
+
+    .stat {
+      text-align: left;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8em;
+      font-weight: 700;
+      color: white;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.78em;
+      color: rgba(255,255,255,0.58);
+      font-weight: 400;
+      margin-top: 3px;
+      letter-spacing: 0.3px;
+    }
+
+    .stat-divider {
+      width: 1px;
+      height: 44px;
+      background: rgba(255,255,255,0.18);
+    }
+
+    /* ── MAIN LAYOUT ── */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 48px 40px 80px;
+    }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .section-label {
+      font-size: 0.72em;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── ROLE CARDS ── */
+    #roles {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 52px;
+    }
+
+    .role-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 22px;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(.4,0,.2,1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .role-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue-mid), var(--accent));
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .role-card:hover, .role-card.active {
+      border-color: var(--blue-mid);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-4px);
+    }
+
+    .role-card:hover::before, .role-card.active::before {
+      opacity: 1;
+    }
+
+    .role-card.active {
+      background: linear-gradient(135deg, #EBF4FF 0%, #F0FDFF 100%);
+    }
+
+    .role-icon {
+      width: 46px; height: 46px;
+      border-radius: var(--radius-sm);
+      background: var(--blue-pale);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4em;
+      margin-bottom: 14px;
+      transition: background 0.25s;
+    }
+
+    .role-card:hover .role-icon, .role-card.active .role-icon {
+      background: linear-gradient(135deg, var(--blue-mid), var(--accent));
+    }
+
+    .role-card:hover .role-icon span, .role-card.active .role-icon span {
+      filter: brightness(0) invert(1);
+    }
+
+    .role-name {
+      font-size: 0.97em;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .role-count {
+      font-size: 0.78em;
+      color: var(--text-muted);
+      margin-top: 5px;
+      font-weight: 400;
+    }
+
+    /* ── WELCOME ── */
+    .welcome-message {
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .welcome-icon {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue-pale), var(--accent-light));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2em;
+      margin: 0 auto 24px;
+      border: 2px solid var(--border);
+    }
+
+    .welcome-message h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2em;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .welcome-message p {
+      font-size: 1.05em;
+      color: var(--text-secondary);
+      font-weight: 300;
+    }
+
+    /* ── ROLE DETAIL ── */
+    .role-header {
+      margin-bottom: 36px;
+    }
+
+    .role-header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .role-title-block h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2em;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .role-subtitle {
+      font-size: 0.9em;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .role-progress-pill {
+      background: var(--blue-pale);
+      border: 1.5px solid rgba(21,101,192,0.2);
+      border-radius: 100px;
+      padding: 8px 18px;
+      font-size: 0.83em;
+      font-weight: 600;
+      color: var(--blue-mid);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .progress-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse-dot 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.7); }
+    }
+
+    .role-divider {
+      height: 1px;
+      background: linear-gradient(90deg, var(--border-strong), transparent);
+      margin-top: 20px;
+    }
+
+    /* ── MODULE CARD ── */
+    .module {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 20px;
+      overflow: hidden;
+      transition: box-shadow 0.25s;
+      animation: fadeSlide 0.35s ease both;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .module:hover { box-shadow: var(--shadow-md); }
+
+    .module-head {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(90deg, rgba(21,101,192,0.03) 0%, transparent 100%);
+    }
+
+    .module-number {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue-mid), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95em;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(21,101,192,0.3);
+    }
+
+    .module-title-wrap { flex: 1; }
+
+    .module-label {
+      font-size: 0.68em;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .module h3 {
+      font-size: 1.02em;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .module-body {
+      padding: 20px 28px 24px;
+    }
+
+    .resource-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    /* ── RESOURCE BUTTONS ── */
+    .res-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      cursor: pointer;
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.83em;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .res-btn:hover {
+      background: var(--blue-pale);
+      border-color: var(--blue-mid);
+      color: var(--blue-mid);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--blue-glow);
+    }
+
+    .res-btn.type-video { --clr: #D81B60; --bg-clr: #FCE4EC; }
+    .res-btn.type-flashcards { --clr: #6A1FC2; --bg-clr: #EDE7F6; }
+    .res-btn.type-quiz { --clr: #E65100; --bg-clr: #FBE9E7; }
+    .res-btn.type-chat { --clr: #00796B; --bg-clr: #E0F2F1; }
+    .res-btn.type-meeting { --clr: #1565C0; --bg-clr: #E3F2FD; }
+
+    .res-btn:hover.type-video { background: var(--bg-clr); border-color: var(--clr); color: var(--clr); box-shadow: 0 4px 12px rgba(216,27,96,0.12); }
+    .res-btn:hover.type-flashcards { background: var(--bg-clr); border-color: var(--clr); color: var(--clr); box-shadow: 0 4px 12px rgba(106,31,194,0.12); }
+    .res-btn:hover.type-quiz { background: var(--bg-clr); border-color: var(--clr); color: var(--clr); box-shadow: 0 4px 12px rgba(230,81,0,0.12); }
+    .res-btn:hover.type-chat { background: var(--bg-clr); border-color: var(--clr); color: var(--clr); box-shadow: 0 4px 12px rgba(0,121,107,0.12); }
+    .res-btn:hover.type-meeting { background: var(--bg-clr); border-color: var(--clr); color: var(--clr); box-shadow: 0 4px 12px rgba(21,101,192,0.12); }
+
+    .res-icon {
+      font-size: 1.05em;
+      line-height: 1;
+    }
+
+    .upload-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: linear-gradient(135deg, var(--blue-mid) 0%, var(--accent) 100%);
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.83em;
+      font-weight: 600;
+      color: white;
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 10px rgba(21,101,192,0.25);
+    }
+
+    .upload-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(21,101,192,0.35);
+    }
+
+    /* ── MODAL ── */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10,25,47,0.55);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeBg 0.25s ease;
+    }
+
+    @keyframes fadeBg {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      width: 90%;
+      max-width: 500px;
+      padding: 44px;
+      box-shadow: 0 32px 80px rgba(10,25,47,0.35);
+      animation: slideModal 0.3s cubic-bezier(.4,0,.2,1);
+      position: relative;
+    }
+
+    @keyframes slideModal {
+      from { opacity: 0; transform: translateY(30px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px; right: 18px;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted);
+      font-size: 1.1em;
+      transition: all 0.2s;
+    }
+
+    .modal-close:hover {
+      background: #FEE;
+      color: #C62828;
+    }
+
+    .modal-icon {
+      width: 56px; height: 56px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--blue-pale), var(--accent-light));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6em;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .modal-box h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4em;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .modal-desc {
+      font-size: 0.88em;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .form-field {
+      margin-bottom: 18px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.83em;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 7px;
+      letter-spacing: 0.2px;
+    }
+
+    .form-field input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.93em;
+      color: var(--text-primary);
+      background: var(--bg);
+      transition: all 0.2s;
+      outline: none;
+    }
+
+    .form-field input:focus {
+      border-color: var(--blue-mid);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(21,101,192,0.1);
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--blue-mid), var(--accent));
+      color: white;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 14px rgba(21,101,192,0.3);
+      margin-top: 6px;
+    }
+
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(21,101,192,0.4);
+    }
+
+    .form-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .form-note {
+      margin-top: 14px;
+      padding: 11px 14px;
+      background: var(--accent-light);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.82em;
+      color: #006064;
+      font-weight: 500;
+      line-height: 1.55;
+    }
+
+    .cred-box {
+      margin-top: 20px;
+      background: #F8F9FF;
+      border: 1.5px solid rgba(21,101,192,0.2);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .cred-title {
+      font-size: 0.72em;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--blue-mid);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cred-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cred-row:last-child { border-bottom: none; }
+
+    .cred-label {
+      font-size: 0.78em;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .cred-value {
+      font-size: 0.85em;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .copy-btn {
+      background: none;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 0.75em;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--blue-pale);
+      color: var(--blue-mid);
+      border-color: var(--blue-mid);
+    }
+
+    .drive-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px;
+      margin-top: 20px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #1B5E20, #2E7D32);
+      color: white;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 14px rgba(27,94,32,0.3);
+      text-decoration: none;
+    }
+
+    .drive-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(27,94,32,0.4);
+    }
+
+    /* ── CRED BUTTON IN HEADER ── */
+    .cred-header-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 100px;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(8px);
+      color: white;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      letter-spacing: 0.2px;
+    }
+
+    .cred-header-btn:hover {
+      background: rgba(255,255,255,0.22);
+      border-color: rgba(255,255,255,0.6);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+
+    .cred-header-btn .key-icon {
+      font-size: 1em;
+    }
+
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    /* ── CRED MODAL ── */
+    .cred-modal-box {
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      width: 90%;
+      max-width: 420px;
+      padding: 40px 36px 36px;
+      box-shadow: 0 32px 80px rgba(10,25,47,0.35);
+      animation: slideModal 0.3s cubic-bezier(.4,0,.2,1);
+      position: relative;
+    }
+
+    .cred-modal-box .modal-icon {
+      background: linear-gradient(135deg, #FFF8E1, #FFF3E0);
+      border-color: rgba(255,160,0,0.25);
+    }
+
+    .cred-modal-box h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35em;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .cred-modal-desc {
+      font-size: 0.85em;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .cred-item {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+
+    .cred-item-label {
+      font-size: 0.7em;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .cred-item-value-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cred-item-value {
+      font-size: 1em;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-all;
+      font-family: 'DM Sans', monospace;
+    }
+
+    .cred-copy-btn {
+      flex-shrink: 0;
+      background: white;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 5px 12px;
+      font-size: 0.78em;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.2s;
+    }
+
+    .cred-copy-btn:hover {
+      background: var(--blue-pale);
+      color: var(--blue-mid);
+      border-color: var(--blue-mid);
+    }
+
+    .cred-warning {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: #FFF8E1;
+      border-left: 3px solid #FFA000;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.8em;
+      color: #7a5800;
+      font-weight: 500;
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8em;
+      color: var(--text-muted);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .header-inner { flex-direction: column; align-items: flex-start; padding: 36px 24px 32px; gap: 20px; }
+      main { padding: 32px 20px 60px; }
+      .header-stats { gap: 18px; }
+      .stat-num { font-size: 1.4em; }
+      .module-head { padding: 18px 20px; }
+      .module-body { padding: 16px 20px 20px; }
+      .modal-box { padding: 32px 24px; }
+      .role-header-top { flex-direction: column; }
+      #roles { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <img src="logo.png" alt="Advanced Dental Center" />
+    </div>
+    <div class="header-text">
+      <div class="header-top-row">
+        <div class="header-badge">
+          <span>●</span> Programma di Formazione
+        </div>
+        <button class="cred-header-btn" onclick="openCredModal()">
+          <span class="key-icon">🔑</span> Credenziali di Accesso
+        </button>
+      </div>
+      <h1>Onboarding<br>ADC Group</h1>
+      <p class="header-sub">Percorso di formazione per funzione aziendale</p>
+      <div class="header-stats">
+        <div class="stat">
+          <div class="stat-num">5</div>
+          <div class="stat-label">Funzioni</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-num">30+</div>
+          <div class="stat-label">Moduli</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Digitale</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Modal Credenziali -->
+<div id="credModal" class="modal-backdrop">
+  <div class="cred-modal-box">
+    <button class="modal-close" onclick="document.getElementById('credModal').classList.remove('open')">✕</button>
+    <div class="modal-icon">🔑</div>
+    <h2>Credenziali di Accesso</h2>
+    <p class="cred-modal-desc">Utilizza queste credenziali per accedere a tutti i video, quiz e materiali del percorso di formazione.</p>
+
+    <div class="cred-item">
+      <div class="cred-item-label">📧 Email</div>
+      <div class="cred-item-value-row">
+        <span class="cred-item-value">hradcohub@gmail.com</span>
+        <button class="cred-copy-btn" onclick="copyText('hradcohub@gmail.com', this)">Copia</button>
+      </div>
+    </div>
+
+    <div class="cred-item">
+      <div class="cred-item-label">🔒 Password</div>
+      <div class="cred-item-value-row">
+        <span class="cred-item-value">Hubadco2025!</span>
+        <button class="cred-copy-btn" onclick="copyText('Hubadco2025!', this)">Copia</button>
+      </div>
+    </div>
+
+    <div class="cred-warning">
+      ⚠️ Queste credenziali sono riservate al personale ADC Group. Non condividerle con persone esterne all'azienda.
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="section-title">
+    <span class="section-label">Seleziona la tua funzione</span>
+    <div class="section-line"></div>
+  </div>
+
+  <section id="roles"></section>
+
+  <section id="content">
+    <div class="welcome-message">
+      <div class="welcome-icon">🎯</div>
+      <h2>Benvenuto in ADC Group</h2>
+      <p>Seleziona la tua funzione in alto per iniziare il percorso di formazione</p>
+    </div>
+  </section>
+</main>
+
+<!-- Modal Carica Risultato -->
+<div id="uploadModal" class="modal-backdrop">
+  <div class="modal-box">
+    <button class="modal-close" id="modalCloseBtn">✕</button>
+    <div class="modal-icon">📤</div>
+    <h2>Carica Risultato Quiz</h2>
+
+    <div class="form-note" style="margin-top:0; margin-bottom:20px;">
+      <strong>⚠️ Importante — caricare i risultati dei quiz</strong><br><br>
+      <strong>Come caricare?</strong><br>
+      Al termine del quiz, acquisire uno screenshot dell'intero schermo e salvarlo con il seguente formato: <em>Nome Cognome + numero del quiz svolto</em>. Successivamente, caricare il file cliccando sulla cartella sottostante.
+    </div>
+
+    <div class="cred-box">
+      <div class="cred-title">🔑 Credenziali Google Drive</div>
+      <div class="cred-row">
+        <span class="cred-label">Email</span>
+        <span class="cred-value">
+          hradcohub@gmail.com
+          <button class="copy-btn" onclick="copyText('hradcohub@gmail.com', this)">Copia</button>
+        </span>
+      </div>
+      <div class="cred-row">
+        <span class="cred-label">Password</span>
+        <span class="cred-value">
+          Hubadco2025!
+          <button class="copy-btn" onclick="copyText('Hubadco2025!', this)">Copia</button>
+        </span>
+      </div>
+    </div>
+
+    <button class="drive-btn" id="openDriveBtn" onclick="openDrive()">
+      <svg width="20" height="20" viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>
+      Apri Cartella Google Drive
+    </button>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 ADC Group · Advanced Dental Center · Portale di Onboarding Interno</p>
+</footer>
+
+<script src="data.js"></script>
+<script>
+  const rolesContainer = document.getElementById("roles");
+  const contentContainer = document.getElementById("content");
+  const modal = document.getElementById("uploadModal");
+  const closeBtn = document.getElementById("modalCloseBtn");
+
+  let currentFolderId = '';
+
+  const roleIcons = {
+    "Back Office": "🗂️",
+    "Centralino": "📞",
+    "Check In": "✅",
+    "Check Out": "🚪",
+    "Finance / Amministrazione / Contabilità": "📊"
+  };
+
+  const typeConfig = {
+    video:      { icon: "▶", label: "Video",      cls: "type-video" },
+    flashcards: { icon: "📚", label: "Flashcard",  cls: "type-flashcards" },
+    quiz:       { icon: "📝", label: "Quiz",       cls: "type-quiz" },
+    chat:       { icon: "💬", label: "AI Chat",    cls: "type-chat" },
+    meeting:    { icon: "📞", label: "Riunione",   cls: "type-meeting" }
+  };
+
+  let activeCard = null;
+
+  roles.forEach((role, i) => {
+    const card = document.createElement("div");
+    card.className = "role-card";
+    card.innerHTML = `
+      <div class="role-icon"><span>${roleIcons[role.name] || "📋"}</span></div>
+      <div class="role-name">${role.name}</div>
+      <div class="role-count">${role.modules.length} moduli</div>
+    `;
+    card.onclick = () => {
+      if (activeCard) activeCard.classList.remove("active");
+      activeCard = card;
+      card.classList.add("active");
+      showRole(role);
+    };
+    rolesContainer.appendChild(card);
+  });
+
+  function showRole(role) {
+    let html = `
+      <div class="role-header">
+        <div class="role-header-top">
+          <div class="role-title-block">
+            <h2>${roleIcons[role.name] || "📋"} ${role.name}</h2>
+            <p class="role-subtitle">Seleziona le risorse di ogni modulo per continuare la tua formazione</p>
+          </div>
+          <div class="role-progress-pill">
+            <span class="progress-dot"></span>
+            ${role.modules.length} moduli disponibili
+          </div>
+        </div>
+        <div class="role-divider"></div>
+      </div>
+    `;
+
+    role.modules.forEach((m, idx) => {
+      let resourcesHTML = '<div class="resource-grid">';
+      if (m.items && m.items.length > 0) {
+        m.items.forEach(item => {
+          const cfg = typeConfig[item.type] || { icon: "🔗", label: item.type, cls: "" };
+          const label = item.label || cfg.label;
+          const shortLabel = label.length > 32 ? label.substring(0, 32) + "…" : label;
+          resourcesHTML += `<button type="button" class="res-btn ${cfg.cls}" onclick="window.open('${item.url}', '_blank')" title="${label}"><span class="res-icon">${cfg.icon}</span>${shortLabel}</button>`;
+        });
+      }
+      resourcesHTML += `<button type="button" class="upload-btn" onclick="openUploadModal('${role.uploadForm}')"><span>📤</span>Carica Risultato</button>`;
+      resourcesHTML += '</div>';
+
+      html += `
+        <div class="module" style="animation-delay:${idx * 0.05}s">
+          <div class="module-head">
+            <div class="module-number">${m.numero}</div>
+            <div class="module-title-wrap">
+              <div class="module-label">Modulo ${m.numero}</div>
+              <h3>${m.title}</h3>
+            </div>
+          </div>
+          <div class="module-body">${resourcesHTML}</div>
+        </div>`;
+    });
+
+    contentContainer.innerHTML = html;
+    contentContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function openUploadModal(folderId) {
+    currentFolderId = folderId;
+    modal.classList.add("open");
+  }
+
+  function openDrive() {
+    if (currentFolderId) window.open(currentFolderId, '_blank');
+    modal.classList.remove("open");
+  }
+
+  function copyText(text, btn) {
+    navigator.clipboard.writeText(text).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = '✓ Copiato';
+      btn.style.background = '#E8F5E9';
+      btn.style.color = '#2E7D32';
+      btn.style.borderColor = '#2E7D32';
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.style.background = '';
+        btn.style.color = '';
+        btn.style.borderColor = '';
+      }, 2000);
+    });
+  }
+
+  function openCredModal() {
+    document.getElementById('credModal').classList.add('open');
+  }
+
+  document.getElementById('credModal').onclick = (e) => {
+    if (e.target === document.getElementById('credModal')) document.getElementById('credModal').classList.remove('open');
+  };
+
+  closeBtn.onclick = () => modal.classList.remove("open");
+  modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("open"); };
+</script>
+
+</body>
+</html>
