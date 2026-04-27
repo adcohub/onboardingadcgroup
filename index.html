@@ -1118,12 +1118,12 @@
   }
 
 function openCredModal() {
-  const senha = prompt("Digite a senha para acessar as credenziali:");
+  const senha = prompt("Inserisci la password per accedere alle credenziali:");
 
   if (senha === "Hubadco2025!") {
     document.getElementById('credModal').classList.add('open');
   } else if (senha !== null) {
-    alert("Senha incorreta!");
+    alert("Password errata!");
   }
 }
   document.getElementById('credModal').onclick = (e) => {
