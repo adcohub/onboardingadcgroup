@@ -66,7 +66,11 @@ const roles = [
           { "type": "video", "label": "Video assicurazione", "url": "https://drive.google.com/drive/folders/1eBBSQjxTc1ENs-iRJ51zuVMTTwEmid14?usp=sharing" },
           { "type": "chat", "label": "Chat - AI ADC Group", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/preview" },
           { "type": "flashcards", "label": "Convenzioni - Flashcards", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/579c81b2-d860-4b89-95c8-c8d863500d1e" },
-          { "type": "quiz", "label": "Quiz 7 - Assicurazioni", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/7305188c-9a76-4d73-855e-e3b72f7a3100" }
+          { "type": "quiz", "label": "Quiz 7 - Assicurazioni", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/7305188c-9a76-4d73-855e-e3b72f7a3100" },
+          { "type": "video", "label": "Procedure FSI e Agende Contabili con Ilaria Rossoni - Parte 1", "url": "https://app.read.ai/analytics/meetings/01KQC03VJA67M1RPC5231N9XWG" },
+          { "type": "flashcards", "label": "Procedure FSI", "url": "https://notebooklm.google.com/notebook/deaf63de-42d8-4630-8aff-61279f060f0f/artifact/93ff7c2c-fcff-4350-8285-8ff900b13675?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_2&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_2_" },
+          { "type": "chat", "label": "Chat - AI ADC Group", "url": "https://notebooklm.google.com/notebook/deaf63de-42d8-4630-8aff-61279f060f0f/preview" },
+          { "type": "quiz", "label": "Quiz 8 - Procedure FSI", "url": "https://notebooklm.google.com/notebook/deaf63de-42d8-4630-8aff-61279f060f0f/artifact/bc91dbff-09ad-44a1-8acf-17375e125571?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_2&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_2_" }
         ]
       }
     ]
