@@ -491,6 +491,10 @@
     .type-pill.tp-chat .pill-dot { background: #00897B; }
     .type-pill.tp-meeting    { background: #E3F2FD; color: #1565C0; }
     .type-pill.tp-meeting .pill-dot { background: #1976D2; }
+    .type-pill.tp-doc        { background: #E8EAF6; color: #283593; }
+    .type-pill.tp-doc .pill-dot { background: #303F9F; }
+    .type-pill.tp-task       { background: #F1F8E9; color: #558B2F; }
+    .type-pill.tp-task .pill-dot { background: #689F38; }
 
     /* Name — center */
     .activity-name {
@@ -1126,6 +1130,185 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* ── PIANO FORMATIVO BUTTON ── */
+    .btn-piano-formativo {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: white;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85em;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-piano-formativo:hover {
+      border-color: var(--blue-mid);
+      color: var(--blue-mid);
+      background: var(--blue-pale);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ── PIANO FORMATIVO MODAL ── */
+    .piano-modal-box {
+      max-width: 760px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      padding: 36px 40px 32px;
+    }
+    .piano-modal-scroll {
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+      margin-top: 4px;
+    }
+    .piano-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      background: var(--bg);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .piano-progress-track {
+      flex: 1;
+      height: 7px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .piano-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue-mid), var(--accent));
+      border-radius: 99px;
+      transition: width 0.45s cubic-bezier(.4,0,.2,1);
+    }
+    .piano-progress-text {
+      font-size: 0.82em;
+      font-weight: 600;
+      color: var(--blue-mid);
+      white-space: nowrap;
+    }
+    .piano-day-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .piano-day-row.piano-day-done {
+      border-color: #A5D6A7;
+      background: rgba(46,125,50,0.04);
+    }
+    .piano-day-num {
+      font-size: 0.72em;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: var(--blue-mid);
+      background: var(--blue-pale);
+      padding: 5px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 2px;
+      min-width: 62px;
+      text-align: center;
+    }
+    .piano-day-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .piano-time-block { display: flex; flex-direction: column; gap: 2px; }
+    .piano-time-label {
+      font-size: 0.63em;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .piano-time-text {
+      font-size: 0.84em;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+    /* ── OBIETTIVI MODAL ── */
+    .obiettivi-modal-box { max-width: 560px; }
+    .obiettivo-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      transition: all 0.2s;
+      margin-bottom: 8px;
+    }
+    .obiettivo-row.obiettivo-done { border-color: #A5D6A7; background: rgba(46,125,50,0.04); }
+    .obiettivo-modulo-tag {
+      font-size: 0.7em;
+      font-weight: 700;
+      color: var(--blue-mid);
+      background: var(--blue-pale);
+      padding: 4px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .obiettivo-text {
+      flex: 1;
+      font-size: 0.87em;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.4;
+      transition: all 0.2s;
+    }
+    .obiettivo-row.obiettivo-done .obiettivo-text {
+      color: var(--text-muted);
+      text-decoration: line-through;
+      text-decoration-color: rgba(46,125,50,0.4);
+    }
+    .piano-check-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: white;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.79em;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.18s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .piano-check-btn:hover { border-color: #2E7D32; color: #2E7D32; background: #E8F5E9; }
+    .piano-check-btn.done { background: #E8F5E9; border-color: #A5D6A7; color: #2E7D32; }
+    .piano-check-btn.done:hover { background: #FFEBEE; border-color: #EF9A9A; color: #C62828; }
+
     /* ── FOOTER ── */
     footer {
       text-align: center;
@@ -1230,6 +1413,40 @@
   </div>
 </div>
 
+<!-- Modal Obiettivi da Raggiungere -->
+<div id="obiettiviModal" class="modal-backdrop">
+  <div class="modal-box obiettivi-modal-box">
+    <button class="modal-close" id="obiettiviModalClose">✕</button>
+    <div class="modal-icon" style="background:linear-gradient(135deg,#FFF8E1,#FFF3E0);border-color:rgba(255,160,0,0.2);">🎯</div>
+    <h2 id="obiettiviModalTitle">Obiettivi da Raggiungere</h2>
+    <p class="modal-desc" id="obiettiviModalDesc"></p>
+    <div class="piano-progress-wrap">
+      <div class="piano-progress-track">
+        <div class="piano-progress-fill" id="obiettiviPillFill" style="width:0%"></div>
+      </div>
+      <span class="piano-progress-text" id="obiettiviProgressText">0 / 0 obiettivi raggiunti</span>
+    </div>
+    <div id="obiettiviList"></div>
+  </div>
+</div>
+
+<!-- Modal Piano Formativo -->
+<div id="pianoFormativoModal" class="modal-backdrop">
+  <div class="modal-box piano-modal-box">
+    <button class="modal-close" id="pianoModalClose">✕</button>
+    <div class="modal-icon" style="background:linear-gradient(135deg,#E8F5E9,#E0F7FA);border-color:rgba(0,172,193,0.2);">📋</div>
+    <h2 id="pianoModalTitle">Piano Formativo</h2>
+    <p class="modal-desc" id="pianoModalDesc"></p>
+    <div class="piano-progress-wrap">
+      <div class="piano-progress-track">
+        <div class="piano-progress-fill" id="pianoPillFill" style="width:0%"></div>
+      </div>
+      <span class="piano-progress-text" id="pianoProgressText">0 / 20 giorni completati</span>
+    </div>
+    <div class="piano-modal-scroll" id="pianoDaysList"></div>
+  </div>
+</div>
+
 <footer>
   <p>© 2025 ADC Group · Advanced Dental Center · Portale di Onboarding Interno</p>
 </footer>
@@ -1315,11 +1532,13 @@
   };
 
     const typeConfig = {
-      video:      { icon: "▶", label: "Video",      cls: "type-video",      pill: "tp-video" },
+      video:      { icon: "▶",  label: "Video",      cls: "type-video",      pill: "tp-video" },
       flashcards: { icon: "📚", label: "Flashcard",  cls: "type-flashcards", pill: "tp-flashcards" },
       quiz:       { icon: "📝", label: "Quiz",       cls: "type-quiz",       pill: "tp-quiz" },
       chat:       { icon: "💬", label: "AI Chat",    cls: "type-chat",       pill: "tp-chat" },
-      meeting:    { icon: "📞", label: "Riunione",   cls: "type-meeting",    pill: "tp-meeting" }
+      meeting:    { icon: "📞", label: "Riunione",   cls: "type-meeting",    pill: "tp-meeting" },
+      doc:        { icon: "📄", label: "Documento",  cls: "type-doc",        pill: "tp-doc" },
+      task:       { icon: "✏️", label: "Task",       cls: "type-task",       pill: "tp-task" }
     };
 
   let activeCard = null;
@@ -1349,6 +1568,7 @@
   // ── RENDER ROLE ───────────────────────────────────────────────────────────
   function showRole(role) {
     const { done: totalDone, total } = calcRoleProgress(role);
+    const hasPiano = role.name === 'Check In' || role.name === 'Check Out';
 
     let html = `
       <div class="role-header">
@@ -1357,9 +1577,13 @@
             <h2>${roleIcons[role.name] || "📋"} ${role.name}</h2>
             <p class="role-subtitle">Seleziona le risorse di ogni modulo per continuare la tua formazione</p>
           </div>
-          <div class="role-progress-pill">
-            <span class="progress-dot"></span>
-            ${totalDone} di ${total} attività completate
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            ${hasPiano ? `<button type="button" class="btn-piano-formativo" onclick="openPianoFormativo('${role.name}')">📋 Piano Formativo</button>` : ''}
+            ${hasPiano ? `<button type="button" class="btn-piano-formativo" onclick="openObiettivi('${role.name}')" style="border-color:rgba(255,160,0,0.5);color:#7a5800;background:#FFF8E1;">🎯 Obiettivi</button>` : ''}
+            <div class="role-progress-pill">
+              <span class="progress-dot"></span>
+              ${totalDone} di ${total} attività completate
+            </div>
           </div>
         </div>
         <div class="role-divider"></div>
@@ -1373,12 +1597,16 @@
       const modTotal = items.length;
       const modPct = modTotal ? Math.round(modDone / modTotal * 100) : 0;
       const allDone = modTotal > 0 && modDone === modTotal;
+      const modLabelText = m.label || ('Modulo ' + m.numero);
 
       let resourcesHTML = '<div class="activity-list">';
       items.forEach((item, itemIdx) => {
         const cfg = typeConfig[item.type] || { icon: "🔗", label: item.type, cls: "", pill: "" };
         const label = item.label || cfg.label;
         const done = isDone(role.name, modIdx, itemIdx);
+        const openBtn = item.url
+          ? `<a href="${item.url}" target="_blank" class="btn-open">Apri<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>`
+          : '';
         resourcesHTML += `
           <div class="activity-row${done ? ' row-done' : ''}" id="row-${modIdx}-${itemIdx}">
             <span class="type-pill ${cfg.pill}">
@@ -1386,10 +1614,7 @@
             </span>
             <span class="activity-name">${label}</span>
             <div class="activity-actions">
-              <a href="${item.url}" target="_blank" class="btn-open">
-                Apri
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              </a>
+              ${openBtn}
               <button type="button" class="check-item-btn ${done ? 'done' : ''}" id="chk-${modIdx}-${itemIdx}"
                 onclick="handleCheck('${role.name}',${modIdx},${itemIdx})">
                 <span class="chk-icon">${done ? '✓' : '○'}</span>${done ? 'Fatto' : 'Fatto?'}
@@ -1408,9 +1633,9 @@
       html += `
         <div class="module${allDone ? ' all-done' : ''}" id="module-${modIdx}" style="animation-delay:${modIdx * 0.05}s">
           <div class="module-head">
-            <div class="module-number">${allDone ? '✓' : (m.numero)}</div>
+            <div class="module-number">${allDone ? '✓' : m.numero}</div>
             <div class="module-title-wrap">
-              <div class="module-label"> Modulo ${m.numero}</div>
+              <div class="module-label">${modLabelText}</div>
               <h3>${m.title}</h3>
             </div>
             <span class="module-done-badge${allDone ? ' visible' : ''}" id="done-badge-${modIdx}">✓ Completato</span>
@@ -1535,6 +1760,226 @@
 
   closeBtn.onclick = () => modal.classList.remove("open");
   modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("open"); };
+
+  // ── PIANO FORMATIVO ───────────────────────────────────────────────────────
+  const PIANO_KEY_PREFIX = 'adc_piano_v1';
+
+  const pianoFormativo = {
+    "Check In": [
+      { mattina: "Accoglienza + Modulo 1",                                              pomeriggio: "Osservazione Check Out, flusso pazienti",                                                                         obiettivo: "Verificare paziente arrivato" },
+      { mattina: "Modulo 2",                                                            pomeriggio: "Osservazione Check In",                                                                                            obiettivo: "Stato dell'appuntamento" },
+      { mattina: "Osservazione Igienista",                                              pomeriggio: "Osservazione Odontoiatra (NB + FS)",                                                                              obiettivo: "Creare l'anagrafica" },
+      { mattina: "Modulo 3",                                                            pomeriggio: "Affiancamento Check In (responsabilità: verificare paziente arrivato / stato dell'appuntamento)",                 obiettivo: "Verifica della presenza del PDC e dell'autorizzazione firmata" },
+      { mattina: "Affiancamento Check In",                                              pomeriggio: "Affiancamento Check In",                                                                                           obiettivo: "Controllare prestazione, allegati e fattura" },
+      { mattina: "Modulo 4",                                                            pomeriggio: "Affiancamento Check In",                                                                                           obiettivo: "Invio pratica al Back Office" },
+      { mattina: "Affiancamento Check In",                                              pomeriggio: "Affiancamento Check In (precedente + verifica della presenza del PDC e dell'autorizzazione firmata)",             obiettivo: "" },
+      { mattina: "Affiancamento Check In",                                              pomeriggio: "Affiancamento Check In",                                                                                           obiettivo: "" },
+      { mattina: "Affiancamento Check In",                                              pomeriggio: "Affiancamento Check In",                                                                                           obiettivo: "" },
+      { mattina: "Modulo 5",                                                            pomeriggio: "Affiancamento Check In",                                                                                           obiettivo: "" },
+      { mattina: "Affiancamento Check In",                                              pomeriggio: "Affiancamento Check In (tutti precedenti + controllare prestazione, allegati e fattura)",                         obiettivo: "" },
+      { mattina: "Affiancamento Check In",                                              pomeriggio: "Affiancamento Check In",                                                                                           obiettivo: "" },
+      { mattina: "Affiancamento Check In",                                              pomeriggio: "Affiancamento Check In",                                                                                           obiettivo: "" },
+      { mattina: "Modulo 6",                                                            pomeriggio: "Affiancamento Check In (tutti precedenti + invio pratica al Back Office)",                                        obiettivo: "" },
+      { mattina: "Affiancamento Check In",                                              pomeriggio: "Affiancamento Check In",                                                                                           obiettivo: "" },
+      { mattina: "Affiancamento Check In",                                              pomeriggio: "Affiancamento Check In",                                                                                           obiettivo: "" },
+      { mattina: "Autonomia con supervisione - Check In Senior",                        pomeriggio: "Autonomia con supervisione - Check In Senior",                                                                    obiettivo: "" },
+      { mattina: "Autonomia con supervisione - Check In Senior",                        pomeriggio: "Autonomia con supervisione - Check In Senior",                                                                    obiettivo: "" },
+      { mattina: "Autonomia con supervisione + revisione eventuali dubbi - Check In Senior", pomeriggio: "Autonomia con supervisione + revisione eventuali dubbi - Check In Senior",                                   obiettivo: "" },
+      { mattina: "Autonomia con supervisione + revisione eventuali dubbi - Check In Senior", pomeriggio: "Autonomia con supervisione + revisione eventuali dubbi - Check In Senior",                                   obiettivo: "" }
+    ],
+    "Check Out": [
+      { mattina: "Accoglienza + Modulo 1",                                              pomeriggio: "Osservazione Check Out, flusso pazienti",                                                                         obiettivo: "Verificare paziente arrivato" },
+      { mattina: "Modulo 2",                                                            pomeriggio: "Osservazione Check In",                                                                                            obiettivo: "Stato dell'appuntamento" },
+      { mattina: "Osservazione Igienista",                                              pomeriggio: "Osservazione Odontoiatra (NB + FS)",                                                                              obiettivo: "Creare l'anagrafica" },
+      { mattina: "Modulo 3",                                                            pomeriggio: "Affiancamento Check In (responsabilità: verificare paziente arrivato / stato dell'appuntamento)",                 obiettivo: "Verifica della presenza del PDC e dell'autorizzazione firmata" },
+      { mattina: "Affiancamento Check In",                                              pomeriggio: "Affiancamento Check In",                                                                                           obiettivo: "Controllare prestazione, allegati e fattura" },
+      { mattina: "Modulo 4",                                                            pomeriggio: "Affiancamento Check In",                                                                                           obiettivo: "Invio pratica al Back Office" },
+      { mattina: "Affiancamento Check In",                                              pomeriggio: "Affiancamento Check In (precedente + verifica della presenza del PDC e dell'autorizzazione firmata)",             obiettivo: "Agenda contabile igienisti" },
+      { mattina: "Modulo 5",                                                            pomeriggio: "Affiancamento Check In",                                                                                           obiettivo: "" },
+      { mattina: "Affiancamento Check In",                                              pomeriggio: "Affiancamento Check In (tutti precedenti + controllare prestazione, allegati e fattura)",                         obiettivo: "" },
+      { mattina: "Affiancamento Check In",                                              pomeriggio: "Affiancamento Check In",                                                                                           obiettivo: "" },
+      { mattina: "Modulo 6",                                                            pomeriggio: "Affiancamento Check Out (tutti precedenti + presentare PDC medici junior)",                                       obiettivo: "" },
+      { mattina: "Affiancamento Check Out",                                             pomeriggio: "Affiancamento Check Out",                                                                                          obiettivo: "" },
+      { mattina: "Affiancamento Check Out",                                             pomeriggio: "Affiancamento Check Out",                                                                                          obiettivo: "" },
+      { mattina: "Modulo 7",                                                            pomeriggio: "Affiancamento Check Out (tutti precedenti + agenda contabile igienisti)",                                         obiettivo: "" },
+      { mattina: "Affiancamento Check Out",                                             pomeriggio: "Affiancamento Check Out",                                                                                          obiettivo: "" },
+      { mattina: "Affiancamento Check Out",                                             pomeriggio: "Affiancamento Check Out",                                                                                          obiettivo: "" },
+      { mattina: "Affiancamento Check Out",                                             pomeriggio: "Affiancamento Check Out",                                                                                          obiettivo: "" },
+      { mattina: "Autonomia con supervisione + revisione eventuali dubbi - Check Out Senior", pomeriggio: "Autonomia con supervisione + revisione eventuali dubbi - Check Out Senior",                                 obiettivo: "" },
+      { mattina: "Autonomia con supervisione + revisione eventuali dubbi - Check Out Senior", pomeriggio: "Autonomia con supervisione + revisione eventuali dubbi - Check Out Senior",                                 obiettivo: "" },
+      { mattina: "Autonomia con supervisione + revisione eventuali dubbi - Check Out Senior", pomeriggio: "Autonomia con supervisione + revisione eventuali dubbi - Check Out Senior",                                 obiettivo: "" }
+    ]
+  };
+
+  let pianoProgress = {};
+  function loadPianoProgress() {
+    try { pianoProgress = JSON.parse(localStorage.getItem(PIANO_KEY_PREFIX) || '{}'); }
+    catch { pianoProgress = {}; }
+  }
+  function savePianoProgress() {
+    localStorage.setItem(PIANO_KEY_PREFIX, JSON.stringify(pianoProgress));
+  }
+  loadPianoProgress();
+
+  function pianoKey(roleName, type, idx) {
+    return roleName + '||' + type + '_' + idx;
+  }
+
+  function updatePianoProgress(roleName) {
+    const plan = pianoFormativo[roleName];
+    const total = plan.length;
+    const done = plan.filter((_, i) => !!pianoProgress[pianoKey(roleName, 'day', i)]).length;
+    const pct = total ? Math.round(done / total * 100) : 0;
+    document.getElementById('pianoPillFill').style.width = pct + '%';
+    document.getElementById('pianoProgressText').textContent = done + ' / ' + total + ' giorni completati';
+  }
+
+  function openPianoFormativo(roleName) {
+    const plan = pianoFormativo[roleName];
+    if (!plan) return;
+    document.getElementById('pianoModalTitle').textContent = 'Piano Formativo — ' + roleName;
+    document.getElementById('pianoModalDesc').textContent = 'Percorso operativo di ' + plan.length + ' giorni: mattina, pomeriggio e obiettivi da raggiungere.';
+    const list = document.getElementById('pianoDaysList');
+    list.innerHTML = '';
+    plan.forEach(function(day, idx) {
+      const isDayDone = !!pianoProgress[pianoKey(roleName, 'day', idx)];
+      const isObjDone = !!pianoProgress[pianoKey(roleName, 'obj', idx)];
+      const row = document.createElement('div');
+      row.className = 'piano-day-row' + (isDayDone ? ' piano-day-done' : '');
+      row.id = 'piano-row-' + idx;
+      row.innerHTML =
+        '<div class="piano-day-num">Giorno ' + (idx + 1) + '</div>' +
+        '<div class="piano-day-content">' +
+          '<div class="piano-time-block">' +
+            '<span class="piano-time-label">☀️ Mattina</span>' +
+            '<span class="piano-time-text">' + day.mattina + '</span>' +
+          '</div>' +
+          '<div class="piano-time-block">' +
+            '<span class="piano-time-label">🌤 Pomeriggio</span>' +
+            '<span class="piano-time-text">' + day.pomeriggio + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<button type="button" class="piano-check-btn' + (isDayDone ? ' done' : '') + '" id="piano-chk-' + idx + '" onclick="togglePianoDay(\'' + roleName + '\',' + idx + ')">' +
+          '<span>' + (isDayDone ? '✓' : '○') + '</span>' + (isDayDone ? 'Fatto' : 'Fatto?') +
+        '</button>';
+      list.appendChild(row);
+    });
+    updatePianoProgress(roleName);
+    document.getElementById('pianoFormativoModal').classList.add('open');
+  }
+
+  function togglePianoDay(roleName, idx) {
+    const k = pianoKey(roleName, 'day', idx);
+    pianoProgress[k] = !pianoProgress[k];
+    savePianoProgress();
+    const nowDone = !!pianoProgress[k];
+    const row = document.getElementById('piano-row-' + idx);
+    if (row) row.classList.toggle('piano-day-done', nowDone);
+    const btn = document.getElementById('piano-chk-' + idx);
+    if (btn) { btn.className = 'piano-check-btn' + (nowDone ? ' done' : ''); btn.innerHTML = '<span>' + (nowDone ? '✓' : '○') + '</span>' + (nowDone ? 'Fatto' : 'Fatto?'); }
+    updatePianoProgress(roleName);
+    showToast(nowDone ? '✓ Giorno completato!' : 'Giorno rimosso dai completati');
+  }
+
+  function togglePianoObj(roleName, idx) {
+    const k = pianoKey(roleName, 'obj', idx);
+    pianoProgress[k] = !pianoProgress[k];
+    savePianoProgress();
+    const nowDone = !!pianoProgress[k];
+    const btn = document.getElementById('piano-obj-' + idx);
+    if (btn) {
+      btn.className = 'piano-obj-btn' + (nowDone ? ' done' : '');
+      const plan = pianoFormativo[roleName];
+      btn.innerHTML = '<span>' + (nowDone ? '✓' : '○') + '</span> Obiettivo: ' + plan[idx].obiettivo;
+    }
+    showToast(nowDone ? '✓ Obiettivo raggiunto!' : 'Obiettivo rimosso');
+  }
+
+  const pianoModal = document.getElementById('pianoFormativoModal');
+  document.getElementById('pianoModalClose').onclick = () => pianoModal.classList.remove('open');
+  pianoModal.onclick = (e) => { if (e.target === pianoModal) pianoModal.classList.remove('open'); };
+
+  // ── OBIETTIVI DA RAGGIUNGERE ──────────────────────────────────────────────
+  const OBIETTIVI_KEY = 'adc_obiettivi_v1';
+  let obiettiviProgress = {};
+  function loadObiettiviProgress() {
+    try { obiettiviProgress = JSON.parse(localStorage.getItem(OBIETTIVI_KEY) || '{}'); }
+    catch { obiettiviProgress = {}; }
+  }
+  function saveObiettiviProgress() { localStorage.setItem(OBIETTIVI_KEY, JSON.stringify(obiettiviProgress)); }
+  loadObiettiviProgress();
+
+  const obiettiviRuolo = {
+    "Check In": [
+      { obiettivo: "Verificare paziente arrivato",                                  modulo: "2" },
+      { obiettivo: "Stato dell'appuntamento",                                       modulo: "2" },
+      { obiettivo: "Creare l'anagrafica",                                           modulo: "3" },
+      { obiettivo: "Verifica della presenza del PDC e dell'autorizzazione firmata", modulo: "4" },
+      { obiettivo: "Controllare prestazione, allegati e fattura",                   modulo: "5" },
+      { obiettivo: "Invio pratica al Back Office",                                  modulo: "6" }
+    ],
+    "Check Out": [
+      { obiettivo: "Verificare paziente arrivato",                                  modulo: "2" },
+      { obiettivo: "Stato dell'appuntamento",                                       modulo: "2" },
+      { obiettivo: "Creare l'anagrafica",                                           modulo: "3" },
+      { obiettivo: "Verifica della presenza del PDC e dell'autorizzazione firmata", modulo: "4" },
+      { obiettivo: "Controllare prestazione, allegati e fattura",                   modulo: "5" },
+      { obiettivo: "Invio pratica al Back Office",                                  modulo: "6" },
+      { obiettivo: "Agenda contabile medici",                                       modulo: "7" }
+    ]
+  };
+
+  function obiettivoKey(roleName, idx) { return roleName + '||' + idx; }
+
+  function updateObiettiviProgress(roleName) {
+    const list = obiettiviRuolo[roleName];
+    const total = list.length;
+    const done = list.filter(function(_, i) { return !!obiettiviProgress[obiettivoKey(roleName, i)]; }).length;
+    const pct = total ? Math.round(done / total * 100) : 0;
+    document.getElementById('obiettiviPillFill').style.width = pct + '%';
+    document.getElementById('obiettiviProgressText').textContent = done + ' / ' + total + ' obiettivi raggiunti';
+  }
+
+  function openObiettivi(roleName) {
+    const list = obiettiviRuolo[roleName];
+    if (!list) return;
+    document.getElementById('obiettiviModalTitle').textContent = 'Obiettivi — ' + roleName;
+    document.getElementById('obiettiviModalDesc').textContent = 'Obiettivi operativi da raggiungere dopo ogni modulo. Segnala quando li hai raggiunti.';
+    const container = document.getElementById('obiettiviList');
+    container.innerHTML = '';
+    list.forEach(function(item, idx) {
+      const done = !!obiettiviProgress[obiettivoKey(roleName, idx)];
+      const row = document.createElement('div');
+      row.className = 'obiettivo-row' + (done ? ' obiettivo-done' : '');
+      row.id = 'obiettivo-row-' + idx;
+      row.innerHTML =
+        '<div class="obiettivo-modulo-tag">Modulo ' + item.modulo + '</div>' +
+        '<span class="obiettivo-text">' + item.obiettivo + '</span>' +
+        '<button type="button" class="piano-check-btn' + (done ? ' done' : '') + '" id="obiettivo-chk-' + idx + '" onclick="toggleObiettivo(\'' + roleName + '\',' + idx + ')">' +
+          '<span>' + (done ? '✓' : '○') + '</span>' + (done ? 'Fatto' : 'Fatto?') +
+        '</button>';
+      container.appendChild(row);
+    });
+    updateObiettiviProgress(roleName);
+    document.getElementById('obiettiviModal').classList.add('open');
+  }
+
+  function toggleObiettivo(roleName, idx) {
+    const k = obiettivoKey(roleName, idx);
+    obiettiviProgress[k] = !obiettiviProgress[k];
+    saveObiettiviProgress();
+    const nowDone = !!obiettiviProgress[k];
+    const row = document.getElementById('obiettivo-row-' + idx);
+    if (row) row.classList.toggle('obiettivo-done', nowDone);
+    const btn = document.getElementById('obiettivo-chk-' + idx);
+    if (btn) { btn.className = 'piano-check-btn' + (nowDone ? ' done' : ''); btn.innerHTML = '<span>' + (nowDone ? '✓' : '○') + '</span>' + (nowDone ? 'Fatto' : 'Fatto?'); }
+    updateObiettiviProgress(roleName);
+    showToast(nowDone ? '✓ Obiettivo raggiunto!' : 'Obiettivo rimosso');
+  }
+
+  const obiettiviModal = document.getElementById('obiettiviModal');
+  document.getElementById('obiettiviModalClose').onclick = () => obiettiviModal.classList.remove('open');
+  obiettiviModal.onclick = (e) => { if (e.target === obiettiviModal) obiettiviModal.classList.remove('open'); };
 </script>
 
 </body>

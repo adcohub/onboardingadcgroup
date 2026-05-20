@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(anthropic-skills:xlsx)",
+      "Skill(anthropic-skills:xlsx:*)",
+      "PowerShell(head -150)",
+      "Bash(node -e ' *)"
+    ]
+  }
+}

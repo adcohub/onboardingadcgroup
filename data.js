@@ -153,68 +153,91 @@ const roles = [
     "modules": [
       {
         "numero": "1",
-        "title": "Video - Benvenuto + presentazione ADC Group",
+        "title": "Benvenuto + Causatività ed Eccellenza + Policies e valore",
         "items": [
-          { "type": "video", "label": "Video - Benvenuto + presentazione ADC Group", "url": "https://notebooklm.google.com/notebook/dc2758d8-3a14-48e2-992f-da1bd17f5faf/artifact/62e84840-6c9f-49dc-8ee8-0b1104c33624" },
-          { "type": "flashcards", "label": "Flashcards - ADC Group", "url": "https://notebooklm.google.com/notebook/dc2758d8-3a14-48e2-992f-da1bd17f5faf/artifact/7bf059ea-2e85-404f-831d-0a73caf3cf21" },
-          { "type": "chat", "label": "Chat - AI ADC Group", "url": "https://notebooklm.google.com/notebook/dc2758d8-3a14-48e2-992f-da1bd17f5faf/preview" },
-          { "type": "quiz", "label": "Quiz 1 - ADC Group", "url": "https://notebooklm.google.com/notebook/dc2758d8-3a14-48e2-992f-da1bd17f5faf/artifact/7492a53c-0667-4796-ab59-5518426d7d2e" }
+          { "type": "video",      "label": "Video - Benvenuto + presentazione ADC Group",                      "url": "https://notebooklm.google.com/notebook/dc2758d8-3a14-48e2-992f-da1bd17f5faf/artifact/62e84840-6c9f-49dc-8ee8-0b1104c33624" },
+          { "type": "chat",       "label": "Chat - AI ADC Group",                                              "url": "https://notebooklm.google.com/notebook/dc2758d8-3a14-48e2-992f-da1bd17f5faf/preview" },
+          { "type": "video",      "label": "Video - Causatività ed Eccellenza",                                "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/bfe726e0-474a-44d5-8b54-2eb4640f5590" },
+          { "type": "video",      "label": "Video - Policies e valore",                                        "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/72ef128d-d05c-4ad9-aab9-83b0eff8df65" },
+          { "type": "chat",       "label": "Chat - AI ADC Group",                                              "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/preview" },
+          { "type": "flashcards", "label": "Flashcards - Causatività ed Eccellenza + Policies e valore",       "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/960e6cae-a433-417f-9bf2-3d6d78ecc5bf" },
+          { "type": "quiz",       "label": "Quiz 1 - Causatività ed Eccellenza + Policies e valore",           "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/0f16cdee-3f7b-488f-bba4-d549bcc8bc99" }
         ]
       },
       {
         "numero": "2",
-        "title": "Causatività ed Eccellenza + Policies e valore",
+        "title": "Training Dentale",
         "items": [
-          { "type": "video", "label": "Video - Causatività ed Eccellenza", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/bfe726e0-474a-44d5-8b54-2eb4640f5590" },
-          { "type": "video", "label": "Video - Policies e valore", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/72ef128d-d05c-4ad9-aab9-83b0eff8df65" },
-          { "type": "chat", "label": "Chat - AI ADC Group", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/preview" },
-          { "type": "flashcards", "label": "Flashcards - Causatività ed Eccellenza + Policies e valore", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/960e6cae-a433-417f-9bf2-3d6d78ecc5bf" },
-          { "type": "quiz", "label": "Quiz 2 - Causatività ed Eccellenza + Policies e valore", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/0f16cdee-3f7b-488f-bba4-d549bcc8bc99" }
+          { "type": "video",      "label": "Training dentale",                                                  "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/1bbe069a-aedc-48e3-9355-f68682b23033" },
+          { "type": "chat",       "label": "Chat - AI ADC Group",                                              "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/preview" },
+          { "type": "flashcards", "label": "Mappa Mentale Odontoiatri ed Igienisti",                           "url": "https://miro.com/app/board/uXjVHQvNOPI=/?share_link_id=848717962619" },
+          { "type": "doc",        "label": "Piacere, io sono... dottori e igienisti",                          "url": "https://adcohubsrl-my.sharepoint.com/:b:/g/personal/marllon_depaula_adcohub_it/IQDNYZbpl2VNTb1wNsZvE2A5AUIPE035RTKxkGWpo1TR6-c?e=msJBAo" },
+          { "type": "flashcards", "label": "Flashcards - Training Dentale",                                    "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/b846e511-cb2d-4a05-b7c7-e2b74cf3a383" },
+          { "type": "quiz",       "label": "Quiz 2 - Training Dentale",                                        "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/288ec5ba-744f-4ade-b4d6-82fe06ea8212" }
         ]
       },
       {
         "numero": "3",
-        "title": "Mansionario - Check In",
+        "title": "Mansionario - Primo accesso, gestione piano di cure, tipologie di agende, appuntamenti e stati della cartella",
         "items": [
-          { "type": "video", "label": "Video - Mansionario - Check In", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/63dea700-691c-4f5b-b5de-43acddf4027b" },
-          { "type": "chat", "label": "Chat - AI ADC Group", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/preview" },
-          { "type": "flashcards", "label": "Flashcards - Check In", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/3c6e8dcc-0a1b-444b-83e3-e4b9794cd31a" },
-          { "type": "quiz", "label": "Quiz 3 - Mansionario - Check In", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/40bc4952-6c3a-450e-8e8b-2354184fe216" }
+          { "type": "doc",        "label": "Mansionario - Primo accesso, gestione piano di cure, tipologie di agende, tipologie di appuntamenti e gli stati della cartella", "url": "https://drive.google.com/file/d/1wsU74VJyUVJb4kONnnVMDPW2s46YYERG/view?usp=sharing" },
+          { "type": "doc",        "label": "JOB DAILY ROUTINE - CHECK IN.docx",                                "url": "https://adcohubsrl-my.sharepoint.com/:w:/g/personal/marllon_depaula_adcohub_it/IQCIoVviFq8CRYFiu9HX2Y07ARoK4uxTh28Jah9DbAgI7-Q?e=ssK8w7" },
+          { "type": "video",      "label": "Video - Primo accesso, gestione piano di cure, tipologie di agende, tipologie di appuntamenti e gli stati della cartella", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/236aea52-6798-47cc-a11a-e4762671ee2c" },
+          { "type": "chat",       "label": "Chat - AI ADC Group",                                              "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/preview" },
+          { "type": "flashcards", "label": "Flashcards - Mansionario parte 1",                                 "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/9c33b9b9-1459-48b6-825e-3d6c79a4d8ee" },
+          { "type": "quiz",       "label": "Quiz 3",                                                           "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/c405e6ee-cb88-4a8c-bba0-950b7c0f4196" },
+          { "type": "video",      "label": "Training Orisdent - Parte 1",                                      "url": "https://drive.google.com/file/d/1pden2wdmR-H4tw7PmN_QsPJ5dSXQtI3r/view?usp=sharing" },
+          { "type": "task",       "label": "Task Orisdent - prima parte",                                      "url": "" }
         ]
       },
       {
         "numero": "4",
-        "title": "Training base Orisdent",
+        "title": "Mansionario - Paziente in ingresso: accoglienza, verifica presenza, registrazione e agenda contabile",
         "items": [
-          { "type": "video", "label": "Training base Orisdent", "url": "https://drive.google.com/file/d/19oIZB3qtOe-u7B319FORHiE9eksMw-xB/view" },
-          { "type": "chat", "label": "Chat - AI ADC Group", "url": "https://notebooklm.google.com/notebook/37e29ff4-625b-483d-8c04-3745ef9b09a2/preview" },
-          { "type": "flashcards", "label": "Flashcards - Orisdent", "url": "https://notebooklm.google.com/notebook/37e29ff4-625b-483d-8c04-3745ef9b09a2/artifact/085fdc8a-2274-4365-8e6f-077b0185981a" },
-          { "type": "quiz", "label": "Quiz 4 - Orisdent", "url": "https://notebooklm.google.com/notebook/37e29ff4-625b-483d-8c04-3745ef9b09a2/artifact/2321f82d-07c2-4092-937c-988bb2f69954" },
-          { "type": "meeting", "label": "Formazione Orisdent con LUCA PELLEGRINI", "url": "https://app.read.ai/analytics/meetings/01KPQKTGCBMB45475B6AFR9DW4" }
+          { "type": "doc",        "label": "Mansionario - Paziente in ingresso: accoglienza, verifica presenza, registrazione nuovo paziente e controllo agenda contabile", "url": "https://drive.google.com/file/d/1UISO3nfURdhsbe8w0XtefwP5kSAIRfCL/view?usp=sharing" },
+          { "type": "video",      "label": "Video - Accoglienza, verifica presenza, registrazione nuovo paziente e controllo agenda contabile", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/bcf7e867-86a0-4808-be00-8c5e7abcdfe6" },
+          { "type": "chat",       "label": "Chat - AI ADC Group",                                              "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/preview" },
+          { "type": "flashcards", "label": "Flashcards - Mansionario parte 2",                                 "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/17d6bae2-b8a7-47e6-bbee-dbc250e6dc1f" },
+          { "type": "quiz",       "label": "Quiz 4",                                                           "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/ecfbb4c5-0d99-4ea6-ab85-66be2e46c4f2" },
+          { "type": "video",      "label": "Training Orisdent - Parte 2 PDC",                                  "url": "https://drive.google.com/file/d/1-4b7ZUIYQqK3nj6R-WdrPH6bqAssvOAF/view?usp=sharing" },
+          { "type": "task",       "label": "Task Orisdent - seconda parte",                                    "url": "" }
         ]
       },
       {
         "numero": "5",
-        "title": "Training dentale",
+        "title": "Mansionario - Paziente in Uscita: controllo prestazioni, allegati e agenda contabile",
         "items": [
-          { "type": "video", "label": "Training dentale", "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/1bbe069a-aedc-48e3-9355-f68682b23033" },
-          { "type": "chat", "label": "Chat - AI ADC Group", "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/preview" },
-          { "type": "quiz", "label": "Quiz 5 - Training dentale", "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/288ec5ba-744f-4ade-b4d6-82fe06ea8212" },
-          { "type": "video", "label": "Training - Viaggio del dentista", "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/50521bc5-b31f-49ed-b518-0aa071e416ac" },
-          { "type": "flashcards", "label": "Flashcards - Training dentale / Viaggio del dentista", "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/b846e511-cb2d-4a05-b7c7-e2b74cf3a383" },
-          { "type": "quiz", "label": "Quiz 6 - Viaggio del dentista", "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/cea23f85-048b-452f-b1ac-c3abf4de93fa" }
+          { "type": "doc",        "label": "Mansionario - Paziente in Uscita: controllo inserimento prestazioni eseguite, allegati, successivo appuntamento e saldo cartella", "url": "https://drive.google.com/file/d/1fp6wCQRoQEPj9wmgPg6SQuSB2ASb3FK9/view?usp=sharing" },
+          { "type": "video",      "label": "Video - Controllo inserimento prestazioni eseguita, allegati, presenza successivo appuntamento e controllo saldo cartella attuale e pregressi", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/270022ce-b830-4a88-8f29-8d236004a8ee" },
+          { "type": "chat",       "label": "Chat - AI ADC Group",                                              "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/preview" },
+          { "type": "flashcards", "label": "Flashcards - Mansionario parte 3",                                 "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/0b5d424b-dd2d-4ea8-930d-4aed386527e3" },
+          { "type": "quiz",       "label": "Quiz 5",                                                           "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/a11e2eb7-6678-4d64-be28-eb9d084bac31" },
+          { "type": "task",       "label": "Task Orisdent - terza parte",                                      "url": "" }
         ]
       },
       {
         "numero": "6",
-        "title": "Operational Check In Check Out Flow + Assicurazioni",
+        "title": "Mansionario - Presentazione PDC, inserimento Task e invio fattura + Assicurazioni",
         "items": [
-          { "type": "video", "label": "Operational Check In Check Out Flow", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/a808ca73-222b-45f6-b4e2-6f74a98b9d6f" },
-          { "type": "video", "label": "Gestire le Assicurazioni", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/e0a2dcea-1532-4a6d-9b7f-33c0cc43a72d" },
-          { "type": "video", "label": "Video assicurazione", "url": "https://drive.google.com/drive/folders/1eBBSQjxTc1ENs-iRJ51zuVMTTwEmid14?usp=sharing" },
-          { "type": "chat", "label": "Chat - AI ADC Group", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/preview" },
-          { "type": "flashcards", "label": "Convenzioni - Flashcards", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/579c81b2-d860-4b89-95c8-c8d863500d1e" },
-          { "type": "quiz", "label": "Quiz 7 - Assicurazioni", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/7305188c-9a76-4d73-855e-e3b72f7a3100" }
+          { "type": "doc",        "label": "Mansionario - Presentazione PDC, inserimento Task e invio fattura al back office", "url": "https://drive.google.com/file/d/1DnhMap0eiNhyCHb4sFcXlFdeN0ouLCGZ/view?usp=sharing" },
+          { "type": "video",      "label": "Video - Mansionario - Presentazione PDC, inserimento Task e invio fattura al back office", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/267b5376-3f60-4208-a28e-8fa799a002ab" },
+          { "type": "video",      "label": "Video - Assicurazioni",                                            "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/437e6904-5d95-45d4-b20d-eebfa54949b0" },
+          { "type": "flashcards", "label": "Mappa Mentale Assicurazioni",                                      "url": "https://drive.google.com/file/d/1YcTOZrGvLHaJ1N38naGXW9FmAVW6X9v0/view?usp=sharing" },
+          { "type": "chat",       "label": "Chat - AI ADC Group",                                              "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/preview" },
+          { "type": "flashcards", "label": "Flashcards - Mansionario parte 4",                                 "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/fb6cb6a1-6d73-4c43-b5d7-39095aa2ab99" },
+          { "type": "quiz",       "label": "Quiz 6",                                                           "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/d6f0f88e-fafd-4630-9e20-dc2a31edec5d" },
+          { "type": "task",       "label": "Task Orisdent - quarta parte",                                     "url": "" }
+        ]
+      },
+      {
+        "numero": "📚",
+        "label": "Materiale di Supporto",
+        "title": "Risorse aggiuntive per la formazione",
+        "items": [
+          { "type": "video",   "label": "Training base Orisdent",                          "url": "https://drive.google.com/file/d/19oIZB3qtOe-u7B319FORHiE9eksMw-xB/view" },
+          { "type": "meeting", "label": "Formazione Orisdent con LUCA PELLEGRINI",         "url": "https://app.read.ai/analytics/meetings/01KPQKTGCBMB45475B6AFR9DW4" },
+          { "type": "video",   "label": "Gestire le Assicurazioni",                        "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/e0a2dcea-1532-4a6d-9b7f-33c0cc43a72d" },
+          { "type": "video",   "label": "Video assicurazione",                             "url": "https://drive.google.com/drive/folders/1eBBSQjxTc1ENs-iRJ51zuVMTTwEmid14?usp=sharing" }
         ]
       }
     ]
@@ -225,68 +248,105 @@ const roles = [
     "modules": [
       {
         "numero": "1",
-        "title": "Video - Benvenuto + presentazione ADC Group",
+        "title": "Benvenuto + Causatività ed Eccellenza + Policies e valore",
         "items": [
-          { "type": "video", "label": "Video - Benvenuto + presentazione ADC Group", "url": "https://notebooklm.google.com/notebook/dc2758d8-3a14-48e2-992f-da1bd17f5faf/artifact/62e84840-6c9f-49dc-8ee8-0b1104c33624" },
-          { "type": "flashcards", "label": "Flashcards - ADC Group", "url": "https://notebooklm.google.com/notebook/dc2758d8-3a14-48e2-992f-da1bd17f5faf/artifact/7bf059ea-2e85-404f-831d-0a73caf3cf21" },
-          { "type": "chat", "label": "Chat - AI ADC Group", "url": "https://notebooklm.google.com/notebook/dc2758d8-3a14-48e2-992f-da1bd17f5faf/preview" },
-          { "type": "quiz", "label": "Quiz 1 - ADC Group", "url": "https://notebooklm.google.com/notebook/dc2758d8-3a14-48e2-992f-da1bd17f5faf/artifact/7492a53c-0667-4796-ab59-5518426d7d2e" }
+          { "type": "video",      "label": "Video - Benvenuto + presentazione ADC Group",                      "url": "https://notebooklm.google.com/notebook/dc2758d8-3a14-48e2-992f-da1bd17f5faf/artifact/62e84840-6c9f-49dc-8ee8-0b1104c33624" },
+          { "type": "chat",       "label": "Chat - AI ADC Group",                                              "url": "https://notebooklm.google.com/notebook/dc2758d8-3a14-48e2-992f-da1bd17f5faf/preview" },
+          { "type": "video",      "label": "Video - Causatività ed Eccellenza",                                "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/bfe726e0-474a-44d5-8b54-2eb4640f5590" },
+          { "type": "video",      "label": "Video - Policies e valore",                                        "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/72ef128d-d05c-4ad9-aab9-83b0eff8df65" },
+          { "type": "chat",       "label": "Chat - AI ADC Group",                                              "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/preview" },
+          { "type": "flashcards", "label": "Flashcards - Causatività ed Eccellenza + Policies e valore",       "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/960e6cae-a433-417f-9bf2-3d6d78ecc5bf" },
+          { "type": "quiz",       "label": "Quiz 1 - Causatività ed Eccellenza + Policies e valore",           "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/0f16cdee-3f7b-488f-bba4-d549bcc8bc99" }
         ]
       },
       {
         "numero": "2",
-        "title": "Causatività ed Eccellenza + Policies e valore",
+        "title": "Training Dentale",
         "items": [
-          { "type": "video", "label": "Video - Causatività ed Eccellenza", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/bfe726e0-474a-44d5-8b54-2eb4640f5590" },
-          { "type": "video", "label": "Video - Policies e valore", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/72ef128d-d05c-4ad9-aab9-83b0eff8df65" },
-          { "type": "chat", "label": "Chat - AI ADC Group", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/preview" },
-          { "type": "flashcards", "label": "Flashcards - Causatività ed Eccellenza + Policies e valore", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/960e6cae-a433-417f-9bf2-3d6d78ecc5bf" },
-          { "type": "quiz", "label": "Quiz 2 - Causatività ed Eccellenza + Policies e valore", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/0f16cdee-3f7b-488f-bba4-d549bcc8bc99" }
+          { "type": "video",      "label": "Training dentale",                                                  "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/1bbe069a-aedc-48e3-9355-f68682b23033" },
+          { "type": "chat",       "label": "Chat - AI ADC Group",                                              "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/preview" },
+          { "type": "flashcards", "label": "Mappa Mentale Odontoiatri ed Igienisti",                           "url": "https://miro.com/app/board/uXjVHQvNOPI=/?share_link_id=848717962619" },
+          { "type": "doc",        "label": "Piacere, io sono... dottori e igienisti",                          "url": "https://adcohubsrl-my.sharepoint.com/:b:/g/personal/marllon_depaula_adcohub_it/IQDNYZbpl2VNTb1wNsZvE2A5AUIPE035RTKxkGWpo1TR6-c?e=msJBAo" },
+          { "type": "flashcards", "label": "Flashcards - Training Dentale",                                    "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/b846e511-cb2d-4a05-b7c7-e2b74cf3a383" },
+          { "type": "quiz",       "label": "Quiz 2 - Training Dentale",                                        "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/288ec5ba-744f-4ade-b4d6-82fe06ea8212" }
         ]
       },
       {
         "numero": "3",
-        "title": "Mansionario - Check Out",
+        "title": "Mansionario - Primo accesso, gestione piano di cure, tipologie di agende, appuntamenti e stati della cartella",
         "items": [
-          { "type": "video", "label": "Video - Mansionario - Check Out", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/51c9b4a7-761d-4365-a506-b54e39f6c224" },
-          { "type": "chat", "label": "Chat - AI ADC Group", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/preview" },
-          { "type": "flashcards", "label": "Flashcards - Mansionario - Check Out", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/0ba1cc31-f0bf-4397-9518-b94c88cbb1ad" },
-          { "type": "quiz", "label": "Quiz 3 - Mansionario - Check Out", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/00a4666d-82fa-4093-8b72-d7b77e2b7363" }
+          { "type": "doc",        "label": "Mansionario - Primo accesso, gestione piano di cure, tipologie di agende, tipologie di appuntamenti e gli stati della cartella", "url": "https://drive.google.com/file/d/1wsU74VJyUVJb4kONnnVMDPW2s46YYERG/view?usp=sharing" },
+          { "type": "doc",        "label": "JOB DAILY ROUTINE - CHECK IN.docx",                                "url": "https://adcohubsrl-my.sharepoint.com/:w:/g/personal/marllon_depaula_adcohub_it/IQCIoVviFq8CRYFiu9HX2Y07ARoK4uxTh28Jah9DbAgI7-Q?e=ssK8w7" },
+          { "type": "video",      "label": "Video - Primo accesso, gestione piano di cure, tipologie di agende, tipologie di appuntamenti e gli stati della cartella", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/236aea52-6798-47cc-a11a-e4762671ee2c" },
+          { "type": "chat",       "label": "Chat - AI ADC Group",                                              "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/preview" },
+          { "type": "flashcards", "label": "Flashcards - Mansionario parte 1",                                 "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/9c33b9b9-1459-48b6-825e-3d6c79a4d8ee" },
+          { "type": "quiz",       "label": "Quiz 3",                                                           "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/c405e6ee-cb88-4a8c-bba0-950b7c0f4196" },
+          { "type": "video",      "label": "Training Orisdent - Parte 1",                                      "url": "https://drive.google.com/file/d/1pden2wdmR-H4tw7PmN_QsPJ5dSXQtI3r/view?usp=sharing" },
+          { "type": "task",       "label": "Task Orisdent - prima parte",                                      "url": "" }
         ]
       },
       {
         "numero": "4",
-        "title": "Training base Orisdent",
+        "title": "Mansionario - Paziente in ingresso: accoglienza, verifica presenza, registrazione e agenda contabile",
         "items": [
-          { "type": "video", "label": "Training base Orisdent", "url": "https://drive.google.com/file/d/19oIZB3qtOe-u7B319FORHiE9eksMw-xB/view" },
-          { "type": "chat", "label": "Chat - AI ADC Group", "url": "https://notebooklm.google.com/notebook/37e29ff4-625b-483d-8c04-3745ef9b09a2/preview" },
-          { "type": "flashcards", "label": "Flashcards - Orisdent", "url": "https://notebooklm.google.com/notebook/37e29ff4-625b-483d-8c04-3745ef9b09a2/artifact/085fdc8a-2274-4365-8e6f-077b0185981a" },
-          { "type": "quiz", "label": "Quiz 4 - Orisdent", "url": "https://notebooklm.google.com/notebook/37e29ff4-625b-483d-8c04-3745ef9b09a2/artifact/2321f82d-07c2-4092-937c-988bb2f69954" },
-          { "type": "meeting", "label": "Formazione Orisdent con LUCA PELLEGRINI", "url": "https://app.read.ai/analytics/meetings/01KPQKTGCBMB45475B6AFR9DW4" }
+          { "type": "doc",        "label": "Mansionario - Paziente in ingresso: accoglienza, verifica presenza, registrazione nuovo paziente e controllo agenda contabile", "url": "https://drive.google.com/file/d/1UISO3nfURdhsbe8w0XtefwP5kSAIRfCL/view?usp=sharing" },
+          { "type": "video",      "label": "Video - Accoglienza, verifica presenza, registrazione nuovo paziente e controllo agenda contabile", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/bcf7e867-86a0-4808-be00-8c5e7abcdfe6" },
+          { "type": "chat",       "label": "Chat - AI ADC Group",                                              "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/preview" },
+          { "type": "flashcards", "label": "Flashcards - Mansionario parte 2",                                 "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/17d6bae2-b8a7-47e6-bbee-dbc250e6dc1f" },
+          { "type": "quiz",       "label": "Quiz 4",                                                           "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/ecfbb4c5-0d99-4ea6-ab85-66be2e46c4f2" },
+          { "type": "video",      "label": "Training Orisdent - Parte 2 PDC",                                  "url": "https://drive.google.com/file/d/1-4b7ZUIYQqK3nj6R-WdrPH6bqAssvOAF/view?usp=sharing" },
+          { "type": "task",       "label": "Task Orisdent - seconda parte",                                    "url": "" }
         ]
       },
       {
         "numero": "5",
-        "title": "Training dentale",
+        "title": "Mansionario - Paziente in Uscita: controllo prestazioni, allegati e agenda contabile",
         "items": [
-          { "type": "video", "label": "Training dentale", "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/1bbe069a-aedc-48e3-9355-f68682b23033" },
-          { "type": "chat", "label": "Chat - AI ADC Group", "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/preview" },
-          { "type": "quiz", "label": "Quiz 5 - Training dentale", "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/288ec5ba-744f-4ade-b4d6-82fe06ea8212" },
-          { "type": "video", "label": "Training - Viaggio del dentista", "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/50521bc5-b31f-49ed-b518-0aa071e416ac" },
-          { "type": "flashcards", "label": "Flashcards - Training dentale / Viaggio del dentista", "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/b846e511-cb2d-4a05-b7c7-e2b74cf3a383" },
-          { "type": "quiz", "label": "Quiz 6 - Viaggio del dentista", "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/cea23f85-048b-452f-b1ac-c3abf4de93fa" }
+          { "type": "doc",        "label": "Mansionario - Paziente in Uscita: controllo inserimento prestazioni eseguite, allegati, successivo appuntamento e saldo cartella", "url": "https://drive.google.com/file/d/1fp6wCQRoQEPj9wmgPg6SQuSB2ASb3FK9/view?usp=sharing" },
+          { "type": "video",      "label": "Video - Controllo inserimento prestazioni eseguita, allegati, presenza successivo appuntamento e controllo saldo cartella attuale e pregressi", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/270022ce-b830-4a88-8f29-8d236004a8ee" },
+          { "type": "chat",       "label": "Chat - AI ADC Group",                                              "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/preview" },
+          { "type": "flashcards", "label": "Flashcards - Mansionario parte 3",                                 "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/0b5d424b-dd2d-4ea8-930d-4aed386527e3" },
+          { "type": "quiz",       "label": "Quiz 5",                                                           "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/a11e2eb7-6678-4d64-be28-eb9d084bac31" },
+          { "type": "task",       "label": "Task Orisdent - terza parte",                                      "url": "" }
         ]
       },
       {
         "numero": "6",
-        "title": "Operational Check In Check Out Flow + Assicurazioni",
+        "title": "Mansionario - Presentazione PDC, inserimento Task e invio fattura + Assicurazioni",
         "items": [
-          { "type": "video", "label": "Operational Check In Check Out Flow", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/a808ca73-222b-45f6-b4e2-6f74a98b9d6f" },
-          { "type": "video", "label": "Gestire le Assicurazioni", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/e0a2dcea-1532-4a6d-9b7f-33c0cc43a72d" },
-          { "type": "video", "label": "Video assicurazione", "url": "https://drive.google.com/drive/folders/1eBBSQjxTc1ENs-iRJ51zuVMTTwEmid14?usp=sharing" },
-          { "type": "chat", "label": "Chat - AI ADC Group", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/preview" },
-          { "type": "flashcards", "label": "Convenzioni - Flashcards", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/579c81b2-d860-4b89-95c8-c8d863500d1e" },
-          { "type": "quiz", "label": "Quiz 7 - Assicurazioni", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/7305188c-9a76-4d73-855e-e3b72f7a3100" }
+          { "type": "doc",        "label": "Mansionario - Presentazione PDC, inserimento Task e invio fattura al back office", "url": "https://drive.google.com/file/d/1DnhMap0eiNhyCHb4sFcXlFdeN0ouLCGZ/view?usp=sharing" },
+          { "type": "video",      "label": "Video - Mansionario - Presentazione PDC, inserimento Task e invio fattura al back office", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/267b5376-3f60-4208-a28e-8fa799a002ab" },
+          { "type": "video",      "label": "Video - Assicurazioni",                                            "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/437e6904-5d95-45d4-b20d-eebfa54949b0" },
+          { "type": "flashcards", "label": "Mappa Mentale Assicurazioni",                                      "url": "https://drive.google.com/file/d/1YcTOZrGvLHaJ1N38naGXW9FmAVW6X9v0/view?usp=sharing" },
+          { "type": "chat",       "label": "Chat - AI ADC Group",                                              "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/preview" },
+          { "type": "flashcards", "label": "Flashcards - Mansionario parte 4",                                 "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/fb6cb6a1-6d73-4c43-b5d7-39095aa2ab99" },
+          { "type": "quiz",       "label": "Quiz 6",                                                           "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/d6f0f88e-fafd-4630-9e20-dc2a31edec5d" },
+          { "type": "task",       "label": "Task Orisdent - quarta parte",                                     "url": "" }
+        ]
+      },
+      {
+        "numero": "7",
+        "title": "Mansionario - Creazione Agenda Contabile, Prestazione PDC (Assicurazione) e Recall PDC Sospesi",
+        "items": [
+          { "type": "doc",        "label": "Mansionario - Creazione Agenda Contabile, Prestazione PDC (Assicurazione), Recall PDC Sospesi", "url": "https://drive.google.com/file/d/114k-hWmm2IQAKOz-XLFmRDH7l2FxY8px/view?usp=sharing" },
+          { "type": "doc",        "label": "Daily Job Routine - Check Out",                                    "url": "https://adcohubsrl-my.sharepoint.com/:w:/g/personal/marllon_depaula_adcohub_it/IQCdTcuBA6RrQJ4ND3jUzxlWAXIzTsrL-jQY_wFrBTAcPKY?e=gbus6b" },
+          { "type": "video",      "label": "Video Mansionario Check-Out - Creazione Agenda Contabile, Prestazione PDC (Assicurazione), Recall PDC Sospesi", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/15b9c03c-2445-4962-add1-3d7a4a402279" },
+          { "type": "chat",       "label": "Chat - AI ADC Group",                                              "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/preview" },
+          { "type": "flashcards", "label": "Flashcards - Mansionario Check Out parte 1",                       "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/f6e1342e-6cfb-4acc-a7b9-4a8e1b517b18" },
+          { "type": "quiz",       "label": "Quiz 7 - Mansionario Check Out parte 1",                           "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/28d518c5-6aa8-4cf7-b1c4-1cd9b6cc2f7f" },
+          { "type": "task",       "label": "Task Orisdent - quinta parte",                                     "url": "" }
+        ]
+      },
+      {
+        "numero": "📚",
+        "label": "Materiale di Supporto",
+        "title": "Risorse aggiuntive per la formazione",
+        "items": [
+          { "type": "video",   "label": "Training base Orisdent",                          "url": "https://drive.google.com/file/d/19oIZB3qtOe-u7B319FORHiE9eksMw-xB/view" },
+          { "type": "meeting", "label": "Formazione Orisdent con LUCA PELLEGRINI",         "url": "https://app.read.ai/analytics/meetings/01KPQKTGCBMB45475B6AFR9DW4" },
+          { "type": "chat",    "label": "Chat - AI ADC Group",                             "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/preview" },
+          { "type": "video",   "label": "Gestire le Assicurazioni",                        "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/e0a2dcea-1532-4a6d-9b7f-33c0cc43a72d" },
+          { "type": "video",   "label": "Video assicurazione",                             "url": "https://drive.google.com/drive/folders/1eBBSQjxTc1ENs-iRJ51zuVMTTwEmid14?usp=sharing" }
         ]
       }
     ]
