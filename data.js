@@ -170,7 +170,7 @@ const roles = [
         "items": [
           { "type": "video",      "label": "Training dentale",                                                  "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/1bbe069a-aedc-48e3-9355-f68682b23033" },
           { "type": "chat",       "label": "Chat - AI ADC Group",                                              "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/preview" },
-          { "type": "flashcards", "label": "Mappa Mentale Odontoiatri ed Igienisti",                           "url": "https://miro.com/app/board/uXjVHQvNOPI=/?share_link_id=848717962619" },
+          { "type": "doc",        "label": "Mappa Mentale Odontoiatri ed Igienisti",                           "url": "https://miro.com/app/board/uXjVHQvNOPI=/?share_link_id=848717962619" },
           { "type": "doc",        "label": "Piacere, io sono... dottori e igienisti",                          "url": "https://adcohubsrl-my.sharepoint.com/:b:/g/personal/marllon_depaula_adcohub_it/IQDNYZbpl2VNTb1wNsZvE2A5AUIPE035RTKxkGWpo1TR6-c?e=msJBAo" },
           { "type": "flashcards", "label": "Flashcards - Training Dentale",                                    "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/b846e511-cb2d-4a05-b7c7-e2b74cf3a383" },
           { "type": "quiz",       "label": "Quiz 2 - Training Dentale",                                        "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/288ec5ba-744f-4ade-b4d6-82fe06ea8212" }
@@ -222,7 +222,7 @@ const roles = [
           { "type": "doc",        "label": "Mansionario - Presentazione PDC, inserimento Task e invio fattura al back office", "url": "https://drive.google.com/file/d/1DnhMap0eiNhyCHb4sFcXlFdeN0ouLCGZ/view?usp=sharing" },
           { "type": "video",      "label": "Video - Mansionario - Presentazione PDC, inserimento Task e invio fattura al back office", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/267b5376-3f60-4208-a28e-8fa799a002ab" },
           { "type": "video",      "label": "Video - Assicurazioni",                                            "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/437e6904-5d95-45d4-b20d-eebfa54949b0" },
-          { "type": "flashcards", "label": "Mappa Mentale Assicurazioni",                                      "url": "https://drive.google.com/file/d/1YcTOZrGvLHaJ1N38naGXW9FmAVW6X9v0/view?usp=sharing" },
+          { "type": "doc",        "label": "Mappa Mentale Assicurazioni",                                      "url": "https://drive.google.com/file/d/1YcTOZrGvLHaJ1N38naGXW9FmAVW6X9v0/view?usp=sharing" },
           { "type": "chat",       "label": "Chat - AI ADC Group",                                              "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/preview" },
           { "type": "flashcards", "label": "Flashcards - Mansionario parte 4",                                 "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/fb6cb6a1-6d73-4c43-b5d7-39095aa2ab99" },
           { "type": "quiz",       "label": "Quiz 6",                                                           "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/d6f0f88e-fafd-4630-9e20-dc2a31edec5d" },
@@ -265,7 +265,7 @@ const roles = [
         "items": [
           { "type": "video",      "label": "Training dentale",                                                  "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/1bbe069a-aedc-48e3-9355-f68682b23033" },
           { "type": "chat",       "label": "Chat - AI ADC Group",                                              "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/preview" },
-          { "type": "flashcards", "label": "Mappa Mentale Odontoiatri ed Igienisti",                           "url": "https://miro.com/app/board/uXjVHQvNOPI=/?share_link_id=848717962619" },
+          { "type": "doc",        "label": "Mappa Mentale Odontoiatri ed Igienisti",                           "url": "https://miro.com/app/board/uXjVHQvNOPI=/?share_link_id=848717962619" },
           { "type": "doc",        "label": "Piacere, io sono... dottori e igienisti",                          "url": "https://adcohubsrl-my.sharepoint.com/:b:/g/personal/marllon_depaula_adcohub_it/IQDNYZbpl2VNTb1wNsZvE2A5AUIPE035RTKxkGWpo1TR6-c?e=msJBAo" },
           { "type": "flashcards", "label": "Flashcards - Training Dentale",                                    "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/b846e511-cb2d-4a05-b7c7-e2b74cf3a383" },
           { "type": "quiz",       "label": "Quiz 2 - Training Dentale",                                        "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/288ec5ba-744f-4ade-b4d6-82fe06ea8212" }
@@ -317,7 +317,7 @@ const roles = [
           { "type": "doc",        "label": "Mansionario - Presentazione PDC, inserimento Task e invio fattura al back office", "url": "https://drive.google.com/file/d/1DnhMap0eiNhyCHb4sFcXlFdeN0ouLCGZ/view?usp=sharing" },
           { "type": "video",      "label": "Video - Mansionario - Presentazione PDC, inserimento Task e invio fattura al back office", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/267b5376-3f60-4208-a28e-8fa799a002ab" },
           { "type": "video",      "label": "Video - Assicurazioni",                                            "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/437e6904-5d95-45d4-b20d-eebfa54949b0" },
-          { "type": "flashcards", "label": "Mappa Mentale Assicurazioni",                                      "url": "https://drive.google.com/file/d/1YcTOZrGvLHaJ1N38naGXW9FmAVW6X9v0/view?usp=sharing" },
+          { "type": "doc",        "label": "Mappa Mentale Assicurazioni",                                      "url": "https://drive.google.com/file/d/1YcTOZrGvLHaJ1N38naGXW9FmAVW6X9v0/view?usp=sharing" },
           { "type": "chat",       "label": "Chat - AI ADC Group",                                              "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/preview" },
           { "type": "flashcards", "label": "Flashcards - Mansionario parte 4",                                 "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/fb6cb6a1-6d73-4c43-b5d7-39095aa2ab99" },
           { "type": "quiz",       "label": "Quiz 6",                                                           "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/d6f0f88e-fafd-4630-9e20-dc2a31edec5d" },
