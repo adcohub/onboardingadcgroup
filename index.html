@@ -5,1982 +5,1276 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Onboarding ADC Group</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
+    /* ===== Design tokens ===== */
     :root {
-      --blue-dark: #0D3B6E;
+      --blue-navy: #0D3B6E;
       --blue-mid: #1565C0;
       --blue-light: #1E88E5;
       --blue-pale: #E3F2FD;
-      --blue-glow: rgba(21,101,192,0.12);
       --accent: #00ACC1;
+      --accent-deep: #0097A7;
       --accent-light: #E0F7FA;
-      --surface: #FFFFFF;
-      --bg: #F4F7FC;
-      --bg-card: #FFFFFF;
+
       --text-primary: #0D1B2A;
       --text-secondary: #4A5568;
       --text-muted: #8A9BB0;
+
+      --surface: #FFFFFF;
+      --bg: #F4F7FC;
       --border: rgba(13,59,110,0.10);
       --border-strong: rgba(13,59,110,0.22);
+
+      --success: #2E7D32;
+      --success-bg: #E8F5E9;
+      --success-border: #A5D6A7;
+      --success-deep: #1B5E20;
+      --warning: #FFA000;
+      --warning-bg: #FFF8E1;
+      --warning-fg: #7a5800;
+      --danger: #C62828;
+      --danger-bg: #FFEBEE;
+      --danger-border: #EF9A9A;
+
+      --gradient-header: linear-gradient(160deg, #0D3B6E 0%, #1565C0 55%, #0097A7 100%);
+      --gradient-brand: linear-gradient(135deg, #1565C0, #00ACC1);
+      --gradient-rule: linear-gradient(90deg, #1565C0, #00ACC1);
+      --gradient-success: linear-gradient(135deg, #1B5E20, #2E7D32);
+      --gradient-active: linear-gradient(135deg, #EFF6FF 0%, #F0FDFF 100%);
+
       --shadow-sm: 0 2px 8px rgba(13,59,110,0.07);
       --shadow-md: 0 6px 24px rgba(13,59,110,0.10);
       --shadow-lg: 0 16px 48px rgba(13,59,110,0.14);
+      --shadow-cta: 0 4px 14px rgba(21,101,192,0.30);
+      --shadow-cta-hover: 0 8px 22px rgba(21,101,192,0.40);
+      --shadow-modal: 0 32px 80px rgba(10,25,47,0.35);
+
       --radius-sm: 8px;
       --radius-md: 14px;
       --radius-lg: 20px;
       --radius-xl: 28px;
+      --pill: 100px;
+
+      --ease: cubic-bezier(.4, 0, .2, 1);
+
+      --tp-video-bg: #FCE4EC;      --tp-video-fg: #C2185B;
+      --tp-flashcards-bg: #EDE7F6; --tp-flashcards-fg: #6A1FC2;
+      --tp-quiz-bg: #FBE9E7;       --tp-quiz-fg: #BF360C;
+      --tp-chat-bg: #E0F2F1;       --tp-chat-fg: #00695C;
+      --tp-meeting-bg: #E3F2FD;    --tp-meeting-fg: #1565C0;
+      --tp-doc-bg: #E8EAF6;        --tp-doc-fg: #283593;
+      --tp-task-bg: #F1F8E9;       --tp-task-fg: #558B2F;
     }
 
+    /* ===== Reset ===== */
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
-
     body {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text-primary);
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
+    button { font: inherit; }
 
-    /* ── HEADER ── */
+    /* ===== Header (welcome + working) ===== */
     .header {
-      background: linear-gradient(160deg, #0D3B6E 0%, #1565C0 55%, #0097A7 100%);
-      padding: 0;
-      position: relative;
-      overflow: hidden;
+      background: var(--gradient-header);
+      position: relative; overflow: hidden;
     }
-
     .header::before {
-      content: '';
-      position: absolute;
-      top: -80px; right: -80px;
-      width: 400px; height: 400px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.04);
-      pointer-events: none;
+      content:''; position:absolute; top:-80px; right:-80px;
+      width:400px; height:400px; border-radius:50%;
+      background: rgba(255,255,255,0.04); pointer-events:none;
     }
-
     .header::after {
-      content: '';
-      position: absolute;
-      bottom: -120px; left: -60px;
-      width: 340px; height: 340px;
-      border-radius: 50%;
-      background: rgba(0,172,193,0.12);
-      pointer-events: none;
+      content:''; position:absolute; bottom:-120px; left:-60px;
+      width:340px; height:340px; border-radius:50%;
+      background: rgba(0,172,193,0.12); pointer-events:none;
     }
 
-    .header-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 52px 40px 48px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    /* — Welcome mode — */
+    .header-welcome-inner {
+      max-width: 720px; margin: 0 auto;
+      padding: 60px 40px 56px;
+      display: flex; flex-direction: column; align-items: center;
       text-align: center;
-      gap: 0;
-      position: relative;
-      z-index: 1;
+      position: relative; z-index: 1;
     }
-
-    .logo-wrap {
-      background: rgba(255, 255, 255, 0);
-      border: none;
-      padding: 0;
-      flex-shrink: 0;
-      margin-bottom: 28px;
-    }
-
-    .logo-wrap img {
-      max-height: 64px;
-      max-width: 220px;
-      display: block;
+    .header-welcome-logo { margin-bottom: 24px; }
+    .header-welcome-logo img {
+      height: 50px; max-width: 220px;
       filter: brightness(0) invert(1);
+      display: block;
     }
-
-    .header-text { flex: 1; width: 100%; }
-
-    .header-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(0,172,193,0.25);
-      border: 1px solid rgba(0,172,193,0.5);
-      color: #B2EBF2;
-      font-size: 0.75em;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      padding: 5px 12px;
-      border-radius: 100px;
-      margin-bottom: 20px;
+    .header-welcome h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.9em, 4vw, 2.5em);
+      font-weight: 700; color: white;
+      line-height: 1.15; letter-spacing: -0.3px;
+      margin-top: 14px;
+      text-wrap: balance;
     }
-
-    .header h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.9em, 4vw, 2.8em);
-      font-weight: 700;
-      color: white;
-      line-height: 1.15;
-      margin-bottom: 10px;
-      letter-spacing: -0.3px;
-    }
-
-    .header-sub {
+    .header-welcome .sub {
       color: rgba(255,255,255,0.72);
-      font-size: 1.05em;
-      font-weight: 300;
-      letter-spacing: 0.2px;
+      font-size: 15px; font-weight: 300;
+      margin-top: 10px; letter-spacing: 0.1px;
     }
 
-    .header-stats {
-      display: flex;
-      gap: 28px;
-      margin-top: 28px;
-      justify-content: center;
-      align-items: center;
+    /* — Working mode — */
+    .header-working .header-inner {
+      max-width: 1280px; margin: 0 auto;
+      padding: 26px 48px 28px;
+      display: flex; align-items: center; gap: 28px;
+      position: relative; z-index: 1;
+    }
+    .header-brand {
+      display: flex; align-items: center; gap: 18px;
+      flex-shrink: 0; min-width: 0;
+    }
+    .header-brand img {
+      height: 34px; max-width: 180px;
+      filter: brightness(0) invert(1);
+      display: block; flex-shrink: 0;
+    }
+    .header-brand .divider-v {
+      width: 1px; height: 38px; background: rgba(255,255,255,0.18);
+      flex-shrink: 0;
+    }
+    .header-title-block {
+      display: flex; flex-direction: column; gap: 2px; min-width: 0;
+    }
+    .header-title-block h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px; font-weight: 700; color: white;
+      line-height: 1.15; letter-spacing: -0.2px;
+      white-space: nowrap;
+    }
+    .header-title-block .sub {
+      color: rgba(255,255,255,0.72);
+      font-size: 13px; font-weight: 400;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
-    .stat {
-      text-align: left;
-    }
-
-    .stat-num {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.8em;
-      font-weight: 700;
-      color: white;
-      line-height: 1;
-    }
-
-    .stat-label {
-      font-size: 0.78em;
-      color: rgba(255,255,255,0.58);
-      font-weight: 400;
-      margin-top: 3px;
-      letter-spacing: 0.3px;
-    }
-
-    .stat-divider {
-      width: 1px;
-      height: 44px;
-      background: rgba(255,255,255,0.18);
-    }
-
-    /* ── MAIN LAYOUT ── */
-    main {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 48px 40px 80px;
-    }
-
-    /* ── SECTION TITLE ── */
-    .section-title {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .section-label {
-      font-size: 0.72em;
-      font-weight: 600;
-      letter-spacing: 1.8px;
+    /* Eyebrow badge */
+    .header-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 10.5px; font-weight: 600; letter-spacing: 1.6px;
       text-transform: uppercase;
-      color: var(--text-muted);
+      color: rgba(178,235,242,0.95);
+      background: rgba(0,172,193,0.22);
+      border: 1px solid rgba(0,172,193,0.4);
+      padding: 3px 9px; border-radius: var(--pill);
+      white-space: nowrap;
     }
-
-    .section-line {
-      flex: 1;
-      height: 1px;
-      background: var(--border);
+    .header-working .header-eyebrow { align-self: flex-start; margin-bottom: 4px; }
+    .header-welcome .header-eyebrow { align-self: center; }
+    .pulse-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: #80DEEA;
+      animation: pulse 1.8s ease-in-out infinite;
     }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(.6); } }
 
-    /* ── ROLE CARDS ── */
-    #roles {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 16px;
-      margin-bottom: 52px;
+    .header-right {
+      display: flex; align-items: center; gap: 12px;
+      flex-shrink: 0; margin-left: auto;
     }
+    .global-pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: var(--pill); padding: 8px 14px 8px 12px;
+      color: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+    }
+    .global-pill .gp-label {
+      font-size: 10.5px; font-weight: 500;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 0.3px; text-transform: uppercase;
+      line-height: 1.1;
+    }
+    .global-pill .gp-value {
+      font-feature-settings: 'tnum';
+      font-weight: 700; font-size: 12.5px; color: white;
+      line-height: 1.1;
+    }
+    .global-pill .pbar { width: 72px; height: 4px; background: rgba(255,255,255,0.22); border-radius: 99px; overflow: hidden; }
+    .global-pill .pfill {
+      height: 100%; background: linear-gradient(90deg, #80DEEA, #B2EBF2);
+      border-radius: 99px; transition: width 0.45s var(--ease);
+    }
+    .reset-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: var(--pill);
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.06); backdrop-filter: blur(8px);
+      color: rgba(255,255,255,0.78);
+      font-size: 12px; font-weight: 500; cursor: pointer;
+      transition: all 0.22s var(--ease);
+    }
+    .reset-btn:hover { background: rgba(255,80,80,0.18); border-color: rgba(255,120,120,0.45); color: white; }
 
+    /* ===== Main layout ===== */
+    main { max-width: 1280px; margin: 0 auto; padding: 36px 48px 80px; }
+
+    .section-title { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .section-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 1.8px;
+      text-transform: uppercase; color: var(--text-muted);
+    }
+    .section-line { flex: 1; height: 1px; background: var(--border); }
+    .section-meta { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+
+    /* ===== Role grid ===== */
+    .roles-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+      margin-bottom: 40px;
+    }
+    @media (max-width: 1100px) {
+      .roles-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+    }
     .role-card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 28px 22px;
-      cursor: pointer;
-      transition: all 0.25s cubic-bezier(.4,0,.2,1);
-      position: relative;
-      overflow: hidden;
+      padding: 18px 18px 16px;
+      cursor: pointer; position: relative; overflow: hidden;
+      transition: all 0.22s var(--ease);
+      display: flex; flex-direction: column; gap: 12px;
     }
-
     .role-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--blue-mid), var(--accent));
-      opacity: 0;
-      transition: opacity 0.25s;
+      content:''; position:absolute; top:0; left:0; right:0; height:3px;
+      background: var(--gradient-rule); opacity: 0; transition: opacity 0.22s;
     }
-
-    .role-card:hover, .role-card.active {
+    .role-card:hover {
+      border-color: rgba(21,101,192,0.4);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+    .role-card.active {
       border-color: var(--blue-mid);
       box-shadow: var(--shadow-lg);
-      transform: translateY(-4px);
+      background: var(--gradient-active);
     }
+    .role-card:hover::before, .role-card.active::before { opacity: 1; }
 
-    .role-card:hover::before, .role-card.active::before {
-      opacity: 1;
-    }
-
-    .role-card.active {
-      background: linear-gradient(135deg, #EBF4FF 0%, #F0FDFF 100%);
-    }
-
+    .role-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .role-icon {
-      width: 46px; height: 46px;
-      border-radius: var(--radius-sm);
+      width: 38px; height: 38px; border-radius: 10px;
       background: var(--blue-pale);
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.4em;
-      margin-bottom: 14px;
-      transition: background 0.25s;
-    }
-
-    .role-card:hover .role-icon, .role-card.active .role-icon {
-      background: linear-gradient(135deg, var(--blue-mid), var(--accent));
-    }
-
-    .role-card:hover .role-icon span, .role-card.active .role-icon span {
-      filter: brightness(0) invert(1);
-    }
-
-    .role-name {
-      font-size: 0.97em;
-      font-weight: 600;
-      color: var(--text-primary);
-      line-height: 1.35;
-    }
-
-    .role-count {
-      font-size: 0.78em;
-      color: var(--text-muted);
-      margin-top: 5px;
-      font-weight: 400;
-    }
-
-    /* ── WELCOME ── */
-    .welcome-message {
-      text-align: center;
-      padding: 80px 20px;
-    }
-
-    .welcome-icon {
-      width: 72px; height: 72px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--blue-pale), var(--accent-light));
-      display: flex; align-items: center; justify-content: center;
-      font-size: 2em;
-      margin: 0 auto 24px;
-      border: 2px solid var(--border);
-    }
-
-    .welcome-message h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 2em;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 12px;
-    }
-
-    .welcome-message p {
-      font-size: 1.05em;
-      color: var(--text-secondary);
-      font-weight: 300;
-    }
-
-    /* ── ROLE DETAIL ── */
-    .role-header {
-      margin-bottom: 36px;
-    }
-
-    .role-header-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .role-title-block h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 2em;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-    }
-
-    .role-subtitle {
-      font-size: 0.9em;
-      color: var(--text-muted);
-      font-weight: 400;
-    }
-
-    .role-progress-pill {
-      background: var(--blue-pale);
-      border: 1.5px solid rgba(21,101,192,0.2);
-      border-radius: 100px;
-      padding: 8px 18px;
-      font-size: 0.83em;
-      font-weight: 600;
       color: var(--blue-mid);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
+      transition: all 0.22s var(--ease);
+    }
+    .role-card:hover .role-icon, .role-card.active .role-icon {
+      background: var(--gradient-brand); color: white;
+    }
+    .role-mini-pill {
+      font-size: 10.5px; font-weight: 700;
+      background: var(--success-bg); color: var(--success);
+      border: 1px solid var(--success-border);
+      padding: 2px 7px; border-radius: var(--pill);
+      display: none; align-items: center; gap: 4px;
+    }
+    .role-mini-pill.show { display: inline-flex; }
+    .role-name { font-size: 14px; font-weight: 600; color: var(--text-primary); line-height: 1.3; }
+    .role-meta {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 11.5px; color: var(--text-muted); font-weight: 500;
+      font-feature-settings: 'tnum';
+    }
+    .role-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--text-muted); flex-shrink: 0; }
+    .role-progress-thin {
+      height: 3px; background: var(--border); border-radius: 99px; overflow: hidden;
+      margin-top: 2px;
+    }
+    .role-progress-thin .fill {
+      height: 100%; background: var(--gradient-rule); border-radius: 99px;
+      transition: width 0.5s var(--ease);
     }
 
-    .progress-dot {
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      animation: pulse-dot 1.8s ease-in-out infinite;
-    }
-
-    @keyframes pulse-dot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(0.7); }
-    }
-
-    .role-divider {
-      height: 1px;
-      background: linear-gradient(90deg, var(--border-strong), transparent);
-      margin-top: 20px;
-    }
-
-    /* ── MODULE CARD ── */
-    .module {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      margin-bottom: 20px;
-      overflow: hidden;
-      transition: box-shadow 0.25s;
-      animation: fadeSlide 0.35s ease both;
-    }
-
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .module:hover { box-shadow: var(--shadow-md); }
-
-    .module-head {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      padding: 24px 28px;
+    /* ===== Role detail ===== */
+    .role-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 24px; flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 18px;
       border-bottom: 1px solid var(--border);
-      background: linear-gradient(90deg, rgba(21,101,192,0.03) 0%, transparent 100%);
     }
-
-    .module-number {
-      width: 40px; height: 40px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--blue-mid), var(--accent));
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'Playfair Display', serif;
-      font-size: 0.95em;
-      font-weight: 700;
-      color: white;
-      flex-shrink: 0;
-      box-shadow: 0 3px 10px rgba(21,101,192,0.3);
+    .role-title-block { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .role-title-block .role-tag {
+      font-size: 11px; font-weight: 700; letter-spacing: 1.6px;
+      text-transform: uppercase; color: var(--blue-mid);
     }
-
-    .module-title-wrap { flex: 1; }
-
-    .module-label {
-      font-size: 0.68em;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 3px;
-    }
-
-    .module h3 {
-      font-size: 1.02em;
-      font-weight: 600;
+    .role-title-block h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 26px; font-weight: 700;
       color: var(--text-primary);
-      line-height: 1.4;
+      letter-spacing: -0.2px; line-height: 1.15;
     }
-
-    .module-body {
-      padding: 0;
+    .role-title-block .subtitle {
+      font-size: 13px; color: var(--text-muted); margin-top: 2px;
     }
-
-    /* ── ACTIVITY LIST ROW ── */
-    .activity-list {
-      display: flex;
-      flex-direction: column;
+    .role-stats { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .stat-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 14px; border-radius: var(--pill);
+      background: var(--blue-pale);
+      border: 1px solid rgba(21,101,192,0.18);
+      font-size: 12px; font-weight: 600; color: var(--blue-mid);
     }
+    .stat-pill .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    .btn-piano {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 14px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: white; cursor: pointer;
+      font-size: 12.5px; font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.18s var(--ease);
+    }
+    .btn-piano:hover {
+      border-color: var(--blue-mid); color: var(--blue-mid);
+      background: var(--blue-pale);
+    }
+    .btn-piano.warning {
+      border-color: rgba(255,160,0,0.4); color: #7a5800; background: #FFFBF0;
+    }
+    .btn-piano.warning:hover { border-color: var(--warning); background: var(--warning-bg); }
 
+    .index-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 16px 0 18px;
+      font-size: 12.5px;
+    }
+    .index-row .left { color: var(--text-muted); font-weight: 500; }
+    .index-row .left strong { color: var(--text-primary); font-weight: 700; font-feature-settings: 'tnum'; }
+
+    /* ===== Module ===== */
+    .modules-list { display: flex; flex-direction: column; gap: 14px; }
+    .module {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden;
+      transition: box-shadow 0.22s var(--ease);
+    }
+    .module:hover { box-shadow: var(--shadow-md); }
+    .module.all-done { border-color: var(--success-border); }
+    .module.all-done .module-head { background: linear-gradient(90deg, rgba(46,125,50,0.05), transparent 60%); }
+    .module.all-done .module-number {
+      background: linear-gradient(135deg, var(--success-deep), var(--success));
+    }
+    .module-head {
+      display: flex; align-items: center; gap: 18px;
+      padding: 20px 24px;
+      background: linear-gradient(90deg, rgba(21,101,192,0.03), transparent 60%);
+    }
+    .module-number {
+      width: 40px; height: 40px; border-radius: 11px;
+      background: var(--gradient-brand);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 16px; font-weight: 700; color: white;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(21,101,192,0.28);
+    }
+    .module-number.material {
+      background: linear-gradient(135deg, #6A1FC2, #00ACC1);
+      box-shadow: 0 4px 12px rgba(106,31,194,0.25);
+      font-family: 'DM Sans', sans-serif; font-size: 18px;
+    }
+    .module-title-wrap { flex: 1; min-width: 0; }
+    .module-eyebrow {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 1.4px;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .module-eyebrow .sep {
+      width: 3px; height: 3px; border-radius: 50%;
+      background: var(--text-muted); opacity: 0.55; flex-shrink: 0;
+    }
+    .module h3 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15.5px; font-weight: 600; color: var(--text-primary);
+      line-height: 1.4; text-wrap: pretty;
+    }
+    .module-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .done-badge {
+      display: none; align-items: center; gap: 5px;
+      font-size: 11px; font-weight: 600; color: var(--success);
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      border-radius: var(--pill); padding: 4px 11px;
+      white-space: nowrap;
+    }
+    .done-badge.visible { display: inline-flex; }
+    .module-progress-mini {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 11.5px; font-weight: 600; color: var(--text-muted);
+      font-feature-settings: 'tnum';
+    }
+    .module-progress-mini .mini-bar { width: 90px; height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .module-progress-mini .mini-fill { height: 100%; background: var(--gradient-rule); border-radius: 99px; transition: width 0.45s var(--ease); }
+
+    /* ===== Activity row ===== */
+    .activity-list { display: flex; flex-direction: column; }
     .activity-row {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 13px 28px;
-      border-bottom: 1px solid var(--border);
-      transition: background 0.18s ease;
-      min-height: 56px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center; gap: 14px;
+      padding: 12px 24px;
+      border-top: 1px solid var(--border);
+      transition: background 0.16s ease;
+      min-height: 60px;
     }
-
-    .activity-row:last-child {
-      border-bottom: none;
-      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-    }
-
-    .activity-row:hover {
-      background: rgba(21,101,192,0.025);
-    }
-
-    .activity-row.row-done {
-      background: rgba(46,125,50,0.025);
-    }
-
-    .activity-row.row-done .activity-name {
+    .activity-row:hover { background: rgba(21,101,192,0.02); }
+    .activity-row.done { background: rgba(46,125,50,0.025); }
+    .activity-row.done .activity-title {
       color: var(--text-muted);
       text-decoration: line-through;
-      text-decoration-color: rgba(46,125,50,0.35);
+      text-decoration-color: rgba(46,125,50,0.32);
+      text-decoration-thickness: 1.5px;
     }
-
-    /* Type pill — left */
-    .type-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px 4px 8px;
-      border-radius: 6px;
-      font-size: 0.72em;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-      white-space: nowrap;
-      flex-shrink: 0;
-      width: 110px;
-      justify-content: flex-start;
-    }
-
-    .type-pill .pill-dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
+    .activity-tile {
+      width: 36px; height: 36px; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center;
       flex-shrink: 0;
     }
-
-    .type-pill.tp-video      { background: #FCE4EC; color: #C2185B; }
-    .type-pill.tp-video .pill-dot { background: #D81B60; }
-    .type-pill.tp-flashcards { background: #EDE7F6; color: #6A1FC2; }
-    .type-pill.tp-flashcards .pill-dot { background: #7B1FA2; }
-    .type-pill.tp-quiz       { background: #FBE9E7; color: #BF360C; }
-    .type-pill.tp-quiz .pill-dot { background: #E64A19; }
-    .type-pill.tp-chat       { background: #E0F2F1; color: #00695C; }
-    .type-pill.tp-chat .pill-dot { background: #00897B; }
-    .type-pill.tp-meeting    { background: #E3F2FD; color: #1565C0; }
-    .type-pill.tp-meeting .pill-dot { background: #1976D2; }
-    .type-pill.tp-doc        { background: #E8EAF6; color: #283593; }
-    .type-pill.tp-doc .pill-dot { background: #303F9F; }
-    .type-pill.tp-task       { background: #F1F8E9; color: #558B2F; }
-    .type-pill.tp-task .pill-dot { background: #689F38; }
-
-    /* Name — center */
-    .activity-name {
-      flex: 1;
-      font-size: 0.9em;
-      font-weight: 500;
-      color: var(--text-primary);
-      line-height: 1.4;
-      transition: color 0.2s, text-decoration 0.2s;
+    .activity-content { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .activity-title {
+      font-size: 13.5px; font-weight: 500; color: var(--text-primary);
+      line-height: 1.4; transition: color 0.18s, text-decoration 0.18s;
+      text-wrap: pretty;
     }
-
-    /* Actions — right */
-    .activity-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
+    .activity-meta {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 11px; color: var(--text-muted); font-weight: 500;
     }
-
+    .activity-meta .type {
+      font-weight: 600; font-size: 10.5px;
+      letter-spacing: 0.4px; text-transform: uppercase;
+    }
+    .activity-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .btn-open {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border-strong);
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
       background: white;
-      cursor: pointer;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.8em;
-      font-weight: 600;
+      font-size: 12px; font-weight: 600;
       color: var(--text-secondary);
-      text-decoration: none;
-      transition: all 0.18s ease;
-      white-space: nowrap;
+      text-decoration: none; cursor: pointer;
+      transition: all 0.18s var(--ease);
     }
-
     .btn-open:hover {
-      border-color: var(--blue-mid);
-      color: var(--blue-mid);
+      border-color: var(--blue-mid); color: var(--blue-mid);
       background: var(--blue-pale);
     }
+    .btn-open.disabled { opacity: 0.45; pointer-events: none; }
 
-    .btn-open svg { flex-shrink: 0; }
-
-    /* Upload row */
-    .activity-row.upload-row {
-      background: linear-gradient(90deg, rgba(21,101,192,0.02) 0%, transparent 100%);
-      padding: 14px 28px;
-    }
-
-    .upload-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 18px;
-      border-radius: var(--radius-sm);
-      border: none;
-      background: linear-gradient(135deg, var(--blue-mid) 0%, var(--accent) 100%);
-      cursor: pointer;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.83em;
-      font-weight: 600;
-      color: white;
-      transition: all 0.2s ease;
-      box-shadow: 0 3px 10px rgba(21,101,192,0.25);
-    }
-
-    .upload-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(21,101,192,0.35);
-    }
-
-    /* ── CHECK BUTTON (Fatto?) ── */
-    .check-item-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border-strong);
+    .btn-check {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
       background: white;
-      cursor: pointer;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.8em;
-      font-weight: 600;
+      font-size: 12px; font-weight: 600;
       color: var(--text-muted);
-      transition: all 0.18s ease;
-      white-space: nowrap;
-      min-width: 86px;
-      justify-content: center;
+      cursor: pointer; min-width: 92px; justify-content: center;
+      transition: all 0.18s var(--ease);
     }
-
-    .check-item-btn:hover {
-      border-color: #2E7D32;
-      color: #2E7D32;
-      background: #E8F5E9;
+    .btn-check .check-dot {
+      width: 13px; height: 13px; border-radius: 50%;
+      border: 1.5px solid var(--text-muted);
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: all 0.18s var(--ease);
     }
-
-    .check-item-btn.done {
-      background: #E8F5E9;
-      border-color: #A5D6A7;
-      color: #2E7D32;
+    .btn-check:hover {
+      border-color: var(--success); color: var(--success); background: var(--success-bg);
     }
-
-    .check-item-btn.done:hover {
-      background: #FFEBEE;
-      border-color: #EF9A9A;
-      color: #C62828;
+    .btn-check:hover .check-dot { border-color: var(--success); }
+    .btn-check.done {
+      background: var(--success-bg); border-color: var(--success-border);
+      color: var(--success);
     }
-
-    .check-item-btn .chk-icon { font-size: 0.85em; }
-
-    @media (max-width: 768px) {
-      .activity-row { padding: 12px 18px; gap: 10px; flex-wrap: wrap; }
-      .type-pill { width: auto; }
-      .activity-actions { margin-left: auto; }
+    .btn-check.done .check-dot {
+      background: var(--success); border-color: var(--success); color: white;
     }
+    .btn-check.done:hover {
+      background: var(--danger-bg); border-color: var(--danger-border);
+      color: var(--danger);
+    }
+    .btn-check.done:hover .check-dot { background: var(--danger); border-color: var(--danger); }
 
-    /* ── MODAL ── */
+    /* Module footer */
+    .module-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px;
+      padding: 14px 24px;
+      background: linear-gradient(90deg, rgba(21,101,192,0.025), transparent);
+      border-top: 1px solid var(--border);
+    }
+    .module-footer .left {
+      font-size: 12px; color: var(--text-muted); font-weight: 500;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .btn-upload {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 16px; border-radius: var(--radius-sm);
+      border: none;
+      background: var(--gradient-brand); color: white;
+      font-size: 12.5px; font-weight: 600;
+      cursor: pointer; box-shadow: var(--shadow-cta);
+      transition: all 0.2s var(--ease);
+    }
+    .btn-upload:hover { transform: translateY(-1px); box-shadow: var(--shadow-cta-hover); }
+
+    /* ===== Modal ===== */
     .modal-backdrop {
       display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(10,25,47,0.55);
-      backdrop-filter: blur(4px);
+      position: fixed; inset: 0;
+      background: rgba(10,25,47,0.55); backdrop-filter: blur(4px);
       z-index: 1000;
-      align-items: center;
-      justify-content: center;
+      align-items: center; justify-content: center;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-      animation: fadeBg 0.25s ease;
-    }
-
-    @keyframes fadeBg {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
+    .modal-backdrop.open { display: flex; animation: fadeBg 0.25s ease; }
+    @keyframes fadeBg { from { opacity: 0; } to { opacity: 1; } }
     .modal-box {
-      background: var(--surface);
-      border-radius: var(--radius-xl);
-      width: 90%;
-      max-width: 500px;
-      padding: 44px;
-      box-shadow: 0 32px 80px rgba(10,25,47,0.35);
-      animation: slideModal 0.3s cubic-bezier(.4,0,.2,1);
+      background: var(--surface); border-radius: var(--radius-xl);
+      width: 90%; max-width: 520px;
+      padding: 36px 36px 32px;
+      box-shadow: var(--shadow-modal);
+      animation: slideModal 0.3s var(--ease);
       position: relative;
+      max-height: 88vh; overflow-y: auto;
     }
-
     @keyframes slideModal {
-      from { opacity: 0; transform: translateY(30px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from { opacity: 0; transform: translateY(28px) scale(0.97); }
+      to { opacity:1; transform: translateY(0) scale(1); }
     }
-
+    .modal-box.wide { max-width: 760px; }
     .modal-close {
-      position: absolute;
-      top: 18px; right: 18px;
-      width: 34px; height: 34px;
-      border-radius: 50%;
-      border: none;
-      background: var(--bg);
-      cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
+      position: absolute; top: 18px; right: 18px;
+      width: 30px; height: 30px; border-radius: 50%;
+      border: none; background: var(--bg);
       color: var(--text-muted);
-      font-size: 1.1em;
-      transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.18s;
     }
-
-    .modal-close:hover {
-      background: #FEE;
-      color: #C62828;
-    }
-
+    .modal-close:hover { background: var(--danger-bg); color: var(--danger); }
     .modal-icon {
-      width: 56px; height: 56px;
-      border-radius: var(--radius-md);
+      width: 52px; height: 52px; border-radius: 13px;
       background: linear-gradient(135deg, var(--blue-pale), var(--accent-light));
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.6em;
-      margin-bottom: 20px;
       border: 1px solid var(--border);
-    }
-
-    .modal-box h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.4em;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-    }
-
-    .modal-desc {
-      font-size: 0.88em;
-      color: var(--text-muted);
-      margin-bottom: 28px;
-      line-height: 1.6;
-    }
-
-    .form-field {
+      color: var(--blue-mid);
+      display: flex; align-items: center; justify-content: center;
       margin-bottom: 18px;
     }
-
-    .form-field label {
-      display: block;
-      font-size: 0.83em;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-bottom: 7px;
-      letter-spacing: 0.2px;
+    .modal-icon.warning { background: linear-gradient(135deg, #FFF8E1, #FFF3E0); border-color: rgba(255,160,0,0.25); color: var(--warning-fg); }
+    .modal-icon.success { background: linear-gradient(135deg, #E8F5E9, #E0F7FA); border-color: rgba(0,172,193,0.2); color: var(--accent-deep); }
+    .modal-box h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 21px; font-weight: 700;
+      color: var(--text-primary); letter-spacing: -0.15px;
+      margin-bottom: 6px;
     }
-
-    .form-field input {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1.5px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.93em;
-      color: var(--text-primary);
-      background: var(--bg);
-      transition: all 0.2s;
-      outline: none;
+    .modal-desc {
+      font-size: 13px; color: var(--text-muted);
+      margin-bottom: 22px; line-height: 1.55;
     }
-
-    .form-field input:focus {
-      border-color: var(--blue-mid);
-      background: white;
-      box-shadow: 0 0 0 3px rgba(21,101,192,0.1);
-    }
-
-    .form-submit {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: var(--radius-sm);
-      background: linear-gradient(135deg, var(--blue-mid), var(--accent));
-      color: white;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.95em;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-      box-shadow: 0 4px 14px rgba(21,101,192,0.3);
-      margin-top: 6px;
-    }
-
-    .form-submit:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 22px rgba(21,101,192,0.4);
-    }
-
-    .form-submit:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-      transform: none;
-    }
-
     .form-note {
-      margin-top: 14px;
-      padding: 11px 14px;
+      padding: 13px 14px;
       background: var(--accent-light);
       border-left: 3px solid var(--accent);
       border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      font-size: 0.82em;
-      color: #006064;
-      font-weight: 500;
-      line-height: 1.55;
+      font-size: 12.5px; color: #006064; font-weight: 500; line-height: 1.55;
+      margin-bottom: 18px;
     }
-
-    .cred-box {
-      margin-top: 20px;
-      background: #F8F9FF;
-      border: 1.5px solid rgba(21,101,192,0.2);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
-    }
-
-    .cred-title {
-      font-size: 0.72em;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--blue-mid);
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .cred-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .cred-row:last-child { border-bottom: none; }
-
-    .cred-label {
-      font-size: 0.78em;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .cred-value {
-      font-size: 0.85em;
-      font-weight: 600;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .copy-btn {
-      background: none;
-      border: 1px solid var(--border-strong);
-      border-radius: 5px;
-      padding: 2px 8px;
-      font-size: 0.75em;
-      color: var(--text-muted);
-      cursor: pointer;
-      font-family: 'DM Sans', sans-serif;
-      transition: all 0.2s;
-    }
-
-    .copy-btn:hover {
-      background: var(--blue-pale);
-      color: var(--blue-mid);
-      border-color: var(--blue-mid);
-    }
-
+    .form-note strong { font-weight: 700; }
     .drive-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      padding: 14px;
-      margin-top: 20px;
-      border: none;
-      border-radius: var(--radius-sm);
-      background: linear-gradient(135deg, #1B5E20, #2E7D32);
-      color: white;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.95em;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-      box-shadow: 0 4px 14px rgba(27,94,32,0.3);
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; padding: 13px;
+      border: none; border-radius: var(--radius-sm);
+      background: var(--gradient-success); color: white;
+      font-size: 13.5px; font-weight: 600;
+      cursor: pointer; box-shadow: 0 4px 14px rgba(27,94,32,0.30);
+      transition: all 0.2s var(--ease);
       text-decoration: none;
     }
+    .drive-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(27,94,32,0.4); }
 
-    .drive-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 22px rgba(27,94,32,0.4);
+    /* Piano */
+    .piano-progress {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 18px;
+      background: var(--bg); padding: 12px 16px;
+      border-radius: var(--radius-md); border: 1px solid var(--border);
     }
-
-    /* ── RESET BUTTON ── */
-    .reset-progress-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 18px;
-      border-radius: 100px;
-      border: 1.5px solid rgba(255,255,255,0.30);
-      background: rgba(255,255,255,0.10);
-      backdrop-filter: blur(8px);
-      color: rgba(255,255,255,0.85);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.82em;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.22s ease;
-      letter-spacing: 0.2px;
-      margin-top: 18px;
-    }
-
-    .reset-progress-btn:hover {
-      background: rgba(255,80,80,0.22);
-      border-color: rgba(255,120,120,0.5);
-      color: white;
-    }
-
-    /* ── CRED MODAL ── */
-    .cred-modal-box {
-      background: var(--surface);
-      border-radius: var(--radius-xl);
-      width: 90%;
-      max-width: 420px;
-      padding: 40px 36px 36px;
-      box-shadow: 0 32px 80px rgba(10,25,47,0.35);
-      animation: slideModal 0.3s cubic-bezier(.4,0,.2,1);
-      position: relative;
-    }
-
-    .cred-modal-box .modal-icon {
-      background: linear-gradient(135deg, #FFF8E1, #FFF3E0);
-      border-color: rgba(255,160,0,0.25);
-    }
-
-    .cred-modal-box h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.35em;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-    }
-
-    .cred-modal-desc {
-      font-size: 0.85em;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-      line-height: 1.6;
-    }
-
-    .cred-item {
-      background: var(--bg);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-      margin-bottom: 12px;
-    }
-
-    .cred-item-label {
-      font-size: 0.7em;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .cred-item-value-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .cred-item-value {
-      font-size: 1em;
-      font-weight: 600;
-      color: var(--text-primary);
-      word-break: break-all;
-      font-family: 'DM Sans', monospace;
-    }
-
-    .cred-copy-btn {
-      flex-shrink: 0;
-      background: white;
-      border: 1.5px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      padding: 5px 12px;
-      font-size: 0.78em;
-      font-weight: 600;
-      color: var(--text-secondary);
-      cursor: pointer;
-      font-family: 'DM Sans', sans-serif;
-      transition: all 0.2s;
-    }
-
-    .cred-copy-btn:hover {
-      background: var(--blue-pale);
-      color: var(--blue-mid);
-      border-color: var(--blue-mid);
-    }
-
-    .cred-warning {
-      margin-top: 18px;
-      padding: 12px 14px;
-      background: #FFF8E1;
-      border-left: 3px solid #FFA000;
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      font-size: 0.8em;
-      color: #7a5800;
-      font-weight: 500;
-      line-height: 1.6;
-    }
-
-    /* ── PROGRESS TRACKING ── */
-    .module-progress-bar-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 28px 0;
-    }
-
-    .module-progress-bar-track {
-      flex: 1;
-      height: 5px;
-      background: var(--border);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .module-progress-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--blue-mid), var(--accent));
-      border-radius: 99px;
-      transition: width 0.45s cubic-bezier(.4,0,.2,1);
-    }
-
-    .module-progress-label {
-      font-size: 0.72em;
-      font-weight: 600;
-      color: var(--text-muted);
-      white-space: nowrap;
-      min-width: 44px;
-      text-align: right;
-    }
-
-    .module-done-badge {
-      display: none;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.72em;
-      font-weight: 600;
-      color: #2E7D32;
-      background: #E8F5E9;
-      border: 1px solid #A5D6A7;
-      border-radius: 100px;
-      padding: 3px 10px;
-      white-space: nowrap;
-    }
-
-    .module-done-badge.visible { display: inline-flex; }
-
-    .module.all-done {
-      border-color: #A5D6A7;
-    }
-    .module.all-done .module-head {
-      background: linear-gradient(90deg, rgba(46,125,50,0.04) 0%, transparent 100%);
-    }
-    .module.all-done .module-number {
-      background: linear-gradient(135deg, #2E7D32, #388E3C);
-    }
-
-    /* Check button */
-    .check-item-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border-strong);
-      background: var(--bg);
-      cursor: pointer;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.8em;
-      font-weight: 600;
-      color: var(--text-muted);
-      transition: all 0.2s ease;
-      white-space: nowrap;
-      vertical-align: middle;
-    }
-
-    .check-item-btn:hover {
-      border-color: #2E7D32;
-      color: #2E7D32;
-      background: #E8F5E9;
-    }
-
-    .check-item-btn.done {
-      background: #E8F5E9;
-      border-color: #A5D6A7;
-      color: #2E7D32;
-    }
-
-    .check-item-btn.done:hover {
-      background: #FFEBEE;
-      border-color: #EF9A9A;
-      color: #C62828;
-    }
-
-    .check-item-btn .chk-icon { font-size: 0.9em; }
-
-    /* Global progress pill in header */
-    .global-progress-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 100px;
-      padding: 6px 14px;
-      font-size: 0.8em;
-      font-weight: 600;
-      color: rgba(255,255,255,0.9);
-      backdrop-filter: blur(6px);
-    }
-
-    .global-progress-pill .pill-bar {
-      width: 64px;
-      height: 4px;
-      background: rgba(255,255,255,0.25);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .global-progress-pill .pill-fill {
-      height: 100%;
-      background: #80DEEA;
-      border-radius: 99px;
-      transition: width 0.5s ease;
-    }
-
-    /* Toast */
-    .track-toast {
-      position: fixed;
-      bottom: 28px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background: #1B5E20;
-      color: white;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.85em;
-      font-weight: 500;
-      padding: 10px 22px;
-      border-radius: 100px;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s cubic-bezier(.4,0,.2,1);
-      z-index: 9999;
-      white-space: nowrap;
-      box-shadow: 0 4px 16px rgba(27,94,32,0.3);
-    }
-    .track-toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* ── PIANO FORMATIVO BUTTON ── */
-    .btn-piano-formativo {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 9px 18px;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border-strong);
-      background: white;
-      cursor: pointer;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.85em;
-      font-weight: 600;
-      color: var(--text-secondary);
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-    .btn-piano-formativo:hover {
-      border-color: var(--blue-mid);
-      color: var(--blue-mid);
-      background: var(--blue-pale);
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-sm);
-    }
-
-    /* ── PIANO FORMATIVO MODAL ── */
-    .piano-modal-box {
-      max-width: 760px;
-      max-height: 85vh;
-      display: flex;
-      flex-direction: column;
-      padding: 36px 40px 32px;
-    }
-    .piano-modal-scroll {
-      overflow-y: auto;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding-right: 4px;
-      margin-top: 4px;
-    }
-    .piano-progress-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-      background: var(--bg);
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-    .piano-progress-track {
-      flex: 1;
-      height: 7px;
-      background: var(--border);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-    .piano-progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--blue-mid), var(--accent));
-      border-radius: 99px;
-      transition: width 0.45s cubic-bezier(.4,0,.2,1);
-    }
-    .piano-progress-text {
-      font-size: 0.82em;
-      font-weight: 600;
-      color: var(--blue-mid);
-      white-space: nowrap;
-    }
-    .piano-day-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
+    .piano-progress .track { flex: 1; height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .piano-progress .fill { height: 100%; background: var(--gradient-rule); border-radius: 99px; transition: width 0.45s var(--ease); }
+    .piano-progress .text { font-size: 12px; font-weight: 600; color: var(--blue-mid); white-space: nowrap; font-feature-settings: 'tnum'; }
+    .piano-days { display: flex; flex-direction: column; gap: 8px; }
+    .piano-day {
+      display: grid; grid-template-columns: auto 1fr auto;
+      align-items: center; gap: 14px;
       padding: 14px 16px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      border: 1px solid var(--border); border-radius: var(--radius-md);
       background: var(--bg);
-      transition: all 0.2s;
-      flex-shrink: 0;
+      transition: all 0.18s var(--ease);
     }
-    .piano-day-row.piano-day-done {
-      border-color: #A5D6A7;
-      background: rgba(46,125,50,0.04);
+    .piano-day.done { border-color: var(--success-border); background: rgba(46,125,50,0.04); }
+    .piano-day .num {
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.3px;
+      color: var(--blue-mid); background: var(--blue-pale);
+      padding: 5px 9px; border-radius: 6px;
+      white-space: nowrap; min-width: 60px; text-align: center;
+      font-feature-settings: 'tnum';
     }
-    .piano-day-num {
-      font-size: 0.72em;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      color: var(--blue-mid);
-      background: var(--blue-pale);
-      padding: 5px 9px;
-      border-radius: 6px;
-      white-space: nowrap;
-      flex-shrink: 0;
-      margin-top: 2px;
-      min-width: 62px;
-      text-align: center;
+    .piano-day .content { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .piano-time { display: flex; align-items: center; gap: 10px; }
+    .piano-time .icon-wrap { color: var(--text-muted); display: flex; align-items: center; }
+    .piano-time .lbl {
+      font-size: 9.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      color: var(--text-muted); min-width: 75px;
     }
-    .piano-day-content {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .piano-time-block { display: flex; flex-direction: column; gap: 2px; }
-    .piano-time-label {
-      font-size: 0.63em;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-    .piano-time-text {
-      font-size: 0.84em;
-      font-weight: 500;
-      color: var(--text-primary);
-      line-height: 1.4;
-    }
-    /* ── OBIETTIVI MODAL ── */
-    .obiettivi-modal-box { max-width: 560px; }
-    .obiettivo-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    .piano-time .txt { font-size: 12.5px; font-weight: 500; color: var(--text-primary); line-height: 1.4; }
+    .obj-row {
+      display: grid; grid-template-columns: auto 1fr auto;
+      align-items: center; gap: 12px;
       padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      border: 1px solid var(--border); border-radius: var(--radius-md);
       background: var(--bg);
-      transition: all 0.2s;
       margin-bottom: 8px;
+      transition: all 0.18s var(--ease);
     }
-    .obiettivo-row.obiettivo-done { border-color: #A5D6A7; background: rgba(46,125,50,0.04); }
-    .obiettivo-modulo-tag {
-      font-size: 0.7em;
-      font-weight: 700;
-      color: var(--blue-mid);
-      background: var(--blue-pale);
-      padding: 4px 9px;
-      border-radius: 6px;
-      white-space: nowrap;
-      flex-shrink: 0;
+    .obj-row.done { border-color: var(--success-border); background: rgba(46,125,50,0.04); }
+    .obj-mod {
+      font-size: 10.5px; font-weight: 700; color: var(--blue-mid);
+      background: var(--blue-pale); padding: 4px 9px; border-radius: 6px;
+      white-space: nowrap; font-feature-settings: 'tnum';
     }
-    .obiettivo-text {
-      flex: 1;
-      font-size: 0.87em;
-      font-weight: 500;
-      color: var(--text-primary);
-      line-height: 1.4;
-      transition: all 0.2s;
+    .obj-text {
+      font-size: 13px; font-weight: 500; color: var(--text-primary);
+      line-height: 1.4; text-wrap: pretty;
     }
-    .obiettivo-row.obiettivo-done .obiettivo-text {
+    .obj-row.done .obj-text {
       color: var(--text-muted);
       text-decoration: line-through;
       text-decoration-color: rgba(46,125,50,0.4);
     }
-    .piano-check-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 13px;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border-strong);
-      background: white;
-      cursor: pointer;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.79em;
-      font-weight: 600;
-      color: var(--text-muted);
-      transition: all 0.18s;
-      white-space: nowrap;
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 28px; left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--success-deep); color: white;
+      font-size: 13px; font-weight: 500;
+      padding: 10px 22px; border-radius: var(--pill);
+      opacity: 0; pointer-events: none;
+      transition: all 0.25s var(--ease);
+      z-index: 9999; white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(27,94,32,0.30);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast .check-glyph {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+      display: inline-flex; align-items: center; justify-content: center;
       flex-shrink: 0;
     }
-    .piano-check-btn:hover { border-color: #2E7D32; color: #2E7D32; background: #E8F5E9; }
-    .piano-check-btn.done { background: #E8F5E9; border-color: #A5D6A7; color: #2E7D32; }
-    .piano-check-btn.done:hover { background: #FFEBEE; border-color: #EF9A9A; color: #C62828; }
 
-    /* ── FOOTER ── */
     footer {
-      text-align: center;
-      padding: 32px 20px;
+      text-align: center; padding: 28px 20px;
       border-top: 1px solid var(--border);
-      font-size: 0.8em;
-      color: var(--text-muted);
+      font-size: 12px; color: var(--text-muted);
+      background: var(--bg);
     }
 
-    /* ── RESPONSIVE ── */
-    @media (max-width: 768px) {
-      .header-inner { padding: 36px 24px 32px; }
-      .header-stats { gap: 18px; flex-wrap: wrap; justify-content: center; }
-      main { padding: 32px 20px 60px; }
-      .header-stats { gap: 18px; }
-      .stat-num { font-size: 1.4em; }
-      .module-head { padding: 18px 20px; }
-      .module-body { padding: 16px 20px 20px; }
-      .modal-box { padding: 32px 24px; }
-      .role-header-top { flex-direction: column; }
-      #roles { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .header-working .header-inner { padding: 20px 24px; gap: 20px; flex-wrap: wrap; }
+      .header-right { width: 100%; justify-content: flex-end; }
+      main { padding: 28px 24px 60px; }
+    }
+    @media (max-width: 720px) {
+      .roles-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+      .activity-row { grid-template-columns: auto 1fr; gap: 12px; }
+      .activity-actions { grid-column: 2; justify-content: flex-end; }
+      .module-head { gap: 12px; padding: 16px 18px; }
+      .activity-row { padding: 12px 18px; }
+      .module-footer { padding: 12px 18px; flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
 <body>
 
-<header class="header">
-  <div class="header-inner">
-    <div class="logo-wrap">
-      <img src="logo.png" alt="Advanced Dental Center" />
-    </div>
-    <div class="header-text">
-      <div class="header-badge">
-        <span>●</span> Programma di Formazione
-      </div>
-      <h1>Onboarding ADC Group</h1>
-      <p class="header-sub">Percorso di formazione per funzione aziendale</p>
-      <div class="header-stats">
-        <div class="stat">
-          <div class="stat-num">5</div>
-          <div class="stat-label">Funzioni</div>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-          <div class="stat-num">30+</div>
-          <div class="stat-label">Moduli</div>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-          <div class="stat-num">100%</div>
-          <div class="stat-label">Digitale</div>
-        </div>
-        <div class="stat-divider" id="progressDivider" style="display:none;"></div>
-        <div class="global-progress-pill" id="globalProgressPill" style="display:none;">
-          <div class="pill-bar"><div class="pill-fill" id="globalPillFill" style="width:0%"></div></div>
-          <span id="globalProgressText">0%</span> completato
-        </div>
-      </div>
-      <button class="reset-progress-btn" id="resetBtn" onclick="resetProgress()" style="display:none;">
-        ↺ Azzera attività completate
-      </button>
-    </div>
-  </div>
-</header>
-
-<div class="track-toast" id="trackToast"></div>
-
+<header id="appHeader"></header>
 
 <main>
-  <div class="section-title">
-    <span class="section-label">Seleziona la tua funzione</span>
-    <div class="section-line"></div>
-  </div>
-
-  <section id="roles"></section>
-
-  <section id="content">
-    <div class="welcome-message">
-      <div class="welcome-icon">🎯</div>
-      <h2>Benvenuto in ADC Group</h2>
-      <p>Seleziona la tua funzione in alto per iniziare il percorso di formazione</p>
+  <section id="rolesSection">
+    <div class="section-title">
+      <span class="section-label">Funzioni</span>
+      <div class="section-line"></div>
+      <span class="section-meta">Seleziona il tuo ruolo per iniziare</span>
     </div>
+    <div id="roles" class="roles-grid"></div>
   </section>
+
+  <section id="content"></section>
 </main>
 
-<!-- Modal Carica Risultato -->
+<footer>© 2025 ADC Group · Advanced Dental Center · Portale di Onboarding Interno</footer>
+
+<!-- Modali -->
 <div id="uploadModal" class="modal-backdrop">
   <div class="modal-box">
-    <button class="modal-close" id="modalCloseBtn">✕</button>
-    <div class="modal-icon">📤</div>
-    <h2>Carica Risultato Quiz</h2>
-
-    <div class="form-note" style="margin-top:0; margin-bottom:20px;">
-      <strong>⚠️ Importante — caricare i risultati dei quiz</strong><br><br>
-      <strong>Come caricare?</strong><br>
-      Al termine del quiz, acquisire uno screenshot dell'intero schermo e salvarlo con il seguente formato: <em>Nome Cognome + numero del quiz svolto</em>. Successivamente, caricare il file cliccando sulla cartella sottostante.
-    </div>
-    <button class="drive-btn" id="openDriveBtn" onclick="openDrive()">
-      <svg width="20" height="20" viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>
-      Apri Cartella Google Drive
+    <button class="modal-close" id="uploadClose" aria-label="Chiudi">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>
+    <div class="modal-icon">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/><polyline points="16 16 12 12 8 16"/></svg>
+    </div>
+    <h2>Carica Risultato Quiz</h2>
+    <p class="modal-desc">Carica gli screenshot dei quiz svolti nella cartella condivisa del tuo ruolo.</p>
+    <div class="form-note">
+      <strong>⚠ Importante — caricare i risultati dei quiz</strong><br><br>
+      <strong>Come caricare?</strong>
+      Al termine del quiz, acquisire uno screenshot dell'intero schermo e salvarlo con il seguente formato:
+      <em>Nome Cognome + numero del quiz svolto</em>. Successivamente, caricare il file cliccando sulla cartella sottostante.
+    </div>
+    <a class="drive-btn" id="openDriveBtn" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg">
+        <path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/>
+        <path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/>
+        <path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/>
+        <path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/>
+        <path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/>
+        <path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/>
+      </svg>
+      Apri Cartella Google Drive
+    </a>
   </div>
 </div>
 
-<!-- Modal Obiettivi da Raggiungere -->
+<div id="pianoModal" class="modal-backdrop">
+  <div class="modal-box wide">
+    <button class="modal-close" id="pianoClose">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="modal-icon success">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><polyline points="3 6 4 7 6 5"/><polyline points="3 12 4 13 6 11"/><polyline points="3 18 4 19 6 17"/></svg>
+    </div>
+    <h2 id="pianoTitle">Piano Formativo</h2>
+    <p class="modal-desc" id="pianoDesc"></p>
+    <div class="piano-progress">
+      <div class="track"><div class="fill" id="pianoFill"></div></div>
+      <span class="text" id="pianoText">0 / 0 giorni completati</span>
+    </div>
+    <div class="piano-days" id="pianoList"></div>
+  </div>
+</div>
+
 <div id="obiettiviModal" class="modal-backdrop">
-  <div class="modal-box obiettivi-modal-box">
-    <button class="modal-close" id="obiettiviModalClose">✕</button>
-    <div class="modal-icon" style="background:linear-gradient(135deg,#FFF8E1,#FFF3E0);border-color:rgba(255,160,0,0.2);">🎯</div>
-    <h2 id="obiettiviModalTitle">Obiettivi da Raggiungere</h2>
-    <p class="modal-desc" id="obiettiviModalDesc"></p>
-    <div class="piano-progress-wrap">
-      <div class="piano-progress-track">
-        <div class="piano-progress-fill" id="obiettiviPillFill" style="width:0%"></div>
-      </div>
-      <span class="piano-progress-text" id="obiettiviProgressText">0 / 0 obiettivi raggiunti</span>
+  <div class="modal-box">
+    <button class="modal-close" id="obiettiviClose">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="modal-icon warning">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+    </div>
+    <h2 id="obiettiviTitle">Obiettivi Operativi</h2>
+    <p class="modal-desc">Obiettivi operativi da raggiungere modulo per modulo. Segnala il raggiungimento durante l'affiancamento.</p>
+    <div class="piano-progress">
+      <div class="track"><div class="fill" id="obiettiviFill"></div></div>
+      <span class="text" id="obiettiviText">0 / 0 obiettivi raggiunti</span>
     </div>
     <div id="obiettiviList"></div>
   </div>
 </div>
 
-<!-- Modal Piano Formativo -->
-<div id="pianoFormativoModal" class="modal-backdrop">
-  <div class="modal-box piano-modal-box">
-    <button class="modal-close" id="pianoModalClose">✕</button>
-    <div class="modal-icon" style="background:linear-gradient(135deg,#E8F5E9,#E0F7FA);border-color:rgba(0,172,193,0.2);">📋</div>
-    <h2 id="pianoModalTitle">Piano Formativo</h2>
-    <p class="modal-desc" id="pianoModalDesc"></p>
-    <div class="piano-progress-wrap">
-      <div class="piano-progress-track">
-        <div class="piano-progress-fill" id="pianoPillFill" style="width:0%"></div>
-      </div>
-      <span class="piano-progress-text" id="pianoProgressText">0 / 20 giorni completati</span>
-    </div>
-    <div class="piano-modal-scroll" id="pianoDaysList"></div>
-  </div>
-</div>
-
-<footer>
-  <p>© 2025 ADC Group · Advanced Dental Center · Portale di Onboarding Interno</p>
-</footer>
+<div class="toast" id="toast"></div>
 
 <script src="data.js"></script>
 <script>
-  const rolesContainer = document.getElementById("roles");
-  const contentContainer = document.getElementById("content");
-  const modal = document.getElementById("uploadModal");
-  const closeBtn = document.getElementById("modalCloseBtn");
+/* ============================================================
+   Inline SVG icons (Lucide stroke style)
+   ============================================================ */
+const ICONS = {
+  folder:        '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M2 10h20"/></svg>',
+  phone:         '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>',
+  'log-in':      '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>',
+  'log-out':     '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
+  'trending-up': '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',
+  play:          '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/></svg>',
+  layers:        '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+  'help-circle': '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+  'message-square': '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+  video:         '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>',
+  'file-text':   '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>',
+  'check-square':'<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+  'upload-cloud':'<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/><polyline points="16 16 12 12 8 16"/></svg>',
+  target:        '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+  'list-checks': '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><polyline points="3 6 4 7 6 5"/><polyline points="3 12 4 13 6 11"/><polyline points="3 18 4 19 6 17"/></svg>',
+  check:         '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  'arrow-up-right':'<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>',
+  'rotate-ccw':  '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>',
+  'alert-circle':'<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+  sun:           '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>',
+  'cloud-sun':   '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"/><path d="M5.22 5.22l1.42 1.42"/><path d="M20 12h2"/><path d="M15.97 5.97 17.39 4.55"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg>',
+};
+function icon(name, size, sw) {
+  const tpl = ICONS[name] || '';
+  return tpl.replace(/ICONSIZE/g, size || 18).replace(/ICONSW/g, sw || 1.75);
+}
 
-  let currentFolderId = '';
-  let currentRole = null;
+/* ============================================================
+   Role + activity type config
+   ============================================================ */
+const ROLE_ICONS = {
+  "Back Office": "folder",
+  "Centralino": "phone",
+  "Check In": "log-in",
+  "Check Out": "log-out",
+  "Finance / Amministrazione / Contabilità": "trending-up"
+};
+const TYPE_CONFIG = {
+  video:      { icon: "play",            label: "Video",     bg: "var(--tp-video-bg)",       fg: "var(--tp-video-fg)" },
+  flashcards: { icon: "layers",          label: "Flashcard", bg: "var(--tp-flashcards-bg)",  fg: "var(--tp-flashcards-fg)" },
+  quiz:       { icon: "help-circle",     label: "Quiz",      bg: "var(--tp-quiz-bg)",        fg: "var(--tp-quiz-fg)" },
+  chat:       { icon: "message-square",  label: "AI Chat",   bg: "var(--tp-chat-bg)",        fg: "var(--tp-chat-fg)" },
+  meeting:    { icon: "video",           label: "Riunione",  bg: "var(--tp-meeting-bg)",     fg: "var(--tp-meeting-fg)" },
+  doc:        { icon: "file-text",       label: "Documento", bg: "var(--tp-doc-bg)",         fg: "var(--tp-doc-fg)" },
+  task:       { icon: "check-square",    label: "Task",      bg: "var(--tp-task-bg)",        fg: "var(--tp-task-fg)" }
+};
+const HAS_PIANO = { "Check In": true, "Check Out": true };
 
-  // ── PROGRESS STORAGE ──────────────────────────────────────────────────────
-  const STORAGE_KEY = 'adc_progress_v1';
-  let completed = {};
+/* ============================================================
+   Piano Formativo + Obiettivi data
+   ============================================================ */
+const PIANO_FORMATIVO = {
+  "Check In": [
+    { mattina: "Accoglienza + Modulo 1",                                             pomeriggio: "Osservazione Check Out, flusso pazienti" },
+    { mattina: "Modulo 2",                                                           pomeriggio: "Osservazione Check in" },
+    { mattina: "Osservazione Igienista",                                             pomeriggio: "Osservazione Odontoiatra (NB + FS)" },
+    { mattina: "Modulo 3",                                                           pomeriggio: "Affiancamento check in (responsabilità - verificare paziente arrivato e controllare stato dell'appuntamento)" },
+    { mattina: "Affiancamento Check In",                                             pomeriggio: "Affiancamento Check In" },
+    { mattina: "Modulo 4",                                                           pomeriggio: "Affiancamento Check In" },
+    { mattina: "Affiancamento Check In",                                             pomeriggio: "Affiancamento Check In (tutti precedente + verifica della presenza del PDC e dell'autorizazzione fermata)" },
+    { mattina: "Affiancamento Check In",                                             pomeriggio: "Affiancamento Check In" },
+    { mattina: "Affiancamento Check In",                                             pomeriggio: "Affiancamento Check In" },
+    { mattina: "Modulo 5",                                                           pomeriggio: "Affiancamento Check In" },
+    { mattina: "Affiancamento Check In",                                             pomeriggio: "Affiancamento Check In (tutti precedente + controllare prestazione + allegati e fattura)" },
+    { mattina: "Affiancamento Check In",                                             pomeriggio: "Affiancamento Check In" },
+    { mattina: "Affiancamento Check In",                                             pomeriggio: "Affiancamento Check In" },
+    { mattina: "Modulo 6",                              pomeriggio: "Affiancamento Check In (tutti precedente + invio pratica al Back Office)" },
+    { mattina: "Affiancamento Check In",                pomeriggio: "Affiancamento Check In" },
+   
+     { mattina: "Affiancamento Check In",                                             pomeriggio: "Affiancamento Check In" },
+    { mattina: "Autonomia con supervisione — Senior",   pomeriggio: "Autonomia con supervisione — Senior" },
+    { mattina: "Autonomia con supervisione — Senior",   pomeriggio: "Autonomia con supervisione — Senior" },
+    { mattina: "Autonomia + revisione dubbi — Senior",  pomeriggio: "Autonomia + revisione dubbi — Senior" },
+    { mattina: "Autonomia + revisione dubbi — Senior",  pomeriggio: "Autonomia + revisione dubbi — Senior" }
+  ],
+  "Check Out": [
+    { mattina: "Accoglienza + Modulo 1",                                             pomeriggio: "Osservazione Check Out, flusso pazienti" },
+    { mattina: "Modulo 2",                                                           pomeriggio: "Osservazione Check in" },
+    { mattina: "Osservazione Igienista",                                             pomeriggio: "Osservazione Odontoiatra (NB + FS)" },
+    { mattina: "Modulo 3",                                                           pomeriggio: "Affiancamento check in (responsabilità - verificare paziente arrivato e controllare stato dell'appuntamento)" },
+    { mattina: "Affiancamento Check In",                                             pomeriggio: "Affiancamento Check In" },
+    { mattina: "Modulo 4",                                                           pomeriggio: "Affiancamento Check In" },
+    { mattina: "Affiancamento Check In",                                             pomeriggio: "Affiancamento Check In (tutti precedente + verifica della presenza del PDC e dell'autorizazzione fermata)" },
+   
+    { mattina: "Modulo 5",                                                           pomeriggio: "Affiancamento Check In" },
+    { mattina: "Affiancamento Check In",                                             pomeriggio: "Affiancamento Check In (tutti precedente + controllare prestazione + allegati e fattura)" },
+    { mattina: "Affiancamento Check In",                                             pomeriggio: "Affiancamento Check In" },
+    
+    { mattina: "Modulo 6",                                                           pomeriggio: "Affiancamento Check Out (tutti precedente + presentare PDC medici junior)" },
+    { mattina: "Affiancamento Check Out",                                            pomeriggio: "Affiancamento Check Out" },
+    { mattina: "Affiancamento Check Out",                                            pomeriggio: "Affiancamento Check Out" },
+    { mattina: "Modulo 7",                                                           pomeriggio: "Affiancamento Check Out (tutti precedente + agenda contabile medici)" },
+    { mattina: "Affiancamento Check Out",                                            pomeriggio: "Affiancamento Check Out" },
+    { mattina: "Affiancamento Check Out",                                            pomeriggio: "Affiancamento Check Out" },
+    { mattina: "Affiancamento Check Out",                                            pomeriggio: "Affiancamento Check Out" },
+    { mattina: "Autonomia con supervisione + revisione eventuali dubbi - Check Out Senior", pomeriggio: "Autonomia con supervisione + revisione eventuali dubbi - Check Out Senior" },
+    { mattina: "Autonomia con supervisione + revisione eventuali dubbi - Check Out Senior", pomeriggio: "Autonomia con supervisione + revisione eventuali dubbi - Check Out Senior" },
+    { mattina: "Autonomia con supervisione + revisione eventuali dubbi - Check Out Senior", pomeriggio: "Autonomia con supervisione + revisione eventuali dubbi - Check Out Senior" }
+  ]
+};
+const OBIETTIVI = {
+  "Check In": [
+    { obiettivo: "Verificare paziente arrivato",                                  modulo: "2" },
+    { obiettivo: "Stato dell'appuntamento",                                       modulo: "2" },
+    { obiettivo: "Creare l'anagrafica",                                           modulo: "3" },
+    { obiettivo: "Verifica della presenza del PDC e dell'autorizzazione firmata", modulo: "4" },
+    { obiettivo: "Controllare prestazione, allegati e fattura",                   modulo: "5" },
+    { obiettivo: "Invio pratica al Back Office",                                  modulo: "6" }
+  ],
+  "Check Out": [
+    { obiettivo: "Verificare paziente arrivato",                                  modulo: "2" },
+    { obiettivo: "Stato dell'appuntamento",                                       modulo: "2" },
+    { obiettivo: "Creare l'anagrafica",                                           modulo: "3" },
+    { obiettivo: "Verifica della presenza del PDC e dell'autorizzazione firmata", modulo: "4" },
+    { obiettivo: "Controllare prestazione, allegati e fattura",                   modulo: "5" },
+    { obiettivo: "Invio pratica al Back Office",                                  modulo: "6" },
+    { obiettivo: "Agenda contabile medici",                                       modulo: "7" }
+  ]
+};
 
-  function loadProgress() {
-    try { completed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
-    catch { completed = {}; }
+/* ============================================================
+   Storage
+   ============================================================ */
+const STORAGE_KEY = 'adc_progress_v1';
+const PIANO_KEY   = 'adc_piano_v1';
+const OBJ_KEY     = 'adc_obiettivi_v1';
+
+let progress = safeLoad(STORAGE_KEY);
+let pianoProgress = safeLoad(PIANO_KEY);
+let objProgress   = safeLoad(OBJ_KEY);
+let activeRole = null;
+
+function safeLoad(k) { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch { return {}; } }
+function save(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+
+function itemKey(role, mi, ii) { return role + '||' + mi + '||' + ii; }
+function isDone(role, mi, ii) { return !!progress[itemKey(role, mi, ii)]; }
+function toggleDone(role, mi, ii) {
+  const k = itemKey(role, mi, ii);
+  progress[k] = !progress[k];
+  save(STORAGE_KEY, progress);
+  return progress[k];
+}
+function calcProgress(role) {
+  let total = 0, done = 0;
+  role.modules.forEach((m, mi) => (m.items || []).forEach((_, ii) => {
+    total++;
+    if (isDone(role.name, mi, ii)) done++;
+  }));
+  return { total, done, pct: total ? Math.round(done / total * 100) : 0 };
+}
+
+/* ============================================================
+   Header — welcome or working
+   ============================================================ */
+function renderHeader() {
+  const header = document.getElementById('appHeader');
+  if (!activeRole) {
+    header.className = 'header header-welcome';
+    header.innerHTML = `
+      <div class="header-welcome-inner">
+        <div class="header-welcome-logo"><img src="logo.png" alt="Advanced Dental Center" /></div>
+        <span class="header-eyebrow"><span class="pulse-dot"></span> Programma di Formazione</span>
+        <h1>Onboarding ADC Group</h1>
+        <p class="sub">Percorso di formazione per funzione aziendale</p>
+      </div>`;
+    return;
   }
-
-  function saveProgress() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(completed));
-  }
-
-  function itemKey(roleName, modIdx, itemIdx) {
-    return `${roleName}||${modIdx}||${itemIdx}`;
-  }
-
-  function isDone(roleName, modIdx, itemIdx) {
-    return !!completed[itemKey(roleName, modIdx, itemIdx)];
-  }
-
-  function toggle(roleName, modIdx, itemIdx) {
-    const k = itemKey(roleName, modIdx, itemIdx);
-    completed[k] = !completed[k];
-    saveProgress();
-    return completed[k];
-  }
-
-  function calcRoleProgress(role) {
-    let total = 0, done = 0;
-    role.modules.forEach((m, mi) => {
-      m.items && m.items.forEach((_, ii) => {
-        total++;
-        if (isDone(role.name, mi, ii)) done++;
-      });
-    });
-    return { total, done, pct: total ? Math.round(done / total * 100) : 0 };
-  }
-
-  // ── TOAST ─────────────────────────────────────────────────────────────────
-  let toastTimer;
-  function showToast(msg) {
-    const t = document.getElementById('trackToast');
-    t.textContent = msg;
-    t.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
-  }
-
-  // ── GLOBAL PROGRESS PILL ─────────────────────────────────────────────────
-  function updateGlobalPill(role) {
-    const { pct } = calcRoleProgress(role);
-    document.getElementById('globalProgressPill').style.display = 'inline-flex';
-    document.getElementById('progressDivider').style.display = '';
-    document.getElementById('globalPillFill').style.width = pct + '%';
-    document.getElementById('globalProgressText').textContent = pct + '%';
-    // Show reset button only if there's progress
-    const resetBtn = document.getElementById('resetBtn');
-    if (resetBtn) resetBtn.style.display = pct > 0 ? 'inline-flex' : 'none';
-  }
-
-  // ── ROLE CARDS ────────────────────────────────────────────────────────────
-  const roleIcons = {
-    "Back Office": "🗂️",
-    "Centralino": "📞",
-    "Check In": "✅",
-    "Check Out": "🚪",
-    "Finance / Amministrazione / Contabilità": "📊"
-  };
-
-    const typeConfig = {
-      video:      { icon: "▶",  label: "Video",      cls: "type-video",      pill: "tp-video" },
-      flashcards: { icon: "📚", label: "Flashcard",  cls: "type-flashcards", pill: "tp-flashcards" },
-      quiz:       { icon: "📝", label: "Quiz",       cls: "type-quiz",       pill: "tp-quiz" },
-      chat:       { icon: "💬", label: "AI Chat",    cls: "type-chat",       pill: "tp-chat" },
-      meeting:    { icon: "📞", label: "Riunione",   cls: "type-meeting",    pill: "tp-meeting" },
-      doc:        { icon: "📄", label: "Documento",  cls: "type-doc",        pill: "tp-doc" },
-      task:       { icon: "✏️", label: "Task",       cls: "type-task",       pill: "tp-task" }
-    };
-
-  let activeCard = null;
-
-  loadProgress();
-
-  roles.forEach((role, i) => {
-    const card = document.createElement("div");
-    card.className = "role-card";
-    const { pct } = calcRoleProgress(role);
-    card.innerHTML = `
-      <div class="role-icon"><span>${roleIcons[role.name] || "📋"}</span></div>
-      <div class="role-name">${role.name}</div>
-      <div class="role-count">${role.modules.length} moduli${pct > 0 ? ` · ${pct}% completato` : ''}</div>
-    `;
-    card.onclick = () => {
-      if (activeCard) activeCard.classList.remove("active");
-      activeCard = card;
-      card.classList.add("active");
-      currentRole = role;
-      showRole(role);
-      updateGlobalPill(role);
-    };
-    rolesContainer.appendChild(card);
-  });
-
-  // ── RENDER ROLE ───────────────────────────────────────────────────────────
-  function showRole(role) {
-    const { done: totalDone, total } = calcRoleProgress(role);
-    const hasPiano = role.name === 'Check In' || role.name === 'Check Out';
-
-    let html = `
-      <div class="role-header">
-        <div class="role-header-top">
-          <div class="role-title-block">
-            <h2>${roleIcons[role.name] || "📋"} ${role.name}</h2>
-            <p class="role-subtitle">Seleziona le risorse di ogni modulo per continuare la tua formazione</p>
-          </div>
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            ${hasPiano ? `<button type="button" class="btn-piano-formativo" onclick="openPianoFormativo('${role.name}')">📋 Piano Formativo</button>` : ''}
-            ${hasPiano ? `<button type="button" class="btn-piano-formativo" onclick="openObiettivi('${role.name}')" style="border-color:rgba(255,160,0,0.5);color:#7a5800;background:#FFF8E1;">🎯 Obiettivi</button>` : ''}
-            <div class="role-progress-pill">
-              <span class="progress-dot"></span>
-              ${totalDone} di ${total} attività completate
+  const { pct } = calcProgress(activeRole);
+  const showPill = pct > 0;
+  header.className = 'header header-working';
+  header.innerHTML = `
+    <div class="header-inner">
+      <div class="header-brand">
+        <img src="logo.png" alt="Advanced Dental Center" />
+        <div class="divider-v"></div>
+        <div class="header-title-block">
+          <span class="header-eyebrow"><span class="pulse-dot"></span> Programma di Formazione</span>
+          <h1>Onboarding ADC Group</h1>
+          <div class="sub">Funzione: ${activeRole.name}</div>
+        </div>
+      </div>
+      <div class="header-right">
+        ${showPill ? `
+          <div class="global-pill">
+            <div class="pbar"><div class="pfill" style="width:${pct}%"></div></div>
+            <div style="display:flex;flex-direction:column;line-height:1.1;">
+              <span class="gp-label">Progresso</span>
+              <span class="gp-value">${pct}%</span>
             </div>
+          </div>
+          <button class="reset-btn" onclick="resetProgress()" title="Azzera attività completate">
+            ${icon('rotate-ccw', 13, 2)} Azzera
+          </button>` : ''}
+      </div>
+    </div>`;
+}
+
+/* ============================================================
+   Role grid
+   ============================================================ */
+function renderRoles() {
+  const container = document.getElementById('roles');
+  container.innerHTML = roles.map(role => {
+    const { total, done, pct } = calcProgress(role);
+    const isActive = activeRole && activeRole.name === role.name;
+    const allDone = total > 0 && done === total;
+    const shortName = role.name === "Finance / Amministrazione / Contabilità"
+      ? "Finance · Amministrazione" : role.name;
+    return `
+      <div class="role-card${isActive ? ' active' : ''}" data-role="${role.name}">
+        <div class="role-card-head">
+          <div class="role-icon">${icon(ROLE_ICONS[role.name] || 'folder', 20, 2)}</div>
+          <span class="role-mini-pill${allDone ? ' show' : ''}">${icon('check', 11, 3)} Completato</span>
+        </div>
+        <div>
+          <div class="role-name">${shortName}</div>
+          <div class="role-meta">
+            <span>${role.modules.length} moduli</span>
+            <span class="dot"></span>
+            <span>${total} risorse</span>
+            ${pct > 0 ? `<span class="dot"></span><span style="color:${pct === 100 ? 'var(--success)' : 'var(--blue-mid)'}">${pct}%</span>` : ''}
           </div>
         </div>
-        <div class="role-divider"></div>
+        <div class="role-progress-thin"><div class="fill" style="width:${pct}%"></div></div>
+      </div>`;
+  }).join('');
+  container.querySelectorAll('.role-card').forEach(card => {
+    card.addEventListener('click', () => {
+      activeRole = roles.find(r => r.name === card.dataset.role);
+      renderHeader();
+      renderRoles();
+      renderRoleDetail();
+      document.getElementById('content').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+}
+
+/* ============================================================
+   Role detail (modules)
+   ============================================================ */
+function renderRoleDetail() {
+  const content = document.getElementById('content');
+  if (!activeRole) { content.innerHTML = ''; return; }
+
+  const { total, done } = calcProgress(activeRole);
+  const hasPiano = !!HAS_PIANO[activeRole.name];
+  const pianoDays = (PIANO_FORMATIVO[activeRole.name] || []).length;
+
+  let html = `
+    <div class="role-header">
+      <div class="role-title-block">
+        <span class="role-tag">Percorso · ${activeRole.name}</span>
+        <h2>${activeRole.modules.length} moduli per padroneggiare il ruolo</h2>
+        <div class="subtitle">Apri ciascuna risorsa per consultarla, poi segnalala come "Fatto?" per tracciare il tuo percorso.</div>
       </div>
-    `;
+      <div class="role-stats">
+        <div class="stat-pill"><span class="dot"></span><span>${done} / ${total} attività</span></div>
+        ${hasPiano ? `<button class="btn-piano" onclick="openPiano('${activeRole.name}')">${icon('list-checks', 14)} Piano Formativo</button>` : ''}
+        ${hasPiano ? `<button class="btn-piano warning" onclick="openObiettivi('${activeRole.name}')">${icon('target', 14)} Obiettivi</button>` : ''}
+      </div>
+    </div>
 
-    role.modules.forEach((m, modIdx) => {
-      const items = m.items || [];
-      let modDone = 0;
-      items.forEach((_, ii) => { if (isDone(role.name, modIdx, ii)) modDone++; });
-      const modTotal = items.length;
-      const modPct = modTotal ? Math.round(modDone / modTotal * 100) : 0;
-      const allDone = modTotal > 0 && modDone === modTotal;
-      const modLabelText = m.label || ('Modulo ' + m.numero);
+    <div class="index-row">
+      <div class="left"><strong>${activeRole.modules.length}</strong> moduli · <strong>${total}</strong> risorse${hasPiano ? ` · <strong>${pianoDays}</strong> giorni di affiancamento` : ''}</div>
+    </div>
 
-      let resourcesHTML = '<div class="activity-list">';
-      items.forEach((item, itemIdx) => {
-        const cfg = typeConfig[item.type] || { icon: "🔗", label: item.type, cls: "", pill: "" };
-        const label = item.label || cfg.label;
-        const done = isDone(role.name, modIdx, itemIdx);
-        const openBtn = item.url
-          ? `<a href="${item.url}" target="_blank" class="btn-open">Apri<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>`
-          : '';
-        resourcesHTML += `
-          <div class="activity-row${done ? ' row-done' : ''}" id="row-${modIdx}-${itemIdx}">
-            <span class="type-pill ${cfg.pill}">
-              <span class="pill-dot"></span>${cfg.label}
-            </span>
-            <span class="activity-name">${label}</span>
-            <div class="activity-actions">
-              ${openBtn}
-              <button type="button" class="check-item-btn ${done ? 'done' : ''}" id="chk-${modIdx}-${itemIdx}"
-                onclick="handleCheck('${role.name}',${modIdx},${itemIdx})">
-                <span class="chk-icon">${done ? '✓' : '○'}</span>${done ? 'Fatto' : 'Fatto?'}
-              </button>
+    <div class="modules-list">`;
+
+  activeRole.modules.forEach((m, mi) => {
+    const items = m.items || [];
+    const modTotal = items.length;
+    const modDone = items.reduce((acc, _, ii) => acc + (isDone(activeRole.name, mi, ii) ? 1 : 0), 0);
+    const modPct = modTotal ? Math.round(modDone / modTotal * 100) : 0;
+    const allDone = modTotal > 0 && modDone === modTotal;
+    const isMaterial = m.numero === '📚';
+    const numLabel = isMaterial ? '★' : (allDone ? icon('check', 18, 3) : m.numero);
+    const eyebrow = isMaterial ? 'Materiale di Supporto' : (m.label || `Modulo ${m.numero}`);
+
+    let rowsHtml = items.map((item, ii) => {
+      const done = isDone(activeRole.name, mi, ii);
+      const cfg = TYPE_CONFIG[item.type] || { icon: 'file-text', label: item.type, bg: 'var(--bg)', fg: 'var(--text-muted)' };
+      const hasUrl = item.url && item.url.length > 0;
+      const openBtn = hasUrl
+        ? `<a href="${item.url}" target="_blank" rel="noopener" class="btn-open">Apri ${icon('arrow-up-right', 12, 2.25)}</a>`
+        : `<span class="btn-open disabled">Apri ${icon('arrow-up-right', 12, 2.25)}</span>`;
+      return `
+        <div class="activity-row${done ? ' done' : ''}" data-row="${mi}-${ii}">
+          <div class="activity-tile" style="background:${cfg.bg};color:${cfg.fg}">${icon(cfg.icon, 18, 2)}</div>
+          <div class="activity-content">
+            <div class="activity-title">${item.label}</div>
+            <div class="activity-meta">
+              <span class="type" style="color:${cfg.fg}">${cfg.label}</span>
+              ${!hasUrl ? `<span class="sep" style="width:3px;height:3px;border-radius:50%;background:var(--text-muted);opacity:0.5"></span><span>Risorsa interna</span>` : ''}
             </div>
-          </div>`;
-      });
-      resourcesHTML += `
-          <div class="activity-row upload-row">
-            <button type="button" class="upload-btn" onclick="openUploadModal('${role.uploadForm}')">
-              <span>📤</span>Carica Risultato Quiz
+          </div>
+          <div class="activity-actions">
+            ${openBtn}
+            <button class="btn-check${done ? ' done' : ''}" onclick="handleCheck(${mi},${ii})">
+              <span class="check-dot">${done ? icon('check', 9, 4) : ''}</span>${done ? 'Fatto' : 'Fatto?'}
             </button>
           </div>
         </div>`;
+    }).join('');
 
-      html += `
-        <div class="module${allDone ? ' all-done' : ''}" id="module-${modIdx}" style="animation-delay:${modIdx * 0.05}s">
-          <div class="module-head">
-            <div class="module-number">${allDone ? '✓' : m.numero}</div>
-            <div class="module-title-wrap">
-              <div class="module-label">${modLabelText}</div>
-              <h3>${m.title}</h3>
+    html += `
+      <div class="module${allDone ? ' all-done' : ''}" data-module="${mi}">
+        <div class="module-head">
+          <div class="module-number${isMaterial ? ' material' : ''}">${numLabel}</div>
+          <div class="module-title-wrap">
+            <div class="module-eyebrow">
+              <span>${eyebrow}</span>
+              <span class="sep"></span>
+              <span>${modTotal} risorse</span>
             </div>
-            <span class="module-done-badge${allDone ? ' visible' : ''}" id="done-badge-${modIdx}">✓ Completato</span>
+            <h3>${m.title}</h3>
           </div>
-          <div class="module-progress-bar-wrap">
-            <div class="module-progress-bar-track">
-              <div class="module-progress-bar-fill" id="mpbar-${modIdx}" style="width:${modPct}%"></div>
-            </div>
-            <span class="module-progress-label" id="mplabel-${modIdx}">${modDone}/${modTotal}</span>
+          <div class="module-actions">
+            ${allDone
+              ? `<span class="done-badge visible">${icon('check', 11, 3)} Completato</span>`
+              : `<div class="module-progress-mini"><div class="mini-bar"><div class="mini-fill" style="width:${modPct}%"></div></div><span>${modDone}/${modTotal}</span></div>`}
           </div>
-          <div class="module-body">${resourcesHTML}</div>
-        </div>`;
-    });
+        </div>
+        <div class="activity-list">${rowsHtml}</div>
+        ${!isMaterial ? `
+          <div class="module-footer">
+            <div class="left">${icon('alert-circle', 14)} Al termine dei quiz, carica gli screenshot dei risultati nella cartella condivisa.</div>
+            <button class="btn-upload" onclick="openUpload('${activeRole.uploadForm || ''}')">${icon('upload-cloud', 15)} Carica Risultato Quiz</button>
+          </div>` : ''}
+      </div>`;
+  });
 
-    contentContainer.innerHTML = html;
-    contentContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
+  html += `</div>`;
+  content.innerHTML = html;
+}
 
-  // ── HANDLE CHECK ─────────────────────────────────────────────────────────
-  function handleCheck(roleName, modIdx, itemIdx) {
-    const nowDone = toggle(roleName, modIdx, itemIdx);
+/* ============================================================
+   Interactions
+   ============================================================ */
+function handleCheck(mi, ii) {
+  const now = toggleDone(activeRole.name, mi, ii);
+  renderHeader();
+  renderRoles();
+  renderRoleDetail();
+  showToast(now ? 'Attività completata' : 'Attività rimossa dai completati');
+}
 
-    // Update button
-    const btn = document.getElementById(`chk-${modIdx}-${itemIdx}`);
-    if (btn) {
-      btn.className = `check-item-btn${nowDone ? ' done' : ''}`;
-      btn.innerHTML = `<span class="chk-icon">${nowDone ? '✓' : '○'}</span>${nowDone ? 'Fatto' : 'Fatto?'}`;
-      btn.title = nowDone ? 'Annulla completamento' : 'Segna come completato';
-    }
-    // Update row style
-    const row = document.getElementById(`row-${modIdx}-${itemIdx}`);
-    if (row) row.classList.toggle('row-done', nowDone);
+function resetProgress() {
+  if (!activeRole) return;
+  if (!confirm(`Sei sicuro di voler azzerare tutte le attività completate per "${activeRole.name}"?`)) return;
+  Object.keys(progress).forEach(k => { if (k.startsWith(activeRole.name + '||')) delete progress[k]; });
+  save(STORAGE_KEY, progress);
+  renderHeader();
+  renderRoles();
+  renderRoleDetail();
+  showToast('Attività azzerate');
+}
 
-    // Recalc module progress
-    const role = currentRole;
-    const m = role.modules[modIdx];
-    const items = m.items || [];
-    let modDone = 0;
-    items.forEach((_, ii) => { if (isDone(roleName, modIdx, ii)) modDone++; });
-    const modTotal = items.length;
-    const modPct = modTotal ? Math.round(modDone / modTotal * 100) : 0;
-    const allDone = modTotal > 0 && modDone === modTotal;
+let currentDriveUrl = '';
+function openUpload(url) {
+  currentDriveUrl = url || '';
+  document.getElementById('openDriveBtn').href = currentDriveUrl;
+  document.getElementById('uploadModal').classList.add('open');
+}
 
-    const bar = document.getElementById(`mpbar-${modIdx}`);
-    if (bar) bar.style.width = modPct + '%';
-    const lbl = document.getElementById(`mplabel-${modIdx}`);
-    if (lbl) lbl.textContent = `${modDone}/${modTotal}`;
+function openPiano(roleName) {
+  const plan = PIANO_FORMATIVO[roleName] || [];
+  document.getElementById('pianoTitle').textContent = `Piano Formativo — ${roleName}`;
+  document.getElementById('pianoDesc').textContent = `Percorso operativo di ${plan.length} giorni: mattina, pomeriggio e obiettivi da raggiungere durante l'affiancamento.`;
+  const list = document.getElementById('pianoList');
+  list.innerHTML = plan.map((day, idx) => {
+    const k = roleName + '||day_' + idx;
+    const done = !!pianoProgress[k];
+    return `
+      <div class="piano-day${done ? ' done' : ''}" data-piano="${idx}">
+        <div class="num">Giorno ${idx + 1}</div>
+        <div class="content">
+          <div class="piano-time">
+            <span class="icon-wrap">${icon('sun', 14, 2)}</span>
+            <span class="lbl">Mattina</span>
+            <span class="txt">${day.mattina}</span>
+          </div>
+          <div class="piano-time">
+            <span class="icon-wrap">${icon('cloud-sun', 14, 2)}</span>
+            <span class="lbl">Pomeriggio</span>
+            <span class="txt">${day.pomeriggio}</span>
+          </div>
+        </div>
+        <button class="btn-check${done ? ' done' : ''}" onclick="togglePianoDay('${roleName}', ${idx})">
+          <span class="check-dot">${done ? icon('check', 9, 4) : ''}</span>${done ? 'Fatto' : 'Fatto?'}
+        </button>
+      </div>`;
+  }).join('');
+  updatePianoProgress(roleName);
+  document.getElementById('pianoModal').classList.add('open');
+}
+function updatePianoProgress(roleName) {
+  const plan = PIANO_FORMATIVO[roleName] || [];
+  const done = plan.filter((_, i) => pianoProgress[roleName + '||day_' + i]).length;
+  const pct = plan.length ? Math.round(done / plan.length * 100) : 0;
+  document.getElementById('pianoFill').style.width = pct + '%';
+  document.getElementById('pianoText').textContent = `${done} / ${plan.length} giorni completati`;
+}
+function togglePianoDay(roleName, idx) {
+  const k = roleName + '||day_' + idx;
+  pianoProgress[k] = !pianoProgress[k];
+  save(PIANO_KEY, pianoProgress);
+  openPiano(roleName);
+  showToast(pianoProgress[k] ? 'Giorno completato' : 'Giorno rimosso');
+}
 
-    const moduleEl = document.getElementById(`module-${modIdx}`);
-    if (moduleEl) {
-      moduleEl.classList.toggle('all-done', allDone);
-      const numEl = moduleEl.querySelector('.module-number');
-      if (numEl) numEl.textContent = allDone ? '✓' : (m.numero);
-    }
+function openObiettivi(roleName) {
+  const list = OBIETTIVI[roleName] || [];
+  document.getElementById('obiettiviTitle').textContent = `Obiettivi Operativi — ${roleName}`;
+  const container = document.getElementById('obiettiviList');
+  container.innerHTML = list.map((o, idx) => {
+    const k = roleName + '||obj_' + idx;
+    const done = !!objProgress[k];
+    return `
+      <div class="obj-row${done ? ' done' : ''}">
+        <span class="obj-mod">Modulo ${o.modulo}</span>
+        <span class="obj-text">${o.obiettivo}</span>
+        <button class="btn-check${done ? ' done' : ''}" onclick="toggleObj('${roleName}', ${idx})">
+          <span class="check-dot">${done ? icon('check', 9, 4) : ''}</span>${done ? 'Fatto' : 'Fatto?'}
+        </button>
+      </div>`;
+  }).join('');
+  updateObjProgress(roleName);
+  document.getElementById('obiettiviModal').classList.add('open');
+}
+function updateObjProgress(roleName) {
+  const list = OBIETTIVI[roleName] || [];
+  const done = list.filter((_, i) => objProgress[roleName + '||obj_' + i]).length;
+  const pct = list.length ? Math.round(done / list.length * 100) : 0;
+  document.getElementById('obiettiviFill').style.width = pct + '%';
+  document.getElementById('obiettiviText').textContent = `${done} / ${list.length} obiettivi raggiunti`;
+}
+function toggleObj(roleName, idx) {
+  const k = roleName + '||obj_' + idx;
+  objProgress[k] = !objProgress[k];
+  save(OBJ_KEY, objProgress);
+  openObiettivi(roleName);
+  showToast(objProgress[k] ? 'Obiettivo raggiunto' : 'Obiettivo rimosso');
+}
 
-    const badge = document.getElementById(`done-badge-${modIdx}`);
-    if (badge) badge.classList.toggle('visible', allDone);
+/* Toast */
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.innerHTML = `<span class="check-glyph">${icon('check', 11, 3.5)}</span>${msg}`;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
 
-    // Update global pill and role-progress-pill
-    updateGlobalPill(role);
-    const { done: totalDone, total } = calcRoleProgress(role);
-    const pill = document.querySelector('.role-progress-pill');
-    if (pill) pill.innerHTML = `<span class="progress-dot"></span>${totalDone} di ${total} attività completate`;
+/* Modal close handlers */
+function bindCloseModal(modalId, closeBtnId) {
+  const modal = document.getElementById(modalId);
+  document.getElementById(closeBtnId).onclick = () => modal.classList.remove('open');
+  modal.onclick = (e) => { if (e.target === modal) modal.classList.remove('open'); };
+}
+bindCloseModal('uploadModal', 'uploadClose');
+bindCloseModal('pianoModal', 'pianoClose');
+bindCloseModal('obiettiviModal', 'obiettiviClose');
 
-    // Update role card count
-    const { pct } = calcRoleProgress(role);
-    if (activeCard) {
-      const countEl = activeCard.querySelector('.role-count');
-      if (countEl) countEl.textContent = `${role.modules.length} moduli${pct > 0 ? ` · ${pct}% completato` : ''}`;
-    }
-
-    showToast(nowDone ? '✓ Attività completata!' : 'Attività rimossa dai completati');
-  }
-
-  // ── RESET PROGRESS ───────────────────────────────────────────────────────
-  function resetProgress() {
-    if (!currentRole) return;
-    const conf = confirm(`Sei sicuro di voler azzerare tutte le attività completate per "${currentRole.name}"?`);
-    if (!conf) return;
-    // Remove all keys for current role
-    Object.keys(completed).forEach(k => {
-      if (k.startsWith(currentRole.name + '||')) delete completed[k];
-    });
-    saveProgress();
-    showToast('✓ Attività azzerate');
-    showRole(currentRole);
-    updateGlobalPill(currentRole);
-    // Update role card
-    if (activeCard) {
-      const countEl = activeCard.querySelector('.role-count');
-      if (countEl) countEl.textContent = `${currentRole.modules.length} moduli`;
-    }
-  }
-
-  // ── UPLOAD / DRIVE ────────────────────────────────────────────────────────
-  function openUploadModal(folderId) {
-    currentFolderId = folderId;
-    modal.classList.add("open");
-  }
-
-  function openDrive() {
-    if (currentFolderId) window.open(currentFolderId, '_blank');
-    modal.classList.remove("open");
-  }
-
-  // ── COPY TEXT ─────────────────────────────────────────────────────────────
-  function copyText(text, btn) {
-    navigator.clipboard.writeText(text).then(() => {
-      const orig = btn.textContent;
-      btn.textContent = '✓ Copiato';
-      btn.style.background = '#E8F5E9';
-      btn.style.color = '#2E7D32';
-      btn.style.borderColor = '#2E7D32';
-      setTimeout(() => {
-        btn.textContent = orig;
-        btn.style.background = '';
-        btn.style.color = '';
-        btn.style.borderColor = '';
-      }, 2000);
-    });
-  }
-
-  closeBtn.onclick = () => modal.classList.remove("open");
-  modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("open"); };
-
-  // ── PIANO FORMATIVO ───────────────────────────────────────────────────────
-  const PIANO_KEY_PREFIX = 'adc_piano_v1';
-
-  const pianoFormativo = {
-    "Check In": [
-      { mattina: "Accoglienza + Modulo 1",                                              pomeriggio: "Osservazione Check Out, flusso pazienti",                                                                         obiettivo: "Verificare paziente arrivato" },
-      { mattina: "Modulo 2",                                                            pomeriggio: "Osservazione Check In",                                                                                            obiettivo: "Stato dell'appuntamento" },
-      { mattina: "Osservazione Igienista",                                              pomeriggio: "Osservazione Odontoiatra (NB + FS)",                                                                              obiettivo: "Creare l'anagrafica" },
-      { mattina: "Modulo 3",                                                            pomeriggio: "Affiancamento Check In (responsabilità: verificare paziente arrivato / stato dell'appuntamento)",                 obiettivo: "Verifica della presenza del PDC e dell'autorizzazione firmata" },
-      { mattina: "Affiancamento Check In",                                              pomeriggio: "Affiancamento Check In",                                                                                           obiettivo: "Controllare prestazione, allegati e fattura" },
-      { mattina: "Modulo 4",                                                            pomeriggio: "Affiancamento Check In",                                                                                           obiettivo: "Invio pratica al Back Office" },
-      { mattina: "Affiancamento Check In",                                              pomeriggio: "Affiancamento Check In (precedente + verifica della presenza del PDC e dell'autorizzazione firmata)",             obiettivo: "" },
-      { mattina: "Affiancamento Check In",                                              pomeriggio: "Affiancamento Check In",                                                                                           obiettivo: "" },
-      { mattina: "Affiancamento Check In",                                              pomeriggio: "Affiancamento Check In",                                                                                           obiettivo: "" },
-      { mattina: "Modulo 5",                                                            pomeriggio: "Affiancamento Check In",                                                                                           obiettivo: "" },
-      { mattina: "Affiancamento Check In",                                              pomeriggio: "Affiancamento Check In (tutti precedenti + controllare prestazione, allegati e fattura)",                         obiettivo: "" },
-      { mattina: "Affiancamento Check In",                                              pomeriggio: "Affiancamento Check In",                                                                                           obiettivo: "" },
-      { mattina: "Affiancamento Check In",                                              pomeriggio: "Affiancamento Check In",                                                                                           obiettivo: "" },
-      { mattina: "Modulo 6",                                                            pomeriggio: "Affiancamento Check In (tutti precedenti + invio pratica al Back Office)",                                        obiettivo: "" },
-      { mattina: "Affiancamento Check In",                                              pomeriggio: "Affiancamento Check In",                                                                                           obiettivo: "" },
-      { mattina: "Affiancamento Check In",                                              pomeriggio: "Affiancamento Check In",                                                                                           obiettivo: "" },
-      { mattina: "Autonomia con supervisione - Check In Senior",                        pomeriggio: "Autonomia con supervisione - Check In Senior",                                                                    obiettivo: "" },
-      { mattina: "Autonomia con supervisione - Check In Senior",                        pomeriggio: "Autonomia con supervisione - Check In Senior",                                                                    obiettivo: "" },
-      { mattina: "Autonomia con supervisione + revisione eventuali dubbi - Check In Senior", pomeriggio: "Autonomia con supervisione + revisione eventuali dubbi - Check In Senior",                                   obiettivo: "" },
-      { mattina: "Autonomia con supervisione + revisione eventuali dubbi - Check In Senior", pomeriggio: "Autonomia con supervisione + revisione eventuali dubbi - Check In Senior",                                   obiettivo: "" }
-    ],
-    "Check Out": [
-      { mattina: "Accoglienza + Modulo 1",                                              pomeriggio: "Osservazione Check Out, flusso pazienti",                                                                         obiettivo: "Verificare paziente arrivato" },
-      { mattina: "Modulo 2",                                                            pomeriggio: "Osservazione Check In",                                                                                            obiettivo: "Stato dell'appuntamento" },
-      { mattina: "Osservazione Igienista",                                              pomeriggio: "Osservazione Odontoiatra (NB + FS)",                                                                              obiettivo: "Creare l'anagrafica" },
-      { mattina: "Modulo 3",                                                            pomeriggio: "Affiancamento Check In (responsabilità: verificare paziente arrivato / stato dell'appuntamento)",                 obiettivo: "Verifica della presenza del PDC e dell'autorizzazione firmata" },
-      { mattina: "Affiancamento Check In",                                              pomeriggio: "Affiancamento Check In",                                                                                           obiettivo: "Controllare prestazione, allegati e fattura" },
-      { mattina: "Modulo 4",                                                            pomeriggio: "Affiancamento Check In",                                                                                           obiettivo: "Invio pratica al Back Office" },
-      { mattina: "Affiancamento Check In",                                              pomeriggio: "Affiancamento Check In (precedente + verifica della presenza del PDC e dell'autorizzazione firmata)",             obiettivo: "Agenda contabile igienisti" },
-      { mattina: "Modulo 5",                                                            pomeriggio: "Affiancamento Check In",                                                                                           obiettivo: "" },
-      { mattina: "Affiancamento Check In",                                              pomeriggio: "Affiancamento Check In (tutti precedenti + controllare prestazione, allegati e fattura)",                         obiettivo: "" },
-      { mattina: "Affiancamento Check In",                                              pomeriggio: "Affiancamento Check In",                                                                                           obiettivo: "" },
-      { mattina: "Modulo 6",                                                            pomeriggio: "Affiancamento Check Out (tutti precedenti + presentare PDC medici junior)",                                       obiettivo: "" },
-      { mattina: "Affiancamento Check Out",                                             pomeriggio: "Affiancamento Check Out",                                                                                          obiettivo: "" },
-      { mattina: "Affiancamento Check Out",                                             pomeriggio: "Affiancamento Check Out",                                                                                          obiettivo: "" },
-      { mattina: "Modulo 7",                                                            pomeriggio: "Affiancamento Check Out (tutti precedenti + agenda contabile igienisti)",                                         obiettivo: "" },
-      { mattina: "Affiancamento Check Out",                                             pomeriggio: "Affiancamento Check Out",                                                                                          obiettivo: "" },
-      { mattina: "Affiancamento Check Out",                                             pomeriggio: "Affiancamento Check Out",                                                                                          obiettivo: "" },
-      { mattina: "Affiancamento Check Out",                                             pomeriggio: "Affiancamento Check Out",                                                                                          obiettivo: "" },
-      { mattina: "Autonomia con supervisione + revisione eventuali dubbi - Check Out Senior", pomeriggio: "Autonomia con supervisione + revisione eventuali dubbi - Check Out Senior",                                 obiettivo: "" },
-      { mattina: "Autonomia con supervisione + revisione eventuali dubbi - Check Out Senior", pomeriggio: "Autonomia con supervisione + revisione eventuali dubbi - Check Out Senior",                                 obiettivo: "" },
-      { mattina: "Autonomia con supervisione + revisione eventuali dubbi - Check Out Senior", pomeriggio: "Autonomia con supervisione + revisione eventuali dubbi - Check Out Senior",                                 obiettivo: "" }
-    ]
-  };
-
-  let pianoProgress = {};
-  function loadPianoProgress() {
-    try { pianoProgress = JSON.parse(localStorage.getItem(PIANO_KEY_PREFIX) || '{}'); }
-    catch { pianoProgress = {}; }
-  }
-  function savePianoProgress() {
-    localStorage.setItem(PIANO_KEY_PREFIX, JSON.stringify(pianoProgress));
-  }
-  loadPianoProgress();
-
-  function pianoKey(roleName, type, idx) {
-    return roleName + '||' + type + '_' + idx;
-  }
-
-  function updatePianoProgress(roleName) {
-    const plan = pianoFormativo[roleName];
-    const total = plan.length;
-    const done = plan.filter((_, i) => !!pianoProgress[pianoKey(roleName, 'day', i)]).length;
-    const pct = total ? Math.round(done / total * 100) : 0;
-    document.getElementById('pianoPillFill').style.width = pct + '%';
-    document.getElementById('pianoProgressText').textContent = done + ' / ' + total + ' giorni completati';
-  }
-
-  function openPianoFormativo(roleName) {
-    const plan = pianoFormativo[roleName];
-    if (!plan) return;
-    document.getElementById('pianoModalTitle').textContent = 'Piano Formativo — ' + roleName;
-    document.getElementById('pianoModalDesc').textContent = 'Percorso operativo di ' + plan.length + ' giorni: mattina, pomeriggio e obiettivi da raggiungere.';
-    const list = document.getElementById('pianoDaysList');
-    list.innerHTML = '';
-    plan.forEach(function(day, idx) {
-      const isDayDone = !!pianoProgress[pianoKey(roleName, 'day', idx)];
-      const isObjDone = !!pianoProgress[pianoKey(roleName, 'obj', idx)];
-      const row = document.createElement('div');
-      row.className = 'piano-day-row' + (isDayDone ? ' piano-day-done' : '');
-      row.id = 'piano-row-' + idx;
-      row.innerHTML =
-        '<div class="piano-day-num">Giorno ' + (idx + 1) + '</div>' +
-        '<div class="piano-day-content">' +
-          '<div class="piano-time-block">' +
-            '<span class="piano-time-label">☀️ Mattina</span>' +
-            '<span class="piano-time-text">' + day.mattina + '</span>' +
-          '</div>' +
-          '<div class="piano-time-block">' +
-            '<span class="piano-time-label">🌤 Pomeriggio</span>' +
-            '<span class="piano-time-text">' + day.pomeriggio + '</span>' +
-          '</div>' +
-        '</div>' +
-        '<button type="button" class="piano-check-btn' + (isDayDone ? ' done' : '') + '" id="piano-chk-' + idx + '" onclick="togglePianoDay(\'' + roleName + '\',' + idx + ')">' +
-          '<span>' + (isDayDone ? '✓' : '○') + '</span>' + (isDayDone ? 'Fatto' : 'Fatto?') +
-        '</button>';
-      list.appendChild(row);
-    });
-    updatePianoProgress(roleName);
-    document.getElementById('pianoFormativoModal').classList.add('open');
-  }
-
-  function togglePianoDay(roleName, idx) {
-    const k = pianoKey(roleName, 'day', idx);
-    pianoProgress[k] = !pianoProgress[k];
-    savePianoProgress();
-    const nowDone = !!pianoProgress[k];
-    const row = document.getElementById('piano-row-' + idx);
-    if (row) row.classList.toggle('piano-day-done', nowDone);
-    const btn = document.getElementById('piano-chk-' + idx);
-    if (btn) { btn.className = 'piano-check-btn' + (nowDone ? ' done' : ''); btn.innerHTML = '<span>' + (nowDone ? '✓' : '○') + '</span>' + (nowDone ? 'Fatto' : 'Fatto?'); }
-    updatePianoProgress(roleName);
-    showToast(nowDone ? '✓ Giorno completato!' : 'Giorno rimosso dai completati');
-  }
-
-  function togglePianoObj(roleName, idx) {
-    const k = pianoKey(roleName, 'obj', idx);
-    pianoProgress[k] = !pianoProgress[k];
-    savePianoProgress();
-    const nowDone = !!pianoProgress[k];
-    const btn = document.getElementById('piano-obj-' + idx);
-    if (btn) {
-      btn.className = 'piano-obj-btn' + (nowDone ? ' done' : '');
-      const plan = pianoFormativo[roleName];
-      btn.innerHTML = '<span>' + (nowDone ? '✓' : '○') + '</span> Obiettivo: ' + plan[idx].obiettivo;
-    }
-    showToast(nowDone ? '✓ Obiettivo raggiunto!' : 'Obiettivo rimosso');
-  }
-
-  const pianoModal = document.getElementById('pianoFormativoModal');
-  document.getElementById('pianoModalClose').onclick = () => pianoModal.classList.remove('open');
-  pianoModal.onclick = (e) => { if (e.target === pianoModal) pianoModal.classList.remove('open'); };
-
-  // ── OBIETTIVI DA RAGGIUNGERE ──────────────────────────────────────────────
-  const OBIETTIVI_KEY = 'adc_obiettivi_v1';
-  let obiettiviProgress = {};
-  function loadObiettiviProgress() {
-    try { obiettiviProgress = JSON.parse(localStorage.getItem(OBIETTIVI_KEY) || '{}'); }
-    catch { obiettiviProgress = {}; }
-  }
-  function saveObiettiviProgress() { localStorage.setItem(OBIETTIVI_KEY, JSON.stringify(obiettiviProgress)); }
-  loadObiettiviProgress();
-
-  const obiettiviRuolo = {
-    "Check In": [
-      { obiettivo: "Verificare paziente arrivato",                                  modulo: "2" },
-      { obiettivo: "Stato dell'appuntamento",                                       modulo: "2" },
-      { obiettivo: "Creare l'anagrafica",                                           modulo: "3" },
-      { obiettivo: "Verifica della presenza del PDC e dell'autorizzazione firmata", modulo: "4" },
-      { obiettivo: "Controllare prestazione, allegati e fattura",                   modulo: "5" },
-      { obiettivo: "Invio pratica al Back Office",                                  modulo: "6" }
-    ],
-    "Check Out": [
-      { obiettivo: "Verificare paziente arrivato",                                  modulo: "2" },
-      { obiettivo: "Stato dell'appuntamento",                                       modulo: "2" },
-      { obiettivo: "Creare l'anagrafica",                                           modulo: "3" },
-      { obiettivo: "Verifica della presenza del PDC e dell'autorizzazione firmata", modulo: "4" },
-      { obiettivo: "Controllare prestazione, allegati e fattura",                   modulo: "5" },
-      { obiettivo: "Invio pratica al Back Office",                                  modulo: "6" },
-      { obiettivo: "Agenda contabile medici",                                       modulo: "7" }
-    ]
-  };
-
-  function obiettivoKey(roleName, idx) { return roleName + '||' + idx; }
-
-  function updateObiettiviProgress(roleName) {
-    const list = obiettiviRuolo[roleName];
-    const total = list.length;
-    const done = list.filter(function(_, i) { return !!obiettiviProgress[obiettivoKey(roleName, i)]; }).length;
-    const pct = total ? Math.round(done / total * 100) : 0;
-    document.getElementById('obiettiviPillFill').style.width = pct + '%';
-    document.getElementById('obiettiviProgressText').textContent = done + ' / ' + total + ' obiettivi raggiunti';
-  }
-
-  function openObiettivi(roleName) {
-    const list = obiettiviRuolo[roleName];
-    if (!list) return;
-    document.getElementById('obiettiviModalTitle').textContent = 'Obiettivi — ' + roleName;
-    document.getElementById('obiettiviModalDesc').textContent = 'Obiettivi operativi da raggiungere dopo ogni modulo. Segnala quando li hai raggiunti.';
-    const container = document.getElementById('obiettiviList');
-    container.innerHTML = '';
-    list.forEach(function(item, idx) {
-      const done = !!obiettiviProgress[obiettivoKey(roleName, idx)];
-      const row = document.createElement('div');
-      row.className = 'obiettivo-row' + (done ? ' obiettivo-done' : '');
-      row.id = 'obiettivo-row-' + idx;
-      row.innerHTML =
-        '<div class="obiettivo-modulo-tag">Modulo ' + item.modulo + '</div>' +
-        '<span class="obiettivo-text">' + item.obiettivo + '</span>' +
-        '<button type="button" class="piano-check-btn' + (done ? ' done' : '') + '" id="obiettivo-chk-' + idx + '" onclick="toggleObiettivo(\'' + roleName + '\',' + idx + ')">' +
-          '<span>' + (done ? '✓' : '○') + '</span>' + (done ? 'Fatto' : 'Fatto?') +
-        '</button>';
-      container.appendChild(row);
-    });
-    updateObiettiviProgress(roleName);
-    document.getElementById('obiettiviModal').classList.add('open');
-  }
-
-  function toggleObiettivo(roleName, idx) {
-    const k = obiettivoKey(roleName, idx);
-    obiettiviProgress[k] = !obiettiviProgress[k];
-    saveObiettiviProgress();
-    const nowDone = !!obiettiviProgress[k];
-    const row = document.getElementById('obiettivo-row-' + idx);
-    if (row) row.classList.toggle('obiettivo-done', nowDone);
-    const btn = document.getElementById('obiettivo-chk-' + idx);
-    if (btn) { btn.className = 'piano-check-btn' + (nowDone ? ' done' : ''); btn.innerHTML = '<span>' + (nowDone ? '✓' : '○') + '</span>' + (nowDone ? 'Fatto' : 'Fatto?'); }
-    updateObiettiviProgress(roleName);
-    showToast(nowDone ? '✓ Obiettivo raggiunto!' : 'Obiettivo rimosso');
-  }
-
-  const obiettiviModal = document.getElementById('obiettiviModal');
-  document.getElementById('obiettiviModalClose').onclick = () => obiettiviModal.classList.remove('open');
-  obiettiviModal.onclick = (e) => { if (e.target === obiettiviModal) obiettiviModal.classList.remove('open'); };
+/* Boot */
+renderHeader();
+renderRoles();
 </script>
-
 </body>
 </html>
