@@ -426,7 +426,30 @@
     .module-progress-mini .mini-fill { height: 100%; background: var(--gradient-rule); border-radius: 99px; transition: width 0.45s var(--ease); }
 
     /* ===== Activity row ===== */
-    .activity-list { display: flex; flex-direction: column; }
+    /* Accordion */
+    .module-head { cursor: pointer; user-select: none; }
+    .module-chevron { flex-shrink: 0; color: var(--text-muted); transition: transform 0.32s var(--ease); }
+    .module.open .module-chevron { transform: rotate(180deg); }
+    .activity-list {
+      display: flex; flex-direction: column;
+      max-height: 0; overflow: hidden; opacity: 0;
+      transition: max-height 0.38s var(--ease), opacity 0.22s var(--ease);
+    }
+    .module.open .activity-list { max-height: 4000px; opacity: 1; }
+    .module-footer {
+      max-height: 0; overflow: hidden; opacity: 0;
+      transition: max-height 0.32s var(--ease), opacity 0.2s var(--ease);
+    }
+    .module.open .module-footer { max-height: 120px; opacity: 1; padding: 14px 24px; border-top: 1px solid var(--border); }
+    .activity-group-header {
+      padding: 10px 24px 8px;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.5px; text-transform: uppercase;
+      color: var(--blue-mid);
+      background: var(--blue-pale);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
     .activity-row {
       display: grid;
       grid-template-columns: auto 1fr auto;
@@ -517,9 +540,7 @@
     .module-footer {
       display: flex; align-items: center; justify-content: space-between;
       gap: 16px;
-      padding: 14px 24px;
       background: linear-gradient(90deg, rgba(21,101,192,0.025), transparent);
-      border-top: 1px solid var(--border);
     }
     .module-footer .left {
       font-size: 12px; color: var(--text-muted); font-weight: 500;
@@ -709,7 +730,8 @@
       .activity-actions { grid-column: 2; justify-content: flex-end; }
       .module-head { gap: 12px; padding: 16px 18px; }
       .activity-row { padding: 12px 18px; }
-      .module-footer { padding: 12px 18px; flex-direction: column; align-items: flex-start; }
+      .module-footer { flex-direction: column; align-items: flex-start; }
+      .module.open .module-footer { padding: 12px 18px; border-top: 1px solid var(--border); }
     }
   </style>
 </head>
@@ -730,7 +752,7 @@
   <section id="content"></section>
 </main>
 
-<footer>© 2025 ADC Group · Advanced Dental Center · Portale di Onboarding Interno</footer>
+<footer>© 2026 ADC Group · Advanced Dental Center · Portale di Onboarding Interno</footer>
 
 <!-- Modali -->
 <div id="uploadModal" class="modal-backdrop">
@@ -826,6 +848,7 @@ const ICONS = {
   'arrow-up-right':'<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>',
   'rotate-ccw':  '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>',
   'alert-circle':'<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+  'chevron-down':'<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
   sun:           '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>',
   'cloud-sun':   '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"/><path d="M5.22 5.22l1.42 1.42"/><path d="M20 12h2"/><path d="M15.97 5.97 17.39 4.55"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg>',
 };
@@ -883,28 +906,36 @@ const PIANO_FORMATIVO = {
     { mattina: "Autonomia + revisione dubbi — Senior",  pomeriggio: "Autonomia + revisione dubbi — Senior" }
   ],
   "Check Out": [
-    { mattina: "Accoglienza + Modulo 1",                                             pomeriggio: "Osservazione Check Out, flusso pazienti" },
-    { mattina: "Modulo 2",                                                           pomeriggio: "Osservazione Check in" },
-    { mattina: "Osservazione Igienista",                                             pomeriggio: "Osservazione Odontoiatra (NB + FS)" },
-    { mattina: "Modulo 3",                                                           pomeriggio: "Affiancamento check in (responsabilità - verificare paziente arrivato e controllare stato dell'appuntamento)" },
-    { mattina: "Affiancamento Check In",                                             pomeriggio: "Affiancamento Check In" },
-    { mattina: "Modulo 4",                                                           pomeriggio: "Affiancamento Check In" },
-    { mattina: "Affiancamento Check In",                                             pomeriggio: "Affiancamento Check In (tutti precedente + verifica della presenza del PDC e dell'autorizazzione fermata)" },
-   
-    { mattina: "Modulo 5",                                                           pomeriggio: "Affiancamento Check In" },
-    { mattina: "Affiancamento Check In",                                             pomeriggio: "Affiancamento Check In (tutti precedente + controllare prestazione + allegati e fattura)" },
-    { mattina: "Affiancamento Check In",                                             pomeriggio: "Affiancamento Check In" },
-    
-    { mattina: "Modulo 6",                                                           pomeriggio: "Affiancamento Check Out (tutti precedente + presentare PDC medici junior)" },
-    { mattina: "Affiancamento Check Out",                                            pomeriggio: "Affiancamento Check Out" },
-    { mattina: "Affiancamento Check Out",                                            pomeriggio: "Affiancamento Check Out" },
-    { mattina: "Modulo 7",                                                           pomeriggio: "Affiancamento Check Out (tutti precedente + agenda contabile medici)" },
-    { mattina: "Affiancamento Check Out",                                            pomeriggio: "Affiancamento Check Out" },
-    { mattina: "Affiancamento Check Out",                                            pomeriggio: "Affiancamento Check Out" },
-    { mattina: "Affiancamento Check Out",                                            pomeriggio: "Affiancamento Check Out" },
-    { mattina: "Autonomia con supervisione + revisione eventuali dubbi - Check Out Senior", pomeriggio: "Autonomia con supervisione + revisione eventuali dubbi - Check Out Senior" },
-    { mattina: "Autonomia con supervisione + revisione eventuali dubbi - Check Out Senior", pomeriggio: "Autonomia con supervisione + revisione eventuali dubbi - Check Out Senior" },
-    { mattina: "Autonomia con supervisione + revisione eventuali dubbi - Check Out Senior", pomeriggio: "Autonomia con supervisione + revisione eventuali dubbi - Check Out Senior" }
+    { mattina: "Accoglienza + Modulo 1",                                                          pomeriggio: "Osservazione Check Out, flusso pazienti" },
+    { mattina: "Modulo 2",                                                                        pomeriggio: "Osservazione Check In" },
+    { mattina: "Osservazione Igienista",                                                          pomeriggio: "Osservazione Odontoiatra (NB + FS)" },
+    { mattina: "Modulo 3",                                                                        pomeriggio: "Affiancamento Check In (responsabilità: verificare paziente arrivato // stato dell'appuntamento)" },
+    { mattina: "Affiancamento Check In",                                                          pomeriggio: "Affiancamento Check In" },
+    { mattina: "Modulo 4",                                                                        pomeriggio: "Affiancamento Check In" },
+    { mattina: "Affiancamento Check In",                                                          pomeriggio: "Affiancamento Check In (tutti precedente + verifica della presenza del PDC e dell'autorizzazione firmata)" },
+    { mattina: "Modulo 5",                                                                        pomeriggio: "Affiancamento Check In" },
+    { mattina: "Affiancamento Check In",                                                          pomeriggio: "Affiancamento Check In (tutti precedente + controllare prestazione + allegati e fattura)" },
+    { mattina: "Affiancamento Check In",                                                          pomeriggio: "Affiancamento Check In" },
+    { mattina: "Modulo 6",                                                                        pomeriggio: "Affiancamento Check Out (tutti precedente + presentare PDC medici junior)" },
+    { mattina: "Affiancamento Check Out",                                                         pomeriggio: "Affiancamento Check Out" },
+    { mattina: "Affiancamento Check Out",                                                         pomeriggio: "Affiancamento Check Out" },
+    { mattina: "Modulo 7 (Assicurazioni) — Gruppo 1",                                            pomeriggio: "Affiancamento Check Out" },
+    { mattina: "Affiancamento Check Out",                                                         pomeriggio: "Affiancamento Check Out" },
+    { mattina: "Affiancamento Check Out",                                                         pomeriggio: "Affiancamento Check Out (tutti precedente + Gruppo 1)" },
+    { mattina: "Assicurazioni Gruppo 2",                                                          pomeriggio: "Affiancamento Check Out" },
+    { mattina: "Affiancamento Check Out",                                                         pomeriggio: "Affiancamento Check Out (tutti precedente + Gruppo 2)" },
+    { mattina: "Assicurazioni Gruppo 3 + Affiancamento Check Out",                               pomeriggio: "Assicurazioni Gruppo 4 (tutti precedente + Gruppo 3)" },
+    { mattina: "Affiancamento Check Out",                                                         pomeriggio: "Affiancamento Check Out" },
+    { mattina: "Affiancamento Check Out (tutti precedente + Gruppo 4)",                           pomeriggio: "Assicurazioni Gruppo 5" },
+    { mattina: "Affiancamento Check Out",                                                         pomeriggio: "Affiancamento Check Out (tutti precedente + Gruppo 5)" },
+    { mattina: "Affiancamento Check Out",                                                         pomeriggio: "Affiancamento Check Out" },
+    { mattina: "Assicurazioni Gruppo 6",                                                          pomeriggio: "Affiancamento Check Out (tutti precedente + Gruppo 6)" },
+    { mattina: "Modulo 8",                                                                        pomeriggio: "Affiancamento Check Out" },
+    { mattina: "Affiancamento Check Out",                                                         pomeriggio: "Affiancamento Check Out" },
+    { mattina: "Affiancamento Check Out",                                                         pomeriggio: "Affiancamento Check Out" },
+    { mattina: "Affiancamento Check Out",                                                         pomeriggio: "Affiancamento Check Out" },
+    { mattina: "Autonomia con supervisione + revisione eventuali dubbi — Check Out Senior",       pomeriggio: "Autonomia con supervisione + revisione eventuali dubbi — Check Out Senior" },
+    { mattina: "Autonomia con supervisione + revisione eventuali dubbi — Check Out Senior",       pomeriggio: "Autonomia con supervisione + revisione eventuali dubbi — Check Out Senior" }
   ]
 };
 const OBIETTIVI = {
@@ -923,7 +954,13 @@ const OBIETTIVI = {
     { obiettivo: "Verifica della presenza del PDC e dell'autorizzazione firmata", modulo: "4" },
     { obiettivo: "Controllare prestazione, allegati e fattura",                   modulo: "5" },
     { obiettivo: "Invio pratica al Back Office",                                  modulo: "6" },
-    { obiettivo: "Agenda contabile medici",                                       modulo: "7" }
+    { obiettivo: "Assicurazioni Gruppo 1",                                        modulo: "7" },
+    { obiettivo: "Assicurazioni Gruppo 2",                                        modulo: "7" },
+    { obiettivo: "Assicurazioni Gruppo 3",                                        modulo: "7" },
+    { obiettivo: "Assicurazioni Gruppo 4",                                        modulo: "7" },
+    { obiettivo: "Assicurazioni Gruppo 5",                                        modulo: "7" },
+    { obiettivo: "Assicurazioni Gruppo 6",                                        modulo: "7" },
+    { obiettivo: "Agenda contabile medici",                                       modulo: "8" }
   ]
 };
 
@@ -938,6 +975,7 @@ let progress = safeLoad(STORAGE_KEY);
 let pianoProgress = safeLoad(PIANO_KEY);
 let objProgress   = safeLoad(OBJ_KEY);
 let activeRole = null;
+let accordionOpen = {};
 
 function safeLoad(k) { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch { return {}; } }
 function save(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
@@ -952,7 +990,8 @@ function toggleDone(role, mi, ii) {
 }
 function calcProgress(role) {
   let total = 0, done = 0;
-  role.modules.forEach((m, mi) => (m.items || []).forEach((_, ii) => {
+  role.modules.forEach((m, mi) => (m.items || []).forEach((item, ii) => {
+    if (item.type === 'heading') return;
     total++;
     if (isDone(role.name, mi, ii)) done++;
   }));
@@ -1078,8 +1117,8 @@ function renderRoleDetail() {
 
   activeRole.modules.forEach((m, mi) => {
     const items = m.items || [];
-    const modTotal = items.length;
-    const modDone = items.reduce((acc, _, ii) => acc + (isDone(activeRole.name, mi, ii) ? 1 : 0), 0);
+    const modTotal = items.filter(it => it.type !== 'heading').length;
+    const modDone = items.reduce((acc, it, ii) => acc + (it.type !== 'heading' && isDone(activeRole.name, mi, ii) ? 1 : 0), 0);
     const modPct = modTotal ? Math.round(modDone / modTotal * 100) : 0;
     const allDone = modTotal > 0 && modDone === modTotal;
     const isMaterial = m.numero === '📚';
@@ -1087,6 +1126,9 @@ function renderRoleDetail() {
     const eyebrow = isMaterial ? 'Materiale di Supporto' : (m.label || `Modulo ${m.numero}`);
 
     let rowsHtml = items.map((item, ii) => {
+      if (item.type === 'heading') {
+        return `<div class="activity-group-header">${item.label}</div>`;
+      }
       const done = isDone(activeRole.name, mi, ii);
       const cfg = TYPE_CONFIG[item.type] || { icon: 'file-text', label: item.type, bg: 'var(--bg)', fg: 'var(--text-muted)' };
       const hasUrl = item.url && item.url.length > 0;
@@ -1129,9 +1171,10 @@ function renderRoleDetail() {
               ? `<span class="done-badge visible">${icon('check', 11, 3)} Completato</span>`
               : `<div class="module-progress-mini"><div class="mini-bar"><div class="mini-fill" style="width:${modPct}%"></div></div><span>${modDone}/${modTotal}</span></div>`}
           </div>
+          <div class="module-chevron">${icon('chevron-down', 18, 2)}</div>
         </div>
         <div class="activity-list">${rowsHtml}</div>
-        ${!isMaterial ? `
+        ${!isMaterial && items.some(it => it.type === 'quiz') ? `
           <div class="module-footer">
             <div class="left">${icon('alert-circle', 14)} Al termine dei quiz, carica gli screenshot dei risultati nella cartella condivisa.</div>
             <button class="btn-upload" onclick="openUpload('${activeRole.uploadForm || ''}')">${icon('upload-cloud', 15)} Carica Risultato Quiz</button>
@@ -1141,6 +1184,15 @@ function renderRoleDetail() {
 
   html += `</div>`;
   content.innerHTML = html;
+  content.querySelectorAll('.module-head').forEach((head, mi) => {
+    const key = activeRole.name + '||' + mi;
+    const moduleEl = head.closest('.module');
+    if (accordionOpen[key]) moduleEl.classList.add('open');
+    head.addEventListener('click', () => {
+      moduleEl.classList.toggle('open');
+      accordionOpen[key] = moduleEl.classList.contains('open');
+    });
+  });
 }
 
 /* ============================================================

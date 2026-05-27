@@ -326,6 +326,32 @@ const roles = [
       },
       {
         "numero": "7",
+        "title": "Assicurazioni ADC",
+        "items": [
+          { "type": "doc",     "label": "Mansionario_Assicurazioni_ADC.pdf",                                              "url": "https://drive.google.com/file/d/1HL4FEo7M7v_jgy1HHOWlRZPGRkN0g_Tq/view?usp=sharing" },
+          { "type": "video",   "label": "Video Assicurazioni",                                                            "url": "https://notebooklm.google.com/notebook/8f6b6fd9-9e1a-476c-a2db-17678f85f1d5/artifact/ef3b45b1-1a29-4ee3-872e-09a7c9a0a9db" },
+          { "type": "heading", "label": "Gruppo 1 — Insalute / Blue Assistance / MyAssistance / MyRete / Health Assistance", "url": "" },
+          { "type": "doc",     "label": "Introduzione e Insalute",                                                        "url": "https://drive.google.com/file/d/16hXXldcQzL1DGIC-xSZHu5kMxXZVsKYZ/view?usp=sharing" },
+          { "type": "doc",     "label": "BLUEASSISTANCE - CAP 6",                                                         "url": "https://drive.google.com/file/d/1zYhrQf0bF1e1GbLdInbNtIN9yuscYUih/view?usp=drive_link" },
+          { "type": "doc",     "label": "MYASSISTANCE / MY RETE / HEALTHASSISTANCE - CAP 10",                            "url": "https://drive.google.com/file/d/1GV237m6h93DWfCFiCYrdV36KATRjn1Rf/view?usp=drive_link" },
+          { "type": "heading", "label": "Gruppo 2 — ProntoCare / Welion / Fasdac",                                       "url": "" },
+          { "type": "doc",     "label": "PRONTOCARE - CAP 2",                                                             "url": "https://drive.google.com/file/d/12G7g19-6L_PZF2jQtf1NFq2QloqhIf_0/view?usp=drive_link" },
+          { "type": "doc",     "label": "WELION - CAP 3",                                                                 "url": "https://drive.google.com/file/d/1ilaymtUJXpsddnZ5b0SwYKCGdWUqdqVh/view?usp=sharing" },
+          { "type": "doc",     "label": "FASDAC - CAP 4",                                                                 "url": "https://drive.google.com/file/d/12fZUkQlezdOiqtGjxZqHwUk-jvYYhPUz/view?usp=drive_link" },
+          { "type": "heading", "label": "Gruppo 3 — Caspie / Odontonetwork",                                             "url": "" },
+          { "type": "doc",     "label": "CASPIE - CAP 7",                                                                 "url": "https://drive.google.com/file/d/1PRhTBGDX3w5_m5k6CC4gB4gZC-Z7Ytte/view?usp=drive_link" },
+          { "type": "doc",     "label": "ODONTONETWORK - CAP 9",                                                          "url": "https://drive.google.com/file/d/1yxvYyAHUQbllsVz4C6fR3hTIF81qXmTa/view?usp=drive_link" },
+          { "type": "heading", "label": "Gruppo 4 — Previmedical",                                                        "url": "" },
+          { "type": "doc",     "label": "PREVIMEDICAL - CAP 8",                                                           "url": "https://drive.google.com/file/d/1V8RYLrZtJ9cCG9qjciU7OicckLXC-cKr/view?usp=drive_link" },
+          { "type": "heading", "label": "Gruppo 5 — Gruppo F (FASI / FASIOPEN / FASIASSIDAI / FASCHIM / POSTE)",         "url": "" },
+          { "type": "doc",     "label": "GRUPPO F - CAP 11",                                                              "url": "https://drive.google.com/file/d/15QpOuVY6SdyjISEqnklvlkT7n2DShGl4/view?usp=drive_link" },
+          { "type": "heading", "label": "Gruppo 6 — FISDE",                                                              "url": "" },
+          { "type": "doc",     "label": "Guida per il training FISDE.pdf",                                                "url": "https://drive.google.com/file/d/1kyzyoRQ0qrNFolrtz8aNfr6Wjadkvk-f/view?usp=sharing" },
+          { "type": "meeting", "label": "FISDE (riunione)",                                                               "url": "https://app.read.ai/analytics/meetings/01KQY2MM4K71ASSWMER5R83MJV?utm_source=Share_CopyLink" }
+        ]
+      },
+      {
+        "numero": "8",
         "title": "Mansionario - Creazione Agenda Contabile, Prestazione PDC (Assicurazione) e Recall PDC Sospesi",
         "items": [
           { "type": "doc",        "label": "Mansionario - Creazione Agenda Contabile, Prestazione PDC (Assicurazione), Recall PDC Sospesi", "url": "https://drive.google.com/file/d/114k-hWmm2IQAKOz-XLFmRDH7l2FxY8px/view?usp=sharing" },
@@ -346,7 +372,7 @@ const roles = [
           { "type": "meeting", "label": "Formazione Orisdent con LUCA PELLEGRINI",         "url": "https://app.read.ai/analytics/meetings/01KPQKTGCBMB45475B6AFR9DW4" },
           { "type": "chat",    "label": "Chat - AI ADC Group",                             "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/preview" },
           { "type": "video",   "label": "Gestire le Assicurazioni",                        "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/e0a2dcea-1532-4a6d-9b7f-33c0cc43a72d" },
-          { "type": "video",   "label": "Video assicurazione",                             "url": "https://drive.google.com/drive/folders/1eBBSQjxTc1ENs-iRJ51zuVMTTwEmid14?usp=sharing" }
+          { "type": "meeting", "label": "Formazione Assicurazioni - Back Office",           "url": "https://app.read.ai/analytics/folders/01KQSQ8C6H30GK6EZMJ36ZYYP7" }
         ]
       }
     ]
