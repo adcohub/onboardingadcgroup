@@ -210,7 +210,7 @@
         ]
       },
       {
-        "numero": "ðŸ“š",
+        "numero": "📚",
         "label": "Materiale di Supporto",
         "title": "Risorse aggiuntive per la formazione",
         "items": [
@@ -303,22 +303,22 @@
         "items": [
           { "type": "doc",     "label": "Mansionario_Assicurazioni_ADC.pdf",                                              "url": "https://drive.google.com/file/d/1HL4FEo7M7v_jgy1HHOWlRZPGRkN0g_Tq/view?usp=sharing" },
           { "type": "video",   "label": "Video Assicurazioni",                                                            "url": "https://notebooklm.google.com/notebook/8f6b6fd9-9e1a-476c-a2db-17678f85f1d5/artifact/ef3b45b1-1a29-4ee3-872e-09a7c9a0a9db" },
-          { "type": "heading", "label": "Gruppo 1 â€” Insalute / Blue Assistance / MyAssistance / MyRete / Health Assistance", "url": "" },
+          { "type": "heading", "label": "GRUPPO 1 - Insalute / Blue Assistance / MyAssistance / MyRete / Health Assistance", "url": "" },
           { "type": "doc",     "label": "Introduzione e Insalute",                                                        "url": "https://drive.google.com/file/d/16hXXldcQzL1DGIC-xSZHu5kMxXZVsKYZ/view?usp=sharing" },
           { "type": "doc",     "label": "BLUEASSISTANCE - CAP 6",                                                         "url": "https://drive.google.com/file/d/1zYhrQf0bF1e1GbLdInbNtIN9yuscYUih/view?usp=drive_link" },
           { "type": "doc",     "label": "MYASSISTANCE / MY RETE / HEALTHASSISTANCE - CAP 10",                            "url": "https://drive.google.com/file/d/1GV237m6h93DWfCFiCYrdV36KATRjn1Rf/view?usp=drive_link" },
-          { "type": "heading", "label": "Gruppo 2 â€” ProntoCare / Welion / Fasdac",                                       "url": "" },
+          { "type": "heading", "label": "GRUPPO 2 - ProntoCare / Welion / Fasdac",                                        "url": "" },
           { "type": "doc",     "label": "PRONTOCARE - CAP 2",                                                             "url": "https://drive.google.com/file/d/12G7g19-6L_PZF2jQtf1NFq2QloqhIf_0/view?usp=drive_link" },
           { "type": "doc",     "label": "WELION - CAP 3",                                                                 "url": "https://drive.google.com/file/d/1ilaymtUJXpsddnZ5b0SwYKCGdWUqdqVh/view?usp=sharing" },
           { "type": "doc",     "label": "FASDAC - CAP 4",                                                                 "url": "https://drive.google.com/file/d/12fZUkQlezdOiqtGjxZqHwUk-jvYYhPUz/view?usp=drive_link" },
-          { "type": "heading", "label": "Gruppo 3 â€” Caspie / Odontonetwork",                                             "url": "" },
+          { "type": "heading", "label": "GRUPPO 3 - Caspie / Odontonetwork",                                             "url": "" },
           { "type": "doc",     "label": "CASPIE - CAP 7",                                                                 "url": "https://drive.google.com/file/d/1PRhTBGDX3w5_m5k6CC4gB4gZC-Z7Ytte/view?usp=drive_link" },
           { "type": "doc",     "label": "ODONTONETWORK - CAP 9",                                                          "url": "https://drive.google.com/file/d/1yxvYyAHUQbllsVz4C6fR3hTIF81qXmTa/view?usp=drive_link" },
-          { "type": "heading", "label": "Gruppo 4 â€” Previmedical",                                                        "url": "" },
+          { "type": "heading", "label": "GRUPPO 4 - Previmedical",                                                        "url": "" },
           { "type": "doc",     "label": "PREVIMEDICAL - CAP 8",                                                           "url": "https://drive.google.com/file/d/1V8RYLrZtJ9cCG9qjciU7OicckLXC-cKr/view?usp=drive_link" },
-          { "type": "heading", "label": "Gruppo 5 â€” Gruppo F (FASI / FASIOPEN / FASIASSIDAI / FASCHIM / POSTE)",         "url": "" },
+          { "type": "heading", "label": "GRUPPO 5 - Gruppo F (FASI / FASIOPEN / FASIASSIDAI / FASCHIM / POSTE)",         "url": "" },
           { "type": "doc",     "label": "GRUPPO F - CAP 11",                                                              "url": "https://drive.google.com/file/d/15QpOuVY6SdyjISEqnklvlkT7n2DShGl4/view?usp=drive_link" },
-          { "type": "heading", "label": "Gruppo 6 â€” FISDE",                                                              "url": "" },
+          { "type": "heading", "label": "GRUPPO 6 - FISDE",                                                              "url": "" },
           { "type": "doc",     "label": "Guida per il training FISDE.pdf",                                                "url": "https://drive.google.com/file/d/1kyzyoRQ0qrNFolrtz8aNfr6Wjadkvk-f/view?usp=sharing" },
           { "type": "meeting", "label": "FISDE (riunione)",                                                               "url": "https://app.read.ai/analytics/meetings/01KQY2MM4K71ASSWMER5R83MJV?utm_source=Share_CopyLink" }
         ]
@@ -336,7 +336,7 @@
         ]
       },
       {
-        "numero": "ðŸ“š",
+        "numero": "📚",
         "label": "Materiale di Supporto",
         "title": "Risorse aggiuntive per la formazione",
         "items": [
