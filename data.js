@@ -156,6 +156,7 @@
           { "type": "video",      "label": "Training dentale",                                                  "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/1bbe069a-aedc-48e3-9355-f68682b23033" },
           { "type": "doc",        "label": "Mappa Mentale Odontoiatri ed Igienisti",                           "url": "https://miro.com/app/board/uXjVHQvNOPI=/?share_link_id=848717962619" },
           { "type": "doc",        "label": "Piacere, io sono... dottori e igienisti",                          "url": "https://adcohubsrl-my.sharepoint.com/:b:/g/personal/marllon_depaula_adcohub_it/IQDNYZbpl2VNTb1wNsZvE2A5AUIPE035RTKxkGWpo1TR6-c?e=msJBAo" },
+          { "type": "doc",        "label": "Listino dei prezzi base",                      "url": "https://drive.google.com/file/d/1O66jp9s4Q48bbUCF08IJdgB40ijwoYvW/view?usp=sharing" },
           { "type": "flashcards", "label": "Flashcards - Training Dentale",                                    "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/b846e511-cb2d-4a05-b7c7-e2b74cf3a383" },
           { "type": "quiz",       "label": "Quiz 2 - Training Dentale",                                        "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/288ec5ba-744f-4ade-b4d6-82fe06ea8212" }
         ]
@@ -244,6 +245,7 @@
           { "type": "video",      "label": "Training dentale",                                                  "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/1bbe069a-aedc-48e3-9355-f68682b23033" },
           { "type": "doc",        "label": "Mappa Mentale Odontoiatri ed Igienisti",                           "url": "https://miro.com/app/board/uXjVHQvNOPI=/?share_link_id=848717962619" },
           { "type": "doc",        "label": "Piacere, io sono... dottori e igienisti",                          "url": "https://adcohubsrl-my.sharepoint.com/:b:/g/personal/marllon_depaula_adcohub_it/IQDNYZbpl2VNTb1wNsZvE2A5AUIPE035RTKxkGWpo1TR6-c?e=msJBAo" },
+          { "type": "doc",        "label": "Listino dei prezzi base",                      "url": "https://drive.google.com/file/d/1O66jp9s4Q48bbUCF08IJdgB40ijwoYvW/view?usp=sharing" },
           { "type": "flashcards", "label": "Flashcards - Training Dentale",                                    "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/b846e511-cb2d-4a05-b7c7-e2b74cf3a383" },
           { "type": "quiz",       "label": "Quiz 2 - Training Dentale",                                        "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/288ec5ba-744f-4ade-b4d6-82fe06ea8212" }
         ]

@@ -1092,6 +1092,20 @@
   </div>
 </div>
 
+<!-- Popup listino prezzi -->
+<div class="modal-backdrop" id="listinoModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box" style="max-width:420px;text-align:center;">
+    <div style="font-size:36px;margin-bottom:12px;">💰</div>
+    <h2 style="margin-bottom:10px;">Una cosa prima di continuare 👀</h2>
+    <p class="modal-desc" style="margin-bottom:8px;">Tranquillo/a! Questo listino è solo per darti un'idea generale dei nostri prezzi base.</p>
+    <p class="modal-desc" style="font-size:13.5px;color:var(--text-muted);margin-bottom:0;">⚠️ Documento riservato — non condividere all'esterno.</p>
+    <div style="display:flex;gap:10px;margin-top:22px;justify-content:center;">
+      <button class="btn-cancel-reset" onclick="document.getElementById('listinoModal').classList.remove('open')">Annulla</button>
+      <button class="btn-confirm-reset" style="background:var(--accent);" onclick="openListino()">Capito, apri il listino</button>
+    </div>
+  </div>
+</div>
+
 <a class="fab-chat" href="https://notebooklm.google.com/notebook/3daeec69-5819-44ef-917b-8a0f338463ce/preview" target="_blank" rel="noopener" aria-label="Apri ChatADC">
   <div class="fab-tooltip">
     <span class="fab-tooltip-main">Hai una domanda?</span>
@@ -1475,8 +1489,11 @@ function renderRoleDetail() {
       const done = isDone(activeRole.name, mi, ii);
       const cfg = TYPE_CONFIG[item.type] || { icon: 'file-text', label: item.type, bg: 'var(--bg)', fg: 'var(--text-muted)' };
       const hasUrl = item.url && item.url.length > 0;
+      const isListino = item.label === 'Listino dei prezzi base';
       const openBtn = hasUrl
-        ? `<a href="${item.url}" target="_blank" rel="noopener" class="btn-open">Apri ${icon('arrow-up-right', 12, 2.25)}</a>`
+        ? (isListino
+            ? `<button class="btn-open" onclick="showListinoPopup('${item.url}')">Apri ${icon('arrow-up-right', 12, 2.25)}</button>`
+            : `<a href="${item.url}" target="_blank" rel="noopener" class="btn-open">Apri ${icon('arrow-up-right', 12, 2.25)}</a>`)
         : `<span class="btn-open disabled">Apri ${icon('arrow-up-right', 12, 2.25)}</span>`;
       return `
         <div class="activity-row${done ? ' done' : ''}" data-row="${mi}-${ii}">
@@ -1553,6 +1570,16 @@ function resetProgress() {
   if (!activeRole) return;
   document.getElementById('confirmResetModal').classList.add('open');
 }
+let _listinoUrl = '';
+function showListinoPopup(url) {
+  _listinoUrl = url;
+  document.getElementById('listinoModal').classList.add('open');
+}
+function openListino() {
+  document.getElementById('listinoModal').classList.remove('open');
+  window.open(_listinoUrl, '_blank', 'noopener');
+}
+
 function confirmReset() {
   document.getElementById('confirmResetModal').classList.remove('open');
   const prefix = activeRole.name + '||';
