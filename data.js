@@ -74,30 +74,35 @@
     "modules": [
       {
         "numero": "1",
-        "title": "Video - Benvenuto + presentazione ADC Group",
+        "title": "Benvenuto + Causatività ed Eccellenza + Policies e valore",
         "items": [
-          { "type": "video", "label": "Video - Benvenuto + presentazione ADC Group", "url": "https://notebooklm.google.com/notebook/dc2758d8-3a14-48e2-992f-da1bd17f5faf/artifact/62e84840-6c9f-49dc-8ee8-0b1104c33624" },
-          { "type": "flashcards", "label": "Flashcards - ADC Group", "url": "https://notebooklm.google.com/notebook/dc2758d8-3a14-48e2-992f-da1bd17f5faf/artifact/7bf059ea-2e85-404f-831d-0a73caf3cf21" },
-          { "type": "quiz", "label": "Quiz 1 - ADC Group", "url": "https://notebooklm.google.com/notebook/dc2758d8-3a14-48e2-992f-da1bd17f5faf/artifact/7492a53c-0667-4796-ab59-5518426d7d2e" }
+          { "type": "video",      "label": "Video - Benvenuto + presentazione ADC Group",                      "url": "https://notebooklm.google.com/notebook/dc2758d8-3a14-48e2-992f-da1bd17f5faf/artifact/62e84840-6c9f-49dc-8ee8-0b1104c33624" },
+          { "type": "video",      "label": "Video - Causatività ed Eccellenza",                                "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/bfe726e0-474a-44d5-8b54-2eb4640f5590" },
+          { "type": "video",      "label": "Video - Policies e valore",                                        "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/72ef128d-d05c-4ad9-aab9-83b0eff8df65" },
+          { "type": "flashcards", "label": "Flashcards - Causatività ed Eccellenza + Policies e valore",       "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/960e6cae-a433-417f-9bf2-3d6d78ecc5bf" },
+          { "type": "quiz",       "label": "Quiz 1 - Causatività ed Eccellenza + Policies e valore",           "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/0f16cdee-3f7b-488f-bba4-d549bcc8bc99" }
         ]
       },
       {
         "numero": "2",
-        "title": "Causatività ed Eccellenza + Policies e valore",
+        "title": "Training Dentale",
         "items": [
-          { "type": "video", "label": "Video - Causatività ed Eccellenza", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/bfe726e0-474a-44d5-8b54-2eb4640f5590" },
-          { "type": "video", "label": "Video - Policies e valore", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/72ef128d-d05c-4ad9-aab9-83b0eff8df65" },
-          { "type": "flashcards", "label": "Flashcards - Causatività ed Eccellenza + Policies e valore", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/960e6cae-a433-417f-9bf2-3d6d78ecc5bf" },
-          { "type": "quiz", "label": "Quiz 2 - Causatività ed Eccellenza + Policies e valore", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/0f16cdee-3f7b-488f-bba4-d549bcc8bc99" }
+          { "type": "video",      "label": "Training dentale",                                                  "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/1bbe069a-aedc-48e3-9355-f68682b23033" },
+          { "type": "doc",        "label": "Mappa Mentale Odontoiatri ed Igienisti",                           "url": "https://miro.com/app/board/uXjVHQvNOPI=/?share_link_id=848717962619" },
+          { "type": "doc",        "label": "Piacere, io sono... dottori e igienisti",                          "url": "https://adcohubsrl-my.sharepoint.com/:b:/g/personal/marllon_depaula_adcohub_it/IQDNYZbpl2VNTb1wNsZvE2A5AUIPE035RTKxkGWpo1TR6-c?e=msJBAo" },
+          { "type": "doc",        "label": "Listino dei prezzi base",                                          "url": "https://drive.google.com/file/d/1O66jp9s4Q48bbUCF08IJdgB40ijwoYvW/view?usp=sharing" },
+          { "type": "flashcards", "label": "Flashcards - Training Dentale",                                    "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/b846e511-cb2d-4a05-b7c7-e2b74cf3a383" },
+          { "type": "quiz",       "label": "Quiz 2 - Training Dentale",                                        "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/288ec5ba-744f-4ade-b4d6-82fe06ea8212" }
         ]
       },
       {
         "numero": "3",
         "title": "Mansionario - Centralino",
         "items": [
-          { "type": "video", "label": "Video - Mansionario - Centralino", "url": "https://notebooklm.google.com/notebook/e57e0175-80d5-46c7-bc49-90f539437c12/artifact/7f194e4d-49f3-4cf6-ad9a-a767f9ac1124" },
-          { "type": "flashcards", "label": "Flashcards - Mansionario - Centralino", "url": "https://notebooklm.google.com/notebook/e57e0175-80d5-46c7-bc49-90f539437c12/artifact/67593dc1-935d-4086-926a-5c2d5048db49" },
-          { "type": "quiz", "label": "Quiz 3 - Mansionario - Centralino", "url": "https://notebooklm.google.com/notebook/e57e0175-80d5-46c7-bc49-90f539437c12/artifact/e4064108-d4f9-41a6-86ff-6739b5670dcd" }
+          { "type": "video",      "label": "Video - Mansionario - Centralino",                                 "url": "https://notebooklm.google.com/notebook/e57e0175-80d5-46c7-bc49-90f539437c12/artifact/7f194e4d-49f3-4cf6-ad9a-a767f9ac1124" },
+          { "type": "doc",        "label": "MANSIONARIO_CC.pdf",                                               "url": "https://drive.google.com/file/d/1WojjVi9G0yYKHtmaxLyFIxTdDtaBaFVf/view?usp=sharing" },
+          { "type": "flashcards", "label": "Flashcards - Mansionario - Centralino",                            "url": "https://notebooklm.google.com/notebook/e57e0175-80d5-46c7-bc49-90f539437c12/artifact/67593dc1-935d-4086-926a-5c2d5048db49" },
+          { "type": "quiz",       "label": "Quiz 3 - Mansionario - Centralino",                                "url": "https://notebooklm.google.com/notebook/e57e0175-80d5-46c7-bc49-90f539437c12/artifact/e4064108-d4f9-41a6-86ff-6739b5670dcd" }
         ]
       },
       {
@@ -106,30 +111,18 @@
         "items": [
           { "type": "video", "label": "Training base Orisdent", "url": "https://drive.google.com/file/d/19oIZB3qtOe-u7B319FORHiE9eksMw-xB/view" },
           { "type": "flashcards", "label": "Flashcards - Orisdent", "url": "https://notebooklm.google.com/notebook/37e29ff4-625b-483d-8c04-3745ef9b09a2/artifact/085fdc8a-2274-4365-8e6f-077b0185981a" },
-          { "type": "quiz", "label": "Quiz 4 - Orisdent", "url": "https://notebooklm.google.com/notebook/37e29ff4-625b-483d-8c04-3745ef9b09a2/artifact/2321f82d-07c2-4092-937c-988bb2f69954" },
-          { "type": "meeting", "label": "Formazione Orisdent con LUCA PELLEGRINI", "url": "https://app.read.ai/analytics/meetings/01KPQKTGCBMB45475B6AFR9DW4" }
+          { "type": "quiz", "label": "Quiz 4 - Orisdent", "url": "https://notebooklm.google.com/notebook/37e29ff4-625b-483d-8c04-3745ef9b09a2/artifact/2321f82d-07c2-4092-937c-988bb2f69954" }
         ]
       },
       {
-        "numero": "5",
-        "title": "Training dentale",
+        "numero": "📚",
+        "label": "Materiale di Supporto",
+        "title": "Risorse aggiuntive per la formazione",
         "items": [
-          { "type": "video", "label": "Training dentale", "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/1bbe069a-aedc-48e3-9355-f68682b23033" },
-          { "type": "quiz", "label": "Quiz 5 - Training dentale", "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/288ec5ba-744f-4ade-b4d6-82fe06ea8212" },
-          { "type": "video", "label": "Training - Viaggio del dentista", "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/50521bc5-b31f-49ed-b518-0aa071e416ac" },
-          { "type": "flashcards", "label": "Flashcards - Training dentale / Viaggio del dentista", "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/b846e511-cb2d-4a05-b7c7-e2b74cf3a383" },
-          { "type": "quiz", "label": "Quiz 6 - Viaggio del dentista", "url": "https://notebooklm.google.com/notebook/cfcccf15-5c9a-4672-bd56-0dbb5aba6824/artifact/cea23f85-048b-452f-b1ac-c3abf4de93fa" }
-        ]
-      },
-      {
-        "numero": "6",
-        "title": "Operational Check In Check Out Flow + Assicurazioni",
-        "items": [
-          { "type": "video", "label": "Operational Check In Check Out Flow", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/a808ca73-222b-45f6-b4e2-6f74a98b9d6f" },
-          { "type": "video", "label": "Gestire le Assicurazioni", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/e0a2dcea-1532-4a6d-9b7f-33c0cc43a72d" },
-          { "type": "video", "label": "Video assicurazione", "url": "https://drive.google.com/drive/folders/1eBBSQjxTc1ENs-iRJ51zuVMTTwEmid14?usp=sharing" },
-          { "type": "flashcards", "label": "Convenzioni - Flashcards", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/579c81b2-d860-4b89-95c8-c8d863500d1e" },
-          { "type": "quiz", "label": "Quiz 7 - Assicurazioni", "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/7305188c-9a76-4d73-855e-e3b72f7a3100" }
+          { "type": "video",   "label": "Training base Orisdent",                          "url": "https://drive.google.com/file/d/19oIZB3qtOe-u7B319FORHiE9eksMw-xB/view" },
+          { "type": "meeting", "label": "Formazione Orisdent con LUCA PELLEGRINI",         "url": "https://app.read.ai/analytics/meetings/01KPQKTGCBMB45475B6AFR9DW4" },
+          { "type": "video",   "label": "Gestire le Assicurazioni",                        "url": "https://notebooklm.google.com/notebook/52d59bcb-5a66-46cb-8216-5945fa7d56e3/artifact/e0a2dcea-1532-4a6d-9b7f-33c0cc43a72d" },
+          { "type": "video",   "label": "Video assicurazione",                             "url": "https://drive.google.com/drive/folders/1eBBSQjxTc1ENs-iRJ51zuVMTTwEmid14?usp=sharing" }
         ]
       }
     ]

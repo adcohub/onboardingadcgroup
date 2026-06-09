@@ -1092,6 +1092,16 @@
   </div>
 </div>
 
+<!-- Popup completamento modulo -->
+<div class="modal-backdrop" id="moduleCompleteModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box" style="max-width:420px;text-align:center;">
+    <div style="font-size:48px;margin-bottom:12px;">🎉</div>
+    <h2 style="margin-bottom:10px;" id="moduleCompleteTitle">Modulo completato!</h2>
+    <p class="modal-desc" id="moduleCompleteMsg" style="margin-bottom:20px;"></p>
+    <button class="btn-confirm-reset" style="background:var(--accent);margin:0 auto;" onclick="document.getElementById('moduleCompleteModal').classList.remove('open')">Continua così! 💪</button>
+  </div>
+</div>
+
 <!-- Popup listino prezzi -->
 <div class="modal-backdrop" id="listinoModal" onclick="if(event.target===this)this.classList.remove('open')">
   <div class="modal-box" style="max-width:420px;text-align:center;">
@@ -1172,7 +1182,7 @@ const TYPE_CONFIG = {
   doc:        { icon: "file-text",       label: "Documento", bg: "var(--tp-doc-bg)",         fg: "var(--tp-doc-fg)" },
   task:       { icon: "check-square",    label: "Task",      bg: "var(--tp-task-bg)",        fg: "var(--tp-task-fg)" }
 };
-const HAS_PIANO = { "Check In": true, "Check Out": true };
+const HAS_PIANO = { "Check In": true, "Check Out": true, "Centralino": true };
 
 /* ============================================================
    Piano Formativo + Obiettivi data
@@ -1205,6 +1215,32 @@ const PIANO_FORMATIVO = {
     { mattina: "Autonomia con supervisione — Senior",   pomeriggio: "Autonomia con supervisione — Senior" },
     { mattina: "Autonomia + revisione dubbi — Senior",  pomeriggio: "Autonomia + revisione dubbi — Senior" },
     { mattina: "Autonomia + revisione dubbi — Senior",  pomeriggio: "Autonomia + revisione dubbi — Senior" }
+  ],
+  "Centralino": [
+    { mattina: "Accoglienza + Modulo 1",                                                          pomeriggio: "Osservazione Centralino" },
+    { mattina: "Modulo 2",                                                                        pomeriggio: "Osservazione conferme appuntamenti" },
+    { mattina: "Osservazione gestione telefonate",                                                pomeriggio: "Osservazione mail, chat e saturazione agenda" },
+    { mattina: "Modulo 3",                                                                        pomeriggio: "Affiancamento Centralino",
+      responsabilita: ["Gestione delle chiamate in ingresso", "Identificazione del paziente", "Raccolta e corretto smistamento della richiesta"] },
+    { mattina: "Affiancamento Centralino",                                                        pomeriggio: "Affiancamento Centralino" },
+    { mattina: "Modulo 4",                                                                        pomeriggio: "Affiancamento Centralino",
+      responsabilita: ["Fissare, spostare e cancellare appuntamenti", "Registrazione anagrafica e aggiornamento note/agenda"] },
+    { mattina: "Affiancamento Centralino",                                                        pomeriggio: "Affiancamento Centralino" },
+    { mattina: "Affiancamento Centralino",                                                        pomeriggio: "Affiancamento Centralino" },
+    { mattina: "Affiancamento Centralino",                                                        pomeriggio: "Affiancamento Centralino" },
+    { mattina: "Modulo 5",                                                                        pomeriggio: "Affiancamento Centralino",
+      responsabilita: ["Conferme appuntamenti", "Aggiornamento esiti chiamate", "Saturazione agenda", "Gestione dei promemoria di competenza del Centralino"] },
+    { mattina: "Affiancamento Centralino",                                                        pomeriggio: "Affiancamento Centralino" },
+    { mattina: "Affiancamento Centralino",                                                        pomeriggio: "Affiancamento Centralino" },
+    { mattina: "Affiancamento Centralino",                                                        pomeriggio: "Affiancamento Centralino" },
+    { mattina: "Modulo 6",                                                                        pomeriggio: "Affiancamento Centralino",
+      responsabilita: ["Gestione autonoma di telefono, mail e Freshchat", "Follow-up delle richieste con Back Office e Dottori fino alla risoluzione"] },
+    { mattina: "Affiancamento Centralino",                                                        pomeriggio: "Affiancamento Centralino" },
+    { mattina: "Affiancamento Centralino",                                                        pomeriggio: "Affiancamento Centralino" },
+    { mattina: "Autonomia con supervisione - Centralino Senior",                                  pomeriggio: "Autonomia con supervisione - Centralino Senior" },
+    { mattina: "Autonomia con supervisione - Centralino Senior",                                  pomeriggio: "Autonomia con supervisione - Centralino Senior" },
+    { mattina: "Autonomia con supervisione + revisione eventuali dubbi - Centralino Senior",      pomeriggio: "Autonomia con supervisione + revisione eventuali dubbi - Centralino Senior" },
+    { mattina: "Autonomia con supervisione + revisione eventuali dubbi - Centralino Senior",      pomeriggio: "Autonomia con supervisione + revisione eventuali dubbi - Centralino Senior" }
   ],
   "Check Out": [
     { mattina: "Accoglienza + Modulo 1",                                                          pomeriggio: "Osservazione Check Out, flusso pazienti" },
@@ -1251,6 +1287,18 @@ const PIANO_FORMATIVO = {
   ]
 };
 const OBIETTIVI = {
+  "Centralino": [
+    { obiettivo: "Gestione delle chiamate in ingresso e corretta identificazione del paziente", modulo: "2" },
+    { obiettivo: "Smistamento corretto delle richieste e utilizzo delle note in agenda",        modulo: "2" },
+    { obiettivo: "Fissare, spostare e cancellare appuntamenti",                                 modulo: "3" },
+    { obiettivo: "Creare l'anagrafica del paziente e aggiornare agenda e note",                 modulo: "3" },
+    { obiettivo: "Eseguire le conferme appuntamenti e registrare gli esiti",                    modulo: "4" },
+    { obiettivo: "Saturare e ottimizzare le agende",                                            modulo: "4" },
+    { obiettivo: "Gestire mail, chat e richieste tramite Freshchat",                            modulo: "5" },
+    { obiettivo: "Gestire promemoria e richieste amministrative di competenza del Centralino",  modulo: "5" },
+    { obiettivo: "Gestire il follow-up delle richieste con Back Office e Dottori",              modulo: "6" },
+    { obiettivo: "Presa in carico della richiesta del paziente fino alla risoluzione",          modulo: "6" }
+  ],
   "Check In": [
     { obiettivo: "Verificare paziente arrivato",                                  modulo: "2" },
     { obiettivo: "Stato dell'appuntamento",                                       modulo: "2" },
@@ -1558,12 +1606,35 @@ function renderRoleDetail() {
 /* ============================================================
    Interactions
    ============================================================ */
+const MODULE_COMPLETE_MESSAGES = [
+  "Stai andando alla grande! Ogni passo ti avvicina a diventare un professionista ADC. 🚀",
+  "Ottimo lavoro! La costanza è la chiave del successo — e tu ce l'hai. ⭐",
+  "Modulo superato! Il team ADC è fortunato ad averti. Vai avanti così! 💼",
+  "Fantastico! Stai costruendo una base solida giorno dopo giorno. 🏆",
+  "Bravo/a! Ogni modulo completato è un mattone in più nella tua crescita professionale. 🌟",
+  "Eccezionale! La tua dedizione è evidente. ADC Group è fiero di te! 🎯",
+  "Ce la stai facendo! Il percorso di formazione sta diventando realtà grazie al tuo impegno. 💡",
+];
+
 function handleCheck(mi, ii) {
   const now = toggleDone(activeRole.name, mi, ii);
   renderHeader();
   renderRoles();
   renderRoleDetail();
   showToast(now ? 'Attività completata' : 'Attività rimossa dai completati');
+
+  if (now) {
+    const module = activeRole.modules[mi];
+    const items = module.items || [];
+    const checkableItems = items.filter(it => it.type !== 'heading');
+    const allDone = checkableItems.length > 0 && items.every((item, idx) => item.type === 'heading' || isDone(activeRole.name, mi, idx));
+    if (allDone) {
+      const msg = MODULE_COMPLETE_MESSAGES[mi % MODULE_COMPLETE_MESSAGES.length];
+      document.getElementById('moduleCompleteTitle').textContent = `Modulo ${module.numero} completato! 🎉`;
+      document.getElementById('moduleCompleteMsg').textContent = msg;
+      setTimeout(() => document.getElementById('moduleCompleteModal').classList.add('open'), 400);
+    }
+  }
 }
 
 function resetProgress() {
