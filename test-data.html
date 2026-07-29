@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Teste de Data</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+    .container { max-width: 1000px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; }
+    h1 { color: #1ea0db; }
+    .role { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 8px; }
+    .module { margin-left: 20px; padding: 10px; background: #f9f9f9; margin: 10px 0; }
+    .items { margin-left: 10px; }
+    .item { padding: 5px; color: #666; }
+    .error { color: red; font-weight: bold; }
+    .success { color: green; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔍 Validação de Data.js</h1>
+    <div id="result"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    const resultDiv = document.getElementById('result');
+    
+    try {
+      if (!roles || !Array.isArray(roles)) {
+        throw new Error('roles não é um array válido');
+      }
+      
+      resultDiv.innerHTML = `<p class="success">✓ JSON válido! Carregado com sucesso.</p>`;
+      
+      roles.forEach((role, idx) => {
+        const moduleCount = role.modules ? role.modules.length : 0;
+        const html = `
+          <div class="role">
+            <strong>Role ${idx + 1}:</strong> ${role.name}<br/>
+            <em>Módulos: ${moduleCount}</em><br/>
+            <em>Upload Form: ${role.uploadForm ? '✓' : '✗'}</em>
+        `;
+        
+        if (role.modules) {
+          role.modules.forEach((mod, midx) => {
+            const itemCount = mod.items ? mod.items.length : 0;
+            resultDiv.innerHTML += `
+              <div class="module">
+                📌 Módulo ${mod.numero}: ${mod.title} (${itemCount} itens)
+                <div class="items">
+            `;
+            
+            if (mod.items) {
+              mod.items.forEach(item => {
+                resultDiv.innerHTML += `<div class="item">• ${item.type}: ${item.label}</div>`;
+              });
+            }
+            
+            resultDiv.innerHTML += '</div></div>';
+          });
+        }
+        
+        resultDiv.innerHTML += '</div>';
+      });
+      
+      resultDiv.innerHTML += `<p class="success">✓ Total de Papéis: ${roles.length}</p>`;
+      
+    } catch (error) {
+      resultDiv.innerHTML = `<p class="error">✗ Erro: ${error.message}</p>`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1848 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onboarding ADC Group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ===== Design tokens ===== */
+    :root {
+      --blue-navy: #0D3B6E;
+      --blue-mid: #1565C0;
+      --blue-light: #1E88E5;
+      --blue-pale: #E3F2FD;
+      --accent: #00ACC1;
+      --accent-deep: #0097A7;
+      --accent-light: #E0F7FA;
+
+      --text-primary: #0D1B2A;
+      --text-secondary: #4A5568;
+      --text-muted: #8A9BB0;
+
+      --surface: #FFFFFF;
+      --bg: #F4F7FC;
+      --border: rgba(13,59,110,0.10);
+      --border-strong: rgba(13,59,110,0.22);
+
+      --success: #2E7D32;
+      --success-bg: #E8F5E9;
+      --success-border: #A5D6A7;
+      --success-deep: #1B5E20;
+      --warning: #FFA000;
+      --warning-bg: #FFF8E1;
+      --warning-fg: #7a5800;
+      --danger: #C62828;
+      --danger-bg: #FFEBEE;
+      --danger-border: #EF9A9A;
+
+      --gradient-header: linear-gradient(160deg, #0D3B6E 0%, #1565C0 55%, #0097A7 100%);
+      --gradient-brand: linear-gradient(135deg, #1565C0, #00ACC1);
+      --gradient-rule: linear-gradient(90deg, #1565C0, #00ACC1);
+      --gradient-success: linear-gradient(135deg, #1B5E20, #2E7D32);
+      --gradient-active: linear-gradient(135deg, #EFF6FF 0%, #F0FDFF 100%);
+
+      --shadow-sm: 0 2px 8px rgba(13,59,110,0.07);
+      --shadow-md: 0 6px 24px rgba(13,59,110,0.10);
+      --shadow-lg: 0 16px 48px rgba(13,59,110,0.14);
+      --shadow-cta: 0 4px 14px rgba(21,101,192,0.30);
+      --shadow-cta-hover: 0 8px 22px rgba(21,101,192,0.40);
+      --shadow-modal: 0 32px 80px rgba(10,25,47,0.35);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --pill: 100px;
+
+      --ease: cubic-bezier(.4, 0, .2, 1);
+
+      --tp-video-bg: #FCE4EC;      --tp-video-fg: #C2185B;
+      --tp-flashcards-bg: #EDE7F6; --tp-flashcards-fg: #6A1FC2;
+      --tp-quiz-bg: #FBE9E7;       --tp-quiz-fg: #BF360C;
+      --tp-chat-bg: #E0F2F1;       --tp-chat-fg: #00695C;
+      --tp-meeting-bg: #E3F2FD;    --tp-meeting-fg: #1565C0;
+      --tp-doc-bg: #E8EAF6;        --tp-doc-fg: #283593;
+      --tp-task-bg: #F1F8E9;       --tp-task-fg: #558B2F;
+    }
+
+    /* ===== Reset ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    button { font: inherit; }
+
+    /* ===== Header (welcome + working) ===== */
+    .header {
+      background: var(--gradient-header);
+      position: relative; overflow: hidden;
+    }
+    .header::before {
+      content:''; position:absolute; top:-80px; right:-80px;
+      width:400px; height:400px; border-radius:50%;
+      background: rgba(255,255,255,0.04); pointer-events:none;
+    }
+    .header::after {
+      content:''; position:absolute; bottom:-120px; left:-60px;
+      width:340px; height:340px; border-radius:50%;
+      background: rgba(0,172,193,0.12); pointer-events:none;
+    }
+
+    /* — Welcome mode — */
+    .header-welcome-inner {
+      max-width: 1280px; margin: 0 auto;
+      padding: 52px 48px 48px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 60px;
+      position: relative; z-index: 1;
+    }
+    .header-welcome-left { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+    .header-welcome-logo { margin-bottom: 20px; }
+    .header-welcome-logo img {
+      height: 50px; max-width: 220px;
+      filter: brightness(0) invert(1);
+      display: block;
+    }
+    .header-welcome h1 {
+      font-family: 'Archivo', sans-serif;
+      font-size: clamp(1.8em, 3.2vw, 2.6em);
+      font-weight: 700; color: white;
+      line-height: 1.12; letter-spacing: -0.3px;
+      margin-top: 12px; text-wrap: balance;
+    }
+    .header-welcome .sub {
+      color: rgba(255,255,255,0.75);
+      font-size: 16px; font-weight: 300;
+      margin-top: 12px; line-height: 1.6; max-width: 480px;
+    }
+    .header-stats-bar {
+      display: flex; align-items: center; gap: 0;
+      margin-top: 28px;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 12px; overflow: hidden;
+    }
+    .header-stat {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 12px 24px; gap: 2px;
+    }
+    .header-stat + .header-stat { border-left: 1px solid rgba(255,255,255,0.15); }
+    .header-stat-num {
+      font-size: 22px; font-weight: 800; color: white;
+      font-feature-settings: 'tnum'; line-height: 1;
+    }
+    .header-stat-lbl {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.8px;
+      text-transform: uppercase; color: rgba(255,255,255,0.65);
+    }
+    .header-welcome-right {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 16px; padding: 28px 30px;
+      backdrop-filter: blur(4px);
+    }
+    .header-guide-title {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.5px;
+      color: rgba(255,255,255,0.9); margin-bottom: 16px;
+    }
+    .header-guide-steps {
+      list-style: none; padding: 0; margin: 0;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .header-guide-steps li {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: 13.5px; color: rgba(255,255,255,0.8); line-height: 1.5;
+    }
+    .header-guide-steps li .step-num {
+      flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+      background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: white; margin-top: 1px;
+    }
+    .header-guide-steps li strong { color: white; }
+    .header-wave {
+      position: relative; z-index: 1; line-height: 0;
+      margin-top: -2px;
+    }
+    .header-wave svg { display: block; width: 100%; }
+
+    /* — Working mode — */
+    .header-working .header-inner {
+      max-width: 1280px; margin: 0 auto;
+      padding: 22px 48px;
+      display: grid; grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      position: relative; z-index: 1;
+    }
+    .header-brand-btn {
+      background: none; border: none; padding: 0; cursor: pointer;
+      display: flex; align-items: center;
+      opacity: 1; transition: opacity 0.18s;
+      justify-self: start;
+    }
+    .header-brand-btn:hover { opacity: 0.75; }
+    .header-brand-btn img {
+      height: 46px; max-width: 200px;
+      filter: brightness(0) invert(1);
+      display: block;
+    }
+    .header-center {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 6px; justify-self: center; text-align: center;
+    }
+    .header-center h1 {
+      font-family: 'Archivo', sans-serif;
+      font-size: 22px; font-weight: 700; color: white;
+      line-height: 1.1; letter-spacing: -0.2px; white-space: nowrap;
+    }
+    .header-role-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 99px; padding: 4px 14px;
+      font-size: 11px; font-weight: 700; letter-spacing: 1.6px;
+      text-transform: uppercase; color: rgba(255,255,255,0.9);
+      white-space: nowrap;
+    }
+    .header-right { justify-self: end; }
+
+    /* Eyebrow badge */
+    .header-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13.5px; font-weight: 600; letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: rgba(178,235,242,0.95);
+      background: rgba(0,172,193,0.22);
+      border: 1px solid rgba(0,172,193,0.4);
+      padding: 3px 9px; border-radius: var(--pill);
+      white-space: nowrap;
+    }
+    .header-working .header-eyebrow { align-self: flex-start; margin-bottom: 4px; }
+    .header-welcome .header-eyebrow { align-self: center; }
+    .pulse-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: #80DEEA;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(.6); } }
+
+    .header-right {
+      display: flex; align-items: center; gap: 12px;
+      flex-shrink: 0; margin-left: auto;
+    }
+    .global-pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: var(--pill); padding: 8px 14px 8px 12px;
+      color: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+    }
+    .global-pill .gp-label {
+      font-size: 13.5px; font-weight: 500;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 0.3px; text-transform: uppercase;
+      line-height: 1.1;
+    }
+    .global-pill .gp-value {
+      font-feature-settings: 'tnum';
+      font-weight: 700; font-size: 15.5px; color: white;
+      line-height: 1.1;
+    }
+    .global-pill .pbar { width: 72px; height: 4px; background: rgba(255,255,255,0.22); border-radius: 99px; overflow: hidden; }
+    .global-pill .pfill {
+      height: 100%; background: linear-gradient(90deg, #80DEEA, #B2EBF2);
+      border-radius: 99px; transition: width 0.45s var(--ease);
+    }
+    .reset-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: var(--pill);
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.06); backdrop-filter: blur(8px);
+      color: rgba(255,255,255,0.78);
+      font-size: 15px; font-weight: 500; cursor: pointer;
+      transition: all 0.22s var(--ease);
+    }
+    .reset-btn:hover { background: rgba(255,80,80,0.18); border-color: rgba(255,120,120,0.45); color: white; }
+
+    .logout-fab {
+      position: fixed; top: 16px; right: 16px; z-index: 999;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: var(--pill);
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(0,0,0,0.18); backdrop-filter: blur(8px);
+      color: rgba(255,255,255,0.9);
+      font-size: 14px; font-weight: 500; cursor: pointer;
+      transition: all 0.22s var(--ease);
+    }
+    .logout-fab:hover { background: rgba(255,80,80,0.25); border-color: rgba(255,120,120,0.5); color: white; }
+
+    /* ===== Main layout ===== */
+    main { max-width: 1280px; margin: 0 auto; padding: 36px 48px 80px; }
+
+    .section-title { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .section-label {
+      font-size: 14px; font-weight: 700; letter-spacing: 1.8px;
+      text-transform: uppercase; color: var(--text-muted);
+    }
+    .section-line { flex: 1; height: 1px; background: var(--border); }
+    .section-meta { font-size: 15px; color: var(--text-muted); font-weight: 500; }
+
+    /* ===== Role grid ===== */
+    .roles-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+      margin-bottom: 40px;
+    }
+    @media (max-width: 1100px) {
+      .roles-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+    }
+    .role-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 16px;
+      cursor: pointer; position: relative; overflow: hidden;
+      transition: all 0.22s var(--ease);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .role-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:3px;
+      background: var(--gradient-rule); opacity: 0; transition: opacity 0.22s;
+    }
+    .role-card:hover {
+      border-color: rgba(21,101,192,0.4);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+    .role-card.active {
+      border-color: var(--blue-mid);
+      box-shadow: var(--shadow-lg);
+      background: var(--gradient-active);
+    }
+    .role-card:hover::before, .role-card.active::before { opacity: 1; }
+
+    .role-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .role-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--blue-pale);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--blue-mid);
+      transition: all 0.22s var(--ease);
+    }
+    .role-card:hover .role-icon, .role-card.active .role-icon {
+      background: var(--gradient-brand); color: white;
+    }
+    .role-mini-pill {
+      font-size: 13.5px; font-weight: 700;
+      background: var(--success-bg); color: var(--success);
+      border: 1px solid var(--success-border);
+      padding: 2px 7px; border-radius: var(--pill);
+      display: none; align-items: center; gap: 4px;
+    }
+    .role-mini-pill.show { display: inline-flex; }
+    .role-name { font-size: 17px; font-weight: 600; color: var(--text-primary); line-height: 1.3; }
+    .role-meta {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 14.5px; color: var(--text-muted); font-weight: 500;
+      font-feature-settings: 'tnum';
+    }
+    .role-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--text-muted); flex-shrink: 0; }
+    .role-progress-thin {
+      height: 3px; background: var(--border); border-radius: 99px; overflow: hidden;
+      margin-top: 2px;
+    }
+    .role-progress-thin .fill {
+      height: 100%; background: var(--gradient-rule); border-radius: 99px;
+      transition: width 0.5s var(--ease);
+    }
+
+    /* ===== Role detail ===== */
+    .role-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 24px; flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .role-title-block { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .role-title-block .role-tag {
+      font-size: 14px; font-weight: 700; letter-spacing: 1.6px;
+      text-transform: uppercase; color: var(--blue-mid);
+    }
+    .role-title-block h2 {
+      font-family: 'Archivo', sans-serif;
+      font-size: 29px; font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.2px; line-height: 1.15;
+    }
+    .role-title-block .subtitle {
+      font-size: 16px; color: var(--text-muted); margin-top: 2px;
+    }
+    .role-stats { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .stat-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 14px; border-radius: var(--pill);
+      background: var(--blue-pale);
+      border: 1px solid rgba(21,101,192,0.18);
+      font-size: 15px; font-weight: 600; color: var(--blue-mid);
+    }
+    .stat-pill .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    .btn-piano {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 16px; border-radius: var(--radius-sm);
+      border: none;
+      background: var(--gradient-brand);
+      box-shadow: 0 2px 10px rgba(21,101,192,0.28);
+      cursor: pointer;
+      font-size: 15.5px; font-weight: 700;
+      color: white;
+      font-family: inherit;
+      transition: all 0.18s var(--ease);
+    }
+    .btn-piano:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(21,101,192,0.35);
+    }
+    .btn-piano.warning {
+      border-color: rgba(255,160,0,0.4); color: #7a5800; background: #FFFBF0;
+    }
+    .btn-piano.warning:hover { border-color: var(--warning); background: var(--warning-bg); }
+
+    .index-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 16px 0 18px;
+      font-size: 15.5px;
+    }
+    .index-row .left { color: var(--text-muted); font-weight: 500; }
+    .index-row .left strong { color: var(--text-primary); font-weight: 700; font-feature-settings: 'tnum'; }
+
+    /* ===== Module ===== */
+    .modules-list { display: flex; flex-direction: column; gap: 14px; }
+    .module {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden;
+      transition: box-shadow 0.22s var(--ease);
+    }
+    .module:hover { box-shadow: var(--shadow-md); }
+    .module.all-done { border-color: var(--success-border); }
+    .module.all-done .module-head { background: linear-gradient(90deg, rgba(46,125,50,0.05), transparent 60%); }
+    .module.all-done .module-number {
+      background: linear-gradient(135deg, var(--success-deep), var(--success));
+    }
+    .module-head {
+      display: flex; align-items: center; gap: 18px;
+      padding: 20px 24px;
+      background: linear-gradient(90deg, rgba(21,101,192,0.03), transparent 60%);
+    }
+    .module-number {
+      width: 40px; height: 40px; border-radius: 11px;
+      background: var(--gradient-brand);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Archivo', sans-serif;
+      font-size: 19px; font-weight: 700; color: white;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(21,101,192,0.28);
+    }
+    .module-number.material {
+      background: linear-gradient(135deg, #6A1FC2, #00ACC1);
+      box-shadow: 0 4px 12px rgba(106,31,194,0.25);
+      font-family: 'DM Sans', sans-serif; font-size: 21px;
+    }
+    .module-title-wrap { flex: 1; min-width: 0; }
+    .module-eyebrow {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13.5px; font-weight: 700; letter-spacing: 1.4px;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .module-eyebrow .sep {
+      width: 3px; height: 3px; border-radius: 50%;
+      background: var(--text-muted); opacity: 0.55; flex-shrink: 0;
+    }
+    .module h3 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 18.5px; font-weight: 600; color: var(--text-primary);
+      line-height: 1.4; text-wrap: pretty;
+    }
+    .module-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .done-badge {
+      display: none; align-items: center; gap: 5px;
+      font-size: 14px; font-weight: 600; color: var(--success);
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      border-radius: var(--pill); padding: 4px 11px;
+      white-space: nowrap;
+    }
+    .done-badge.visible { display: inline-flex; }
+    .module-progress-mini {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 14.5px; font-weight: 600; color: var(--text-muted);
+      font-feature-settings: 'tnum';
+    }
+    .module-progress-mini .mini-bar { width: 90px; height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .module-progress-mini .mini-fill { height: 100%; background: var(--gradient-rule); border-radius: 99px; transition: width 0.45s var(--ease); }
+
+    /* ===== Activity row ===== */
+    /* Accordion */
+    .module-head { cursor: pointer; user-select: none; }
+    .module-chevron { flex-shrink: 0; color: var(--text-muted); transition: transform 0.32s var(--ease); }
+    .module.open .module-chevron { transform: rotate(180deg); }
+    .activity-list {
+      display: flex; flex-direction: column;
+      max-height: 0; overflow: hidden; opacity: 0;
+      transition: max-height 0.38s var(--ease), opacity 0.22s var(--ease);
+    }
+    .module.open .activity-list { max-height: 4000px; opacity: 1; }
+    .module-footer {
+      max-height: 0; overflow: hidden; opacity: 0;
+      transition: max-height 0.32s var(--ease), opacity 0.2s var(--ease);
+    }
+    .module.open .module-footer { max-height: 120px; opacity: 1; padding: 14px 24px; border-top: 1px solid var(--border); }
+    .activity-group-header {
+      padding: 10px 24px 8px;
+      font-size: 14px; font-weight: 700;
+      letter-spacing: 0.5px; text-transform: uppercase;
+      color: var(--blue-mid);
+      background: var(--blue-pale);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .activity-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center; gap: 14px;
+      padding: 12px 24px;
+      border-top: 1px solid var(--border);
+      transition: background 0.16s ease;
+      min-height: 60px;
+    }
+    .activity-row:hover { background: rgba(21,101,192,0.02); }
+    .activity-row.done { background: rgba(46,125,50,0.025); }
+    .activity-row.done .activity-title {
+      color: var(--text-muted);
+      text-decoration: line-through;
+      text-decoration-color: rgba(46,125,50,0.32);
+      text-decoration-thickness: 1.5px;
+    }
+    .activity-tile {
+      width: 36px; height: 36px; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .activity-content { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .activity-title {
+      font-size: 16.5px; font-weight: 500; color: var(--text-primary);
+      line-height: 1.4; transition: color 0.18s, text-decoration 0.18s;
+      text-wrap: pretty;
+    }
+    .activity-meta {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 14px; color: var(--text-muted); font-weight: 500;
+    }
+    .activity-meta .type {
+      font-weight: 600; font-size: 13.5px;
+      letter-spacing: 0.4px; text-transform: uppercase;
+    }
+    .activity-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .btn-open {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: white;
+      font-size: 15px; font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none; cursor: pointer;
+      transition: all 0.18s var(--ease);
+    }
+    .btn-open:hover {
+      border-color: var(--blue-mid); color: var(--blue-mid);
+      background: var(--blue-pale);
+    }
+    .btn-open.disabled { opacity: 0.45; pointer-events: none; }
+
+    .btn-check {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: white;
+      font-size: 15px; font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer; min-width: 92px; justify-content: center;
+      transition: all 0.18s var(--ease);
+    }
+    .btn-check .check-dot {
+      width: 13px; height: 13px; border-radius: 50%;
+      border: 1.5px solid var(--text-muted);
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: all 0.18s var(--ease);
+    }
+    .btn-check:hover {
+      border-color: var(--success); color: var(--success); background: var(--success-bg);
+    }
+    .btn-check:hover .check-dot { border-color: var(--success); }
+    .btn-check.done {
+      background: var(--success-bg); border-color: var(--success-border);
+      color: var(--success);
+    }
+    .btn-check.done .check-dot {
+      background: var(--success); border-color: var(--success); color: white;
+    }
+    .btn-check.done:hover {
+      background: var(--danger-bg); border-color: var(--danger-border);
+      color: var(--danger);
+    }
+    .btn-check.done:hover .check-dot { background: var(--danger); border-color: var(--danger); }
+
+    /* Module footer */
+    .module-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px;
+      background: linear-gradient(90deg, rgba(21,101,192,0.025), transparent);
+    }
+    .module-footer .left {
+      font-size: 15px; color: var(--text-muted); font-weight: 500;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .btn-upload {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 16px; border-radius: var(--radius-sm);
+      border: none;
+      background: var(--gradient-brand); color: white;
+      font-size: 15.5px; font-weight: 600;
+      cursor: pointer; box-shadow: var(--shadow-cta);
+      transition: all 0.2s var(--ease);
+    }
+    .btn-upload:hover { transform: translateY(-1px); box-shadow: var(--shadow-cta-hover); }
+
+    /* ===== Modal ===== */
+    .modal-backdrop {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(10,25,47,0.55); backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center; justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeBg 0.25s ease; }
+    @keyframes fadeBg { from { opacity: 0; } to { opacity: 1; } }
+    .modal-box {
+      background: var(--surface); border-radius: var(--radius-xl);
+      width: 90%; max-width: 520px;
+      padding: 36px 36px 32px;
+      box-shadow: var(--shadow-modal);
+      animation: slideModal 0.3s var(--ease);
+      position: relative;
+      max-height: 88vh; overflow-y: auto;
+    }
+    @keyframes slideModal {
+      from { opacity: 0; transform: translateY(28px) scale(0.97); }
+      to { opacity:1; transform: translateY(0) scale(1); }
+    }
+    .modal-box.wide { max-width: 760px; }
+    .modal-close {
+      position: absolute; top: 18px; right: 18px;
+      width: 30px; height: 30px; border-radius: 50%;
+      border: none; background: var(--bg);
+      color: var(--text-muted);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.18s;
+    }
+    .modal-close:hover { background: var(--danger-bg); color: var(--danger); }
+    .modal-icon {
+      width: 52px; height: 52px; border-radius: 13px;
+      background: linear-gradient(135deg, var(--blue-pale), var(--accent-light));
+      border: 1px solid var(--border);
+      color: var(--blue-mid);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px;
+    }
+    .modal-icon.warning { background: linear-gradient(135deg, #FFF8E1, #FFF3E0); border-color: rgba(255,160,0,0.25); color: var(--warning-fg); }
+    .modal-icon.success { background: linear-gradient(135deg, #E8F5E9, #E0F7FA); border-color: rgba(0,172,193,0.2); color: var(--accent-deep); }
+    .modal-icon.danger  { background: linear-gradient(135deg, #FFEBEE, #FCE4EC); border-color: rgba(198,40,40,0.2); color: #c62828; margin-left: auto; margin-right: auto; }
+    .btn-cancel-reset {
+      flex: 1; padding: 11px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong); background: white;
+      font-size: 16.5px; font-weight: 600; color: var(--text-secondary);
+      cursor: pointer; font-family: inherit; transition: all 0.16s;
+    }
+    .btn-cancel-reset:hover { background: var(--bg); }
+    .btn-confirm-reset {
+      flex: 1; padding: 11px; border-radius: var(--radius-sm);
+      border: none; background: #c62828;
+      font-size: 16.5px; font-weight: 700; color: white;
+      cursor: pointer; font-family: inherit; transition: all 0.16s;
+      box-shadow: 0 2px 8px rgba(198,40,40,0.3);
+    }
+    .btn-confirm-reset:hover { background: #b71c1c; box-shadow: 0 4px 12px rgba(198,40,40,0.4); }
+    .modal-box h2 {
+      font-family: 'Archivo', sans-serif;
+      font-size: 24px; font-weight: 700;
+      color: var(--text-primary); letter-spacing: -0.15px;
+      margin-bottom: 6px;
+    }
+    .modal-desc {
+      font-size: 16px; color: var(--text-muted);
+      margin-bottom: 22px; line-height: 1.55;
+    }
+    .form-note {
+      padding: 13px 14px;
+      background: var(--accent-light);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 15.5px; color: #006064; font-weight: 500; line-height: 1.55;
+      margin-bottom: 18px;
+    }
+    .form-note strong { font-weight: 700; }
+    .drive-btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; padding: 13px;
+      border: none; border-radius: var(--radius-sm);
+      background: var(--gradient-success); color: white;
+      font-size: 16.5px; font-weight: 600;
+      cursor: pointer; box-shadow: 0 4px 14px rgba(27,94,32,0.30);
+      transition: all 0.2s var(--ease);
+      text-decoration: none;
+    }
+    .drive-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(27,94,32,0.4); }
+
+    /* Piano */
+    .piano-progress {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 18px;
+      background: var(--bg); padding: 12px 16px;
+      border-radius: var(--radius-md); border: 1px solid var(--border);
+    }
+    .piano-progress .track { flex: 1; height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .piano-progress .fill { height: 100%; background: var(--gradient-rule); border-radius: 99px; transition: width 0.45s var(--ease); }
+    .piano-progress .text { font-size: 15px; font-weight: 600; color: var(--blue-mid); white-space: nowrap; font-feature-settings: 'tnum'; }
+    .piano-days { display: flex; flex-direction: column; gap: 8px; }
+    .piano-day {
+      display: grid; grid-template-columns: auto 1fr auto;
+      align-items: start; gap: 16px;
+      padding: 16px 18px;
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      background: var(--bg);
+      transition: all 0.18s var(--ease);
+    }
+    .piano-day.done { border-color: var(--success-border); background: rgba(46,125,50,0.04); }
+    .piano-day .num {
+      font-size: 13.5px; font-weight: 700; letter-spacing: 0.3px;
+      color: var(--blue-mid); background: var(--blue-pale);
+      padding: 6px 10px; border-radius: 6px;
+      white-space: nowrap; min-width: 68px; text-align: center;
+      font-feature-settings: 'tnum'; margin-top: 2px;
+    }
+    .piano-day .content { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .piano-time { display: flex; align-items: flex-start; gap: 10px; }
+    .piano-time .icon-wrap { color: var(--text-muted); display: flex; align-items: center; margin-top: 2px; flex-shrink: 0; }
+    .piano-time .lbl {
+      font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      color: var(--text-muted); min-width: 92px; flex-shrink: 0; margin-top: 2px;
+    }
+    .piano-time .txt { font-size: 14px; font-weight: 500; color: var(--text-primary); line-height: 1.5; }
+    .piano-resp {
+      grid-column: 1 / -1;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      padding: 10px 14px;
+      background: #FFF8E1; border: 1px solid rgba(255,160,0,0.3);
+      border-radius: var(--radius-sm);
+      margin-top: 4px;
+    }
+    .piano-resp-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.8px;
+      text-transform: uppercase; color: #7a5800;
+      white-space: nowrap; display: flex; align-items: center; gap: 5px;
+    }
+    .piano-resp-item {
+      font-size: 13px; font-weight: 500; border-radius: 99px;
+      padding: 3px 10px;
+    }
+    .piano-resp-item.prev {
+      color: #9e7b2e; background: rgba(255,160,0,0.07);
+      border: 1px solid rgba(255,160,0,0.2);
+    }
+    .piano-resp-item.new {
+      color: #5d4200; background: rgba(255,160,0,0.22);
+      border: 1px solid rgba(255,160,0,0.45);
+    }
+    .obj-row {
+      display: grid; grid-template-columns: auto 1fr auto;
+      align-items: center; gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      background: var(--bg);
+      margin-bottom: 8px;
+      transition: all 0.18s var(--ease);
+    }
+    .obj-row.done { border-color: var(--success-border); background: rgba(46,125,50,0.04); }
+    .obj-mod {
+      font-size: 13.5px; font-weight: 700; color: var(--blue-mid);
+      background: var(--blue-pale); padding: 4px 9px; border-radius: 6px;
+      white-space: nowrap; font-feature-settings: 'tnum';
+    }
+    .obj-text {
+      font-size: 16px; font-weight: 500; color: var(--text-primary);
+      line-height: 1.4; text-wrap: pretty;
+    }
+    .obj-row.done .obj-text {
+      color: var(--text-muted);
+      text-decoration: line-through;
+      text-decoration-color: rgba(46,125,50,0.4);
+    }
+    .panel-desc {
+      font-size: 16px; color: var(--text-muted); line-height: 1.6;
+      margin: 0 0 16px; padding: 12px 14px;
+      background: var(--blue-pale); border-left: 3px solid var(--blue-mid);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+    .panel-desc strong { color: var(--text-primary); }
+    .piano-tabs {
+      display: flex; gap: 4px;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 4px;
+      margin-bottom: 20px;
+    }
+    .piano-tab {
+      flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 16px; border-radius: calc(var(--radius-md) - 3px);
+      border: none; background: transparent;
+      font-size: 16px; font-weight: 600; color: var(--text-muted);
+      cursor: pointer; transition: all 0.18s var(--ease);
+      font-family: inherit;
+    }
+    .piano-tab.active {
+      background: white; color: var(--blue-mid);
+      box-shadow: 0 1px 5px rgba(0,0,0,0.10);
+    }
+    .piano-tab:hover:not(.active) { color: var(--text-primary); background: rgba(0,0,0,0.03); }
+    .piano-tab .tab-badge {
+      font-size: 13px; font-weight: 700; padding: 1px 6px;
+      border-radius: 99px; background: var(--blue-pale); color: var(--blue-mid);
+    }
+    .piano-tab.active .tab-badge { background: rgba(21,101,192,0.12); }
+
+    /* Homepage guide */
+    #homepageGuide {
+      max-width: 1280px; margin: 0 auto 0; padding: 28px 48px 8px;
+    }
+    .hp-guide-inner {
+      background: white; border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 22px 28px;
+      border-left: 4px solid var(--blue-mid);
+    }
+    .hp-guide-title {
+      display: flex; align-items: center; gap: 9px;
+      font-size: 14px; font-weight: 700; color: var(--blue-mid);
+      margin-bottom: 14px; letter-spacing: 0.2px;
+    }
+    .hp-guide-steps {
+      margin: 0; padding-left: 20px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .hp-guide-steps li {
+      font-size: 14px; color: var(--text-secondary); line-height: 1.55;
+    }
+    .hp-guide-steps li strong { color: var(--text-primary); }
+
+    /* Progress rings */
+    .progress-rings {
+      display: flex; gap: 0;
+      margin-bottom: 20px;
+      background: white; border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .ring-card {
+      flex: 1; display: flex; flex-direction: column; align-items: center;
+      gap: 8px; padding: 22px 12px 18px;
+    }
+    .ring-card + .ring-card { border-left: 1px solid var(--border); }
+    .ring-wrap { position: relative; width: 76px; height: 76px; }
+    .ring-svg { width: 76px; height: 76px; transform: rotate(-90deg); display: block; }
+    .ring-bg   { fill: none; stroke: var(--border); stroke-width: 2.8; }
+    .ring-fill {
+      fill: none; stroke-width: 2.8; stroke-linecap: round;
+      transition: stroke-dashoffset 0.7s cubic-bezier(0.4,0,0.2,1);
+    }
+    .ring-pct {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      font-size: 18px; font-weight: 800; color: var(--text-primary);
+      font-feature-settings: 'tnum'; line-height: 1; white-space: nowrap;
+    }
+    .ring-pct.complete { color: var(--success-deep); }
+    .ring-label {
+      font-size: 14px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.9px; text-align: center;
+    }
+    .ring-sub {
+      font-size: 14.5px; font-weight: 600; color: var(--text-secondary);
+      font-feature-settings: 'tnum'; text-align: center; line-height: 1.3;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 28px; left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--success-deep); color: white;
+      font-size: 16px; font-weight: 500;
+      padding: 10px 22px; border-radius: var(--pill);
+      opacity: 0; pointer-events: none;
+      transition: all 0.25s var(--ease);
+      z-index: 9999; white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(27,94,32,0.30);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast .check-glyph {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    footer {
+      text-align: center; padding: 28px 20px;
+      border-top: 1px solid var(--border);
+      font-size: 15px; color: var(--text-muted);
+      background: var(--bg);
+    }
+
+    /* ===== FAB ChatADC ===== */
+    .fab-chat {
+      position: fixed; bottom: 28px; right: 28px;
+      z-index: 9999;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+      text-decoration: none;
+    }
+    .fab-tooltip {
+      background: white;
+      border: 1px solid #e0e0e0;
+      border-radius: 16px; border-bottom-right-radius: 4px;
+      padding: 9px 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+      text-align: right; line-height: 1.5; font-size: 16px;
+    }
+    .fab-tooltip-main { display: block; color: #444; }
+    .fab-tooltip-sub  { display: block; color: #3aaad4; font-weight: 500; }
+    .fab-btn {
+      width: 62px; height: 62px; border-radius: 50%;
+      background: #3aaad4;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 16px rgba(58,170,212,0.4);
+      position: relative;
+      transition: background 0.22s, transform 0.22s;
+      flex-shrink: 0;
+    }
+    .fab-btn::after {
+      content: ''; position: absolute; inset: -4px; border-radius: 50%;
+      background: rgba(58,170,212,0.35);
+      animation: fab-pulse 2s ease-out infinite;
+      pointer-events: none;
+    }
+    @keyframes fab-pulse {
+      0%   { transform: scale(1);    opacity: 1; }
+      70%  { transform: scale(1.55); opacity: 0; }
+      100% { transform: scale(1.55); opacity: 0; }
+    }
+    .fab-chat:hover .fab-btn { background: #2994bc; transform: scale(1.08); }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .header-working .header-inner { padding: 20px 24px; gap: 20px; flex-wrap: wrap; }
+      .header-right { width: 100%; justify-content: flex-end; }
+      main { padding: 28px 24px 60px; }
+    }
+    @media (max-width: 720px) {
+      .roles-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+      .activity-row { grid-template-columns: auto 1fr; gap: 12px; }
+      .activity-actions { grid-column: 2; justify-content: flex-end; }
+      .module-head { gap: 12px; padding: 16px 18px; }
+      .activity-row { padding: 12px 18px; }
+      .module-footer { flex-direction: column; align-items: flex-start; }
+      .module.open .module-footer { padding: 12px 18px; border-top: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+
+<button class="logout-fab" onclick="logout()" title="Esci">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+  Esci
+</button>
+
+<header id="appHeader"></header>
+
+<main>
+  <div id="homepageGuide" style="display:none">
+    <div class="hp-guide-inner">
+      <div class="hp-guide-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Come usare questo percorso
+      </div>
+      <ol class="hp-guide-steps">
+        <li>Apri ogni risorsa nei moduli, studia il contenuto e clicca <strong>"Fatto?"</strong> per segnare il completamento.</li>
+        <li>Segui il <strong>Piano Formativo</strong> giorno per giorno durante l'affiancamento e segna ogni giornata come completata.</li>
+        <li>Raggiungi gli <strong>Obiettivi operativi</strong> modulo per modulo e segnalali man mano che riesci a farli in autonomia.</li>
+        <li>Usa la <strong>chat di supporto</strong> (in basso a destra) per qualsiasi dubbio o domanda.</li>
+        <li>Chiedi al tuo <strong>responsabile</strong> per tutto ciò che non riesci a risolvere autonomamente.</li>
+      </ol>
+    </div>
+  </div>
+
+  <section id="rolesSection">
+    <div class="section-title">
+      <span class="section-label">Funzioni</span>
+      <div class="section-line"></div>
+      <span class="section-meta">Seleziona il tuo ruolo per iniziare</span>
+    </div>
+    <div id="roles" class="roles-grid"></div>
+  </section>
+
+  <section id="content"></section>
+</main>
+
+<footer>© 2026 ADC Group · Advanced Dental Center · Portale di Onboardi
+  ng Interno</footer>
+
+
+<!-- Modali -->
+ 
+<div id="uploadModal" class="modal-backdrop">
+  <div class="modal-box">
+    <button class="modal-close" id="uploadClose" aria-label="Chiudi">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="modal-icon">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/><polyline points="16 16 12 12 8 16"/></svg>
+    </div>
+    <h2>Carica Risultato Quiz</h2>
+    <p class="modal-desc">Carica gli screenshot dei quiz svolti nella cartella condivisa del tuo ruolo.</p>
+    <div class="form-note">
+      <strong>⚠ Importante — caricare i risultati dei quiz</strong><br><br>
+      <strong>Come caricare?</strong>
+      Al termine del quiz, acquisire uno screenshot dell'intero schermo e salvarlo con il seguente formato:
+      <em>Nome Cognome + numero del quiz svolto</em>. Successivamente, caricare il file cliccando sulla cartella sottostante.
+    </div>
+    <a class="drive-btn" id="openDriveBtn" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg">
+        <path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/>
+        <path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/>
+        <path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/>
+        <path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/>
+        <path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/>
+        <path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/>
+      </svg>
+      Apri Cartella Google Drive
+    </a>
+  </div>
+</div>
+
+<div id="pianoModal" class="modal-backdrop">
+  <div class="modal-box wide">
+    <button class="modal-close" id="pianoClose">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="modal-icon success">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><polyline points="3 6 4 7 6 5"/><polyline points="3 12 4 13 6 11"/><polyline points="3 18 4 19 6 17"/></svg>
+    </div>
+    <h2 id="pianoTitle">Piano Formativo</h2>
+
+    <div class="piano-tabs" id="pianoTabs">
+      <button class="piano-tab active" id="tabGiorni" onclick="switchPianoTab('giorni')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><polyline points="3 6 4 7 6 5"/><polyline points="3 12 4 13 6 11"/><polyline points="3 18 4 19 6 17"/></svg>
+        Giorni
+        <span class="tab-badge" id="tabGiorniBadge"></span>
+      </button>
+      <button class="piano-tab" id="tabObiettivi" onclick="switchPianoTab('obiettivi')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        Obiettivi
+        <span class="tab-badge" id="tabObiettiviBadge"></span>
+      </button>
+    </div>
+
+    <!-- Pannello Giorni -->
+    <div id="panelGiorni">
+      <p class="panel-desc" id="giorni-desc"></p>
+      <div class="piano-progress">
+        <div class="track"><div class="fill" id="pianoFill"></div></div>
+        <span class="text" id="pianoText">0 / 0 giorni completati</span>
+      </div>
+      <div class="piano-days" id="pianoList"></div>
+    </div>
+
+    <!-- Pannello Obiettivi -->
+    <div id="panelObiettivi" style="display:none">
+      <p class="panel-desc">Obiettivi operativi da raggiungere modulo per modulo. Consulta ogni obiettivo e segnalo come <strong>Raggiunto</strong> durante l'affiancamento, una volta che riesci a farlo in autonomia.</p>
+      <div class="piano-progress">
+        <div class="track"><div class="fill" id="obiettiviFill"></div></div>
+        <span class="text" id="obiettiviText">0 / 0 obiettivi raggiunti</span>
+      </div>
+      <div id="obiettiviList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-backdrop" id="confirmResetModal">
+  <div class="modal-box" style="max-width:420px;text-align:center;">
+    <div class="modal-icon danger">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    </div>
+    <h2 style="color:#c62828;">Attenzione</h2>
+    <p class="modal-desc" style="margin-bottom:6px;">Stai per azzerare <strong>tutto il progresso</strong> per il ruolo selezionato.</p>
+    <p class="modal-desc" style="font-size: 15.5px;color:var(--text-muted);">Verranno cancellati: attività completate, giorni del piano formativo e obiettivi raggiunti. <strong>L'operazione non è reversibile.</strong></p>
+    <div style="display:flex;gap:10px;margin-top:22px;">
+      <button class="btn-cancel-reset" onclick="document.getElementById('confirmResetModal').classList.remove('open')">Annulla</button>
+      <button class="btn-confirm-reset" onclick="confirmReset()">Azzera tutto</button>
+    </div>
+  </div>
+</div>
+
+<!-- Popup completamento modulo -->
+<div class="modal-backdrop" id="moduleCompleteModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box" style="max-width:420px;text-align:center;">
+    <div style="font-size:48px;margin-bottom:12px;">🎉</div>
+    <h2 style="margin-bottom:10px;" id="moduleCompleteTitle">Modulo completato!</h2>
+    <p class="modal-desc" id="moduleCompleteMsg" style="margin-bottom:20px;"></p>
+    <button class="btn-confirm-reset" style="background:var(--accent);margin:0 auto;" onclick="document.getElementById('moduleCompleteModal').classList.remove('open')">Continua così! 💪</button>
+  </div>
+</div>
+
+<!-- Popup listino prezzi -->
+<div class="modal-backdrop" id="listinoModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box" style="max-width:420px;text-align:center;">
+    <div style="font-size:36px;margin-bottom:12px;">💰</div>
+    <h2 style="margin-bottom:10px;">Una cosa prima di continuare 👀</h2>
+    <p class="modal-desc" style="margin-bottom:8px;">Tranquillo/a! Questo listino è solo per darti un'idea generale dei nostri prezzi base.</p>
+    <p class="modal-desc" style="font-size:13.5px;color:var(--text-muted);margin-bottom:0;">⚠️ Documento riservato — non condividere all'esterno.</p>
+    <div style="display:flex;gap:10px;margin-top:22px;justify-content:center;">
+      <button class="btn-cancel-reset" onclick="document.getElementById('listinoModal').classList.remove('open')">Annulla</button>
+      <button class="btn-confirm-reset" style="background:var(--accent);" onclick="openListino()">Capito, apri il listino</button>
+    </div>
+  </div>
+</div>
+
+<a class="fab-chat" href="https://notebooklm.google.com/notebook/3daeec69-5819-44ef-917b-8a0f338463ce/preview" target="_blank" rel="noopener" aria-label="Apri ChatADC">
+  <div class="fab-tooltip">
+    <span class="fab-tooltip-main">Hai una domanda?</span>
+    <span class="fab-tooltip-sub">Inizia da ChatADC</span>
+  </div>
+  <div class="fab-btn">
+    <svg width="34" height="34" viewBox="0 0 22 22" fill="none">
+      <path d="M3.5 18 L11 4.5 L18.5 18" stroke="white" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</a>
+
+<script src="data.js"></script>
+<script>
+/* ============================================================
+   Inline SVG icons (Lucide stroke style)
+   ============================================================ */
+const ICONS = {
+  folder:        '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M2 10h20"/></svg>',
+  phone:         '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>',
+  'log-in':      '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>',
+  'log-out':     '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
+  'trending-up': '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',
+  play:          '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/></svg>',
+  layers:        '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+  'help-circle': '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+  'message-square': '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+  video:         '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>',
+  'file-text':   '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>',
+  'check-square':'<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+  'upload-cloud':'<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/><polyline points="16 16 12 12 8 16"/></svg>',
+  target:        '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+  'list-checks': '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><polyline points="3 6 4 7 6 5"/><polyline points="3 12 4 13 6 11"/><polyline points="3 18 4 19 6 17"/></svg>',
+  check:         '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  'arrow-up-right':'<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>',
+  'rotate-ccw':  '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>',
+  'alert-circle':'<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+  bookmark:      '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="currentColor" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+  'chevron-down':'<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
+  sun:           '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>',
+  'cloud-sun':   '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"/><path d="M5.22 5.22l1.42 1.42"/><path d="M20 12h2"/><path d="M15.97 5.97 17.39 4.55"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg>',
+};
+function icon(name, size, sw) {
+  const tpl = ICONS[name] || '';
+  return tpl.replace(/ICONSIZE/g, size || 18).replace(/ICONSW/g, sw || 1.75);
+}
+
+/* ============================================================
+   Role + activity type config
+   ============================================================ */
+const ROLE_ICONS = {
+  "Back Office": "folder",
+  "Centralino": "phone",
+  "Check In": "log-in",
+  "Check Out": "log-out",
+  "Finance / Amministrazione / Contabilità": "trending-up"
+};
+const TYPE_CONFIG = {
+  video:      { icon: "play",            label: "Video",     bg: "var(--tp-video-bg)",       fg: "var(--tp-video-fg)" },
+  flashcards: { icon: "layers",          label: "Flashcard", bg: "var(--tp-flashcards-bg)",  fg: "var(--tp-flashcards-fg)" },
+  quiz:       { icon: "help-circle",     label: "Quiz",      bg: "var(--tp-quiz-bg)",        fg: "var(--tp-quiz-fg)" },
+  chat:       { icon: "message-square",  label: "AI Chat",   bg: "var(--tp-chat-bg)",        fg: "var(--tp-chat-fg)" },
+  meeting:    { icon: "video",           label: "Riunione",  bg: "var(--tp-meeting-bg)",     fg: "var(--tp-meeting-fg)" },
+  doc:        { icon: "file-text",       label: "Documento", bg: "var(--tp-doc-bg)",         fg: "var(--tp-doc-fg)" },
+  task:       { icon: "check-square",    label: "Task",      bg: "var(--tp-task-bg)",        fg: "var(--tp-task-fg)" }
+};
+const HAS_PIANO = { "Check In": true, "Check Out": true, "Centralino": true };
+
+/* ============================================================
+   Piano Formativo + Obiettivi data
+   ============================================================ */
+const PIANO_FORMATIVO = {
+  "Check In": [
+    { mattina: "Accoglienza + Modulo 1",                                             pomeriggio: "Osservazione Check Out, flusso pazienti" },
+    { mattina: "Modulo 2",                                                           pomeriggio: "Osservazione Check in",
+      responsabilita: ["Verificare paziente arrivato", "Controllare stato dell'appuntamento"] },
+    { mattina: "Osservazione Igienista",                                             pomeriggio: "Osservazione Odontoiatra (NB + FS)" },
+    { mattina: "Modulo 3",                                                           pomeriggio: "Affiancamento Check In",
+      responsabilita: ["Creare l'anagrafica del paziente"] },
+    { mattina: "Affiancamento Check In",                                             pomeriggio: "Affiancamento Check In" },
+    { mattina: "Modulo 4",                                                           pomeriggio: "Affiancamento Check In" },
+    { mattina: "Affiancamento Check In",                                             pomeriggio: "Affiancamento Check In",
+      responsabilita: ["Verifica della presenza del PDC e dell'autorizzazione firmata"] },
+    { mattina: "Affiancamento Check In",                                             pomeriggio: "Affiancamento Check In" },
+    { mattina: "Affiancamento Check In",                                             pomeriggio: "Affiancamento Check In" },
+    { mattina: "Modulo 5",                                                           pomeriggio: "Affiancamento Check In" },
+    { mattina: "Affiancamento Check In",                                             pomeriggio: "Affiancamento Check In",
+      responsabilita: ["Controllare prestazione, allegati e fattura"] },
+    { mattina: "Affiancamento Check In",                                             pomeriggio: "Affiancamento Check In" },
+    { mattina: "Affiancamento Check In",                                             pomeriggio: "Affiancamento Check In" },
+    { mattina: "Modulo 6",                                                           pomeriggio: "Affiancamento Check In",
+      responsabilita: ["Invio pratica al Back Office"] },
+    { mattina: "Affiancamento Check In",                pomeriggio: "Affiancamento Check In" },
+   
+     { mattina: "Affiancamento Check In",                                             pomeriggio: "Affiancamento Check In" },
+    { mattina: "Autonomia con supervisione — Senior",   pomeriggio: "Autonomia con supervisione — Senior" },
+    { mattina: "Autonomia con supervisione — Senior",   pomeriggio: "Autonomia con supervisione — Senior" },
+    { mattina: "Autonomia + revisione dubbi — Senior",  pomeriggio: "Autonomia + revisione dubbi — Senior" },
+    { mattina: "Autonomia + revisione dubbi — Senior",  pomeriggio: "Autonomia + revisione dubbi — Senior" }
+  ],
+  "Centralino": [
+    { mattina: "Accoglienza + Modulo 1",                                                          pomeriggio: "Osservazione Centralino" },
+    { mattina: "Modulo 2",                                                                        pomeriggio: "Osservazione conferme appuntamenti" },
+    { mattina: "Osservazione gestione telefonate",                                                pomeriggio: "Osservazione mail, chat e saturazione agenda" },
+    { mattina: "Modulo 3",                                                                        pomeriggio: "Affiancamento Centralino",
+      responsabilita: ["Gestione chiamate in ingresso", "Identificazione del paziente", "Corretto smistamento della richiesta"] },
+    { mattina: "Affiancamento Centralino",                                                        pomeriggio: "Affiancamento Centralino" },
+    { mattina: "Affiancamento Centralino",                                                        pomeriggio: "Affiancamento Centralino" },
+    { mattina: "Affiancamento Centralino",                                                        pomeriggio: "Affiancamento Centralino",
+      responsabilita: ["Fissare, spostare e cancellare appuntamenti"] },
+    { mattina: "Affiancamento Centralino",                                                        pomeriggio: "Affiancamento Centralino" },
+    { mattina: "Affiancamento Centralino",                                                        pomeriggio: "Affiancamento Centralino" },
+    { mattina: "Modulo 4",                                                                        pomeriggio: "Affiancamento Centralino",
+      responsabilita: ["Creare anagrafica", "Utilizzare Orisdent per la gestione delle agende"] },
+    { mattina: "Affiancamento Centralino",                                                        pomeriggio: "Affiancamento Centralino",
+      responsabilita: ["Conferme appuntamenti", "Aggiornamento esiti chiamate"] },
+    { mattina: "Affiancamento Centralino",                                                        pomeriggio: "Affiancamento Centralino" },
+    { mattina: "Affiancamento Centralino",                                                        pomeriggio: "Affiancamento Centralino",
+      responsabilita: ["Saturazione agenda", "Gestione mail e Freshchat"] },
+    { mattina: "Affiancamento Centralino",                                                        pomeriggio: "Affiancamento Centralino",
+      responsabilita: ["Gestione promemoria", "Richieste verso Back Office"] },
+    { mattina: "Affiancamento Centralino",                                                        pomeriggio: "Affiancamento Centralino" },
+    { mattina: "Affiancamento Centralino",                                                        pomeriggio: "Affiancamento Centralino",
+      responsabilita: ["Presa in carico della richiesta fino alla risoluzione"] },
+    { mattina: "Autonomia con supervisione - Centralino Senior",                                  pomeriggio: "Autonomia con supervisione - Centralino Senior" },
+    { mattina: "Autonomia con supervisione - Centralino Senior",                                  pomeriggio: "Autonomia con supervisione - Centralino Senior" },
+    { mattina: "Autonomia con supervisione + revisione eventuali dubbi - Centralino Senior",      pomeriggio: "Autonomia con supervisione + revisione eventuali dubbi - Centralino Senior" },
+    { mattina: "Autonomia con supervisione + valutazione finale - Centralino Senior",             pomeriggio: "Autonomia con supervisione + valutazione finale - Centralino Senior" }
+  ],
+  "Check Out": [
+    { mattina: "Accoglienza + Modulo 1",                                                          pomeriggio: "Osservazione Check Out, flusso pazienti" },
+    { mattina: "Modulo 2",                                                                        pomeriggio: "Osservazione Check In" },
+    { mattina: "Osservazione Igienista",                                                          pomeriggio: "Osservazione Odontoiatra (NB + FS)" },
+    { mattina: "Modulo 3",                                                                        pomeriggio: "Affiancamento Check In",
+      responsabilita: ["Verificare paziente arrivato", "Stato dell'appuntamento", "Creare l'anagrafica"] },
+    { mattina: "Affiancamento Check In",                                                          pomeriggio: "Affiancamento Check In" },
+    { mattina: "Modulo 4",                                                                        pomeriggio: "Affiancamento Check In" },
+    { mattina: "Affiancamento Check In",                                                          pomeriggio: "Affiancamento Check In",
+      responsabilita: ["Verifica della presenza del PDC e dell'autorizzazione firmata"] },
+    { mattina: "Modulo 5",                                                                        pomeriggio: "Affiancamento Check In" },
+    { mattina: "Affiancamento Check In",                                                          pomeriggio: "Affiancamento Check In",
+      responsabilita: ["Controllare prestazione, allegati e fattura"] },
+    { mattina: "Affiancamento Check In",                                                          pomeriggio: "Affiancamento Check In" },
+    { mattina: "Modulo 6",                                                                        pomeriggio: "Affiancamento Check Out",
+      responsabilita: ["Invio pratica al Back Office", "Presentare PDC medici junior"] },
+    { mattina: "Affiancamento Check Out",                                                         pomeriggio: "Affiancamento Check Out" },
+    { mattina: "Affiancamento Check Out",                                                         pomeriggio: "Affiancamento Check Out" },
+    { mattina: "Modulo 7 (Assicurazioni) — Gruppo 1",                                            pomeriggio: "Affiancamento Check Out" },
+    { mattina: "Affiancamento Check Out",                                                         pomeriggio: "Affiancamento Check Out" },
+    { mattina: "Affiancamento Check Out",                                                         pomeriggio: "Affiancamento Check Out",
+      responsabilita: ["Assicurazioni Gruppo 1"] },
+    { mattina: "Assicurazioni Gruppo 2",                                                          pomeriggio: "Affiancamento Check Out" },
+    { mattina: "Affiancamento Check Out",                                                         pomeriggio: "Affiancamento Check Out",
+      responsabilita: ["Assicurazioni Gruppo 2"] },
+    { mattina: "Assicurazioni Gruppo 3 + Affiancamento Check Out",                               pomeriggio: "Assicurazioni Gruppo 4",
+      responsabilita: ["Assicurazioni Gruppo 3"] },
+    { mattina: "Affiancamento Check Out",                                                         pomeriggio: "Affiancamento Check Out" },
+    { mattina: "Affiancamento Check Out",                                                         pomeriggio: "Assicurazioni Gruppo 5",
+      responsabilita: ["Assicurazioni Gruppo 4"] },
+    { mattina: "Affiancamento Check Out",                                                         pomeriggio: "Affiancamento Check Out",
+      responsabilita: ["Assicurazioni Gruppo 5"] },
+    { mattina: "Affiancamento Check Out",                                                         pomeriggio: "Affiancamento Check Out" },
+    { mattina: "Assicurazioni Gruppo 6",                                                          pomeriggio: "Affiancamento Check Out",
+      responsabilita: ["Assicurazioni Gruppo 6"] },
+    { mattina: "Modulo 8",                                                                        pomeriggio: "Affiancamento Check Out",
+      responsabilita: ["Agenda contabile medici"] },
+    { mattina: "Affiancamento Check Out",                                                         pomeriggio: "Affiancamento Check Out" },
+    { mattina: "Affiancamento Check Out",                                                         pomeriggio: "Affiancamento Check Out" },
+    { mattina: "Affiancamento Check Out",                                                         pomeriggio: "Affiancamento Check Out" },
+    { mattina: "Autonomia con supervisione + revisione eventuali dubbi — Check Out Senior",       pomeriggio: "Autonomia con supervisione + revisione eventuali dubbi — Check Out Senior" },
+    { mattina: "Autonomia con supervisione + revisione eventuali dubbi — Check Out Senior",       pomeriggio: "Autonomia con supervisione + revisione eventuali dubbi — Check Out Senior" }
+  ]
+};
+const OBIETTIVI = {
+  "Centralino": [
+    { obiettivo: "Gestione chiamate in ingresso",                                modulo: "2" },
+    { obiettivo: "Smistamento corretto delle richieste",                         modulo: "2" },
+    { obiettivo: "Fissare, spostare e cancellare appuntamenti",                  modulo: "3" },
+    { obiettivo: "Confermare gli appuntamenti",                                  modulo: "3" },
+    { obiettivo: "Saturare le agende",                                           modulo: "3" },
+    { obiettivo: "Creare l'anagrafica del paziente",                             modulo: "4" },
+    { obiettivo: "Utilizzare Orisdent per agenda e cartella",                    modulo: "4" },
+    { obiettivo: "Gestire mail e Freshchat",                                     modulo: "4" },
+    { obiettivo: "Gestire richieste verso Back Office",                          modulo: "4" },
+    { obiettivo: "Presa in carico completa della richiesta del paziente",        modulo: "4" }
+  ],
+  "Check In": [
+    { obiettivo: "Verificare paziente arrivato",                                  modulo: "2" },
+    { obiettivo: "Stato dell'appuntamento",                                       modulo: "2" },
+    { obiettivo: "Creare l'anagrafica",                                           modulo: "3" },
+    { obiettivo: "Verifica della presenza del PDC e dell'autorizzazione firmata", modulo: "4" },
+    { obiettivo: "Controllare prestazione, allegati e fattura",                   modulo: "5" },
+    { obiettivo: "Invio pratica al Back Office",                                  modulo: "6" }
+  ],
+  "Check Out": [
+    { obiettivo: "Verificare paziente arrivato",                                  modulo: "2" },
+    { obiettivo: "Stato dell'appuntamento",                                       modulo: "2" },
+    { obiettivo: "Creare l'anagrafica",                                           modulo: "3" },
+    { obiettivo: "Verifica della presenza del PDC e dell'autorizzazione firmata", modulo: "4" },
+    { obiettivo: "Controllare prestazione, allegati e fattura",                   modulo: "5" },
+    { obiettivo: "Invio pratica al Back Office",                                  modulo: "6" },
+    { obiettivo: "Assicurazioni Gruppo 1",                                        modulo: "7" },
+    { obiettivo: "Assicurazioni Gruppo 2",                                        modulo: "7" },
+    { obiettivo: "Assicurazioni Gruppo 3",                                        modulo: "7" },
+    { obiettivo: "Assicurazioni Gruppo 4",                                        modulo: "7" },
+    { obiettivo: "Assicurazioni Gruppo 5",                                        modulo: "7" },
+    { obiettivo: "Assicurazioni Gruppo 6",                                        modulo: "7" },
+    { obiettivo: "Agenda contabile medici",                                       modulo: "8" }
+  ]
+};
+
+/* ============================================================
+   Storage
+   ============================================================ */
+const STORAGE_KEY = 'adc_progress_v1';
+const PIANO_KEY   = 'adc_piano_v1';
+const OBJ_KEY     = 'adc_obiettivi_v1';
+
+let progress = safeLoad(STORAGE_KEY);
+let pianoProgress = safeLoad(PIANO_KEY);
+let objProgress   = safeLoad(OBJ_KEY);
+let activeRole = null;
+let accordionOpen = {};
+
+function safeLoad(k) { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch { return {}; } }
+function save(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+
+function itemKey(role, mi, ii) { return role + '||' + mi + '||' + ii; }
+function isDone(role, mi, ii) { return !!progress[itemKey(role, mi, ii)]; }
+function toggleDone(role, mi, ii) {
+  const k = itemKey(role, mi, ii);
+  progress[k] = !progress[k];
+  save(STORAGE_KEY, progress);
+  return progress[k];
+}
+function calcProgress(role) {
+  let total = 0, done = 0;
+  role.modules.forEach((m, mi) => (m.items || []).forEach((item, ii) => {
+    if (item.type === 'heading') return;
+    total++;
+    if (isDone(role.name, mi, ii)) done++;
+  }));
+  return { total, done, pct: total ? Math.round(done / total * 100) : 0 };
+}
+
+/* ============================================================
+   Header — welcome or working
+   ============================================================ */
+function renderHeader() {
+  const header = document.getElementById('appHeader');
+  document.getElementById('homepageGuide').style.display = 'none';
+  if (!activeRole) {
+    const totalModules   = roles.reduce((s, r) => s + r.modules.filter(m => m.label !== 'Materiale di Supporto').length, 0);
+    const totalResources = roles.reduce((s, r) => s + calcProgress(r).total, 0);
+    header.className = 'header header-welcome';
+    header.innerHTML = `
+      <div class="header-welcome-inner">
+        <div class="header-welcome-left">
+          <div class="header-welcome-logo"><img src="logo.png" alt="Advanced Dental Center" style="height:50px;max-width:220px;filter:brightness(0) invert(1);display:block;" /></div>
+          <span class="header-eyebrow"><span class="pulse-dot"></span> Programma di Formazione</span>
+          <h1>Onboarding ADC Group</h1>
+          <p class="sub">Benvenuto nel programma di onboarding ufficiale di Advanced Dental Center. Seleziona la tua funzione aziendale per iniziare il percorso.</p>
+          <div class="header-stats-bar">
+            <div class="header-stat">
+              <span class="header-stat-num">${roles.length}</span>
+              <span class="header-stat-lbl">Funzioni</span>
+            </div>
+            <div class="header-stat">
+              <span class="header-stat-num">${totalModules}</span>
+              <span class="header-stat-lbl">Moduli</span>
+            </div>
+            <div class="header-stat">
+              <span class="header-stat-num">${totalResources}</span>
+              <span class="header-stat-lbl">Risorse</span>
+            </div>
+          </div>
+        </div>
+        <div class="header-welcome-right">
+          <div class="header-guide-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Come usare questo percorso
+          </div>
+          <ol class="header-guide-steps">
+            <li><span class="step-num">1</span><span>Apri ogni risorsa nei moduli, studia il contenuto e clicca <strong>"Fatto?"</strong> per segnare il completamento.</span></li>
+            <li><span class="step-num">2</span><span>Segui il <strong>Piano Formativo</strong> giorno per giorno e segna ogni giornata come completata.</span></li>
+            <li><span class="step-num">3</span><span>Raggiungi gli <strong>Obiettivi operativi</strong> modulo per modulo e segnalali man mano che riesci a farli in autonomia.</span></li>
+            <li><span class="step-num">4</span><span>Usa <strong>ChatADC</strong> (in basso a destra): è un assistente AI addestrato sui contenuti del percorso per fornirti risposte immediate.</span></li>
+            <li><span class="step-num">5</span><span>Chiedi al tuo <strong>responsabile</strong> per tutto ciò che non riesci a risolvere autonomamente.</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="header-wave">
+        <svg viewBox="0 0 1440 54" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,32 C240,54 480,0 720,22 C960,44 1200,8 1440,32 L1440,54 L0,54 Z" fill="var(--bg)"/>
+        </svg>
+      </div>`;
+    return;
+  }
+  header.className = 'header header-working';
+  header.innerHTML = `
+    <div class="header-inner">
+      <button class="header-brand-btn" onclick="goHome()" title="Torna alla home">
+        <img src="logo.png" alt="Advanced Dental Center" style="height:46px;max-width:200px;filter:brightness(0) invert(1);display:block;" />
+      </button>
+      <div class="header-center">
+        <h1>Onboarding ADC Group</h1>
+        <span class="header-role-badge">
+          <span class="pulse-dot"></span>${activeRole.name}
+        </span>
+      </div>
+      <div class="header-right">
+        <button class="reset-btn" onclick="resetProgress()" title="Azzera tutto il progresso">
+          ${icon('rotate-ccw', 13, 2)} Azzera
+        </button>
+      </div>
+    </div>`;
+}
+function logout() {
+  fetch('/logout', { method: 'POST' }).finally(() => { window.location.href = '/login'; });
+}
+function goHome() {
+  activeRole = null;
+  renderHeader();
+  renderRoles();
+  renderRoleDetail();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ============================================================
+   Role grid
+   ============================================================ */
+function renderRoles() {
+  const container = document.getElementById('roles');
+  container.innerHTML = roles.map(role => {
+    const { total, done, pct } = calcProgress(role);
+    const isActive = activeRole && activeRole.name === role.name;
+    const allDone = total > 0 && done === total;
+    const shortName = role.name === "Finance / Amministrazione / Contabilità"
+      ? "Finance · Amministrazione" : role.name;
+    return `
+      <div class="role-card${isActive ? ' active' : ''}" data-role="${role.name}">
+        <div class="role-card-head">
+          <div class="role-icon">${icon(ROLE_ICONS[role.name] || 'folder', 20, 2)}</div>
+          <span class="role-mini-pill${allDone ? ' show' : ''}">${icon('check', 11, 3)} Completato</span>
+        </div>
+        <div>
+          <div class="role-name">${shortName}</div>
+          <div class="role-meta">
+            <span>${role.modules.filter(m => m.label !== 'Materiale di Supporto').length} moduli</span>
+            <span class="dot"></span>
+            <span>${total} risorse</span>
+            ${pct > 0 ? `<span class="dot"></span><span style="color:${pct === 100 ? 'var(--success)' : 'var(--blue-mid)'}">${pct}%</span>` : ''}
+          </div>
+        </div>
+        <div class="role-progress-thin"><div class="fill" style="width:${pct}%"></div></div>
+      </div>`;
+  }).join('');
+  container.querySelectorAll('.role-card').forEach(card => {
+    card.addEventListener('click', () => {
+      activeRole = roles.find(r => r.name === card.dataset.role);
+      renderHeader();
+      renderRoles();
+      renderRoleDetail();
+      document.getElementById('content').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+}
+
+/* ============================================================
+   Role detail (modules)
+   ============================================================ */
+function renderRoleDetail() {
+  const content = document.getElementById('content');
+  if (!activeRole) { content.innerHTML = ''; return; }
+
+  const { total, done } = calcProgress(activeRole);
+  const hasPiano   = !!HAS_PIANO[activeRole.name];
+  const pianoDays  = (PIANO_FORMATIVO[activeRole.name] || []).length;
+  const actPct     = total ? Math.round(done / total * 100) : 0;
+  const pianoList  = PIANO_FORMATIVO[activeRole.name] || [];
+  const pianoDone  = pianoList.filter((_, i) => pianoProgress[activeRole.name + '||day_' + i]).length;
+  const pianoPct   = pianoList.length ? Math.round(pianoDone / pianoList.length * 100) : 0;
+  const objList    = OBIETTIVI[activeRole.name] || [];
+  const objDone    = objList.filter((_, i) => objProgress[activeRole.name + '||obj_' + i]).length;
+  const objPct     = objList.length ? Math.round(objDone / objList.length * 100) : 0;
+
+  let html = `
+    <div class="role-header">
+      <div class="role-title-block">
+        <span class="role-tag">Percorso · ${activeRole.name}</span>
+        <h2>${activeRole.modules.filter(m => m.label !== 'Materiale di Supporto').length} moduli del tuo percorso di formazione</h2>
+      </div>
+      <div class="role-stats">
+        <div class="stat-pill"><span class="dot"></span><span>${done} / ${total} attività</span></div>
+        ${hasPiano ? `<button class="btn-piano" onclick="openPiano('${activeRole.name}')">${icon('list-checks', 14)} Piano Formativo</button>` : ''}
+      </div>
+    </div>
+
+    <div class="index-row">
+      <div class="left"><strong>${activeRole.modules.filter(m => m.label !== 'Materiale di Supporto').length}</strong> moduli · <strong>${total}</strong> risorse${hasPiano ? ` · <strong>${pianoDays}</strong> giorni di affiancamento` : ''}</div>
+    </div>
+
+    <div class="progress-rings">
+      ${ringHTML(actPct,  done,     total,          'Attività',  '#1565C0', done + ' / ' + total + ' risorse')}
+      ${hasPiano ? ringHTML(pianoPct, pianoDone, pianoList.length, 'Piano',   '#3aaad4', pianoDone + ' / ' + pianoList.length + ' giorni') : ''}
+      ${hasPiano && objList.length ? ringHTML(objPct, objDone, objList.length, 'Obiettivi', '#2e7d32', objDone + ' / ' + objList.length + ' obiettivi') : ''}
+    </div>
+
+    <div class="modules-list">`;
+
+  activeRole.modules.forEach((m, mi) => {
+    const items = m.items || [];
+    const modTotal = items.filter(it => it.type !== 'heading').length;
+    const modDone = items.reduce((acc, it, ii) => acc + (it.type !== 'heading' && isDone(activeRole.name, mi, ii) ? 1 : 0), 0);
+    const modPct = modTotal ? Math.round(modDone / modTotal * 100) : 0;
+    const allDone = modTotal > 0 && modDone === modTotal;
+    const isMaterial = m.label === 'Materiale di Supporto';
+    const numLabel = isMaterial ? icon('layers', 18, 2) : (allDone ? icon('check', 18, 3) : m.numero);
+    const eyebrow = isMaterial ? 'Materiale di Supporto' : (m.label || `Modulo ${m.numero}`);
+
+    let rowsHtml = items.map((item, ii) => {
+      if (item.type === 'heading') {
+        return `<div class="activity-group-header">${item.label}</div>`;
+      }
+      const done = isDone(activeRole.name, mi, ii);
+      const cfg = TYPE_CONFIG[item.type] || { icon: 'file-text', label: item.type, bg: 'var(--bg)', fg: 'var(--text-muted)' };
+      const hasUrl = item.url && item.url.length > 0;
+      const isListino = item.label === 'Listino dei prezzi base';
+      const openBtn = hasUrl
+        ? (isListino
+            ? `<button class="btn-open" onclick="showListinoPopup('${item.url}')">Apri ${icon('arrow-up-right', 12, 2.25)}</button>`
+            : `<a href="${item.url}" target="_blank" rel="noopener" class="btn-open">Apri ${icon('arrow-up-right', 12, 2.25)}</a>`)
+        : `<span class="btn-open disabled">Apri ${icon('arrow-up-right', 12, 2.25)}</span>`;
+      return `
+        <div class="activity-row${done ? ' done' : ''}" data-row="${mi}-${ii}">
+          <div class="activity-tile" style="background:${cfg.bg};color:${cfg.fg}">${icon(cfg.icon, 18, 2)}</div>
+          <div class="activity-content">
+            <div class="activity-title">${item.label}</div>
+            <div class="activity-meta">
+              <span class="type" style="color:${cfg.fg}">${cfg.label}</span>
+              ${!hasUrl ? `<span class="sep" style="width:3px;height:3px;border-radius:50%;background:var(--text-muted);opacity:0.5"></span><span>Risorsa interna</span>` : ''}
+            </div>
+          </div>
+          <div class="activity-actions">
+            ${openBtn}
+            <button class="btn-check${done ? ' done' : ''}" onclick="handleCheck(${mi},${ii})">
+              <span class="check-dot">${done ? icon('check', 9, 4) : ''}</span>${done ? 'Fatto' : 'Fatto?'}
+            </button>
+          </div>
+        </div>`;
+    }).join('');
+
+    html += `
+      <div class="module${allDone ? ' all-done' : ''}" data-module="${mi}">
+        <div class="module-head">
+          <div class="module-number${isMaterial ? ' material' : ''}">${numLabel}</div>
+          <div class="module-title-wrap">
+            <div class="module-eyebrow">
+              <span>${eyebrow}</span>
+              <span class="sep"></span>
+              <span>${modTotal} risorse</span>
+            </div>
+            <h3>${m.title}</h3>
+          </div>
+          <div class="module-actions">
+            ${allDone
+              ? `<span class="done-badge visible">${icon('check', 11, 3)} Completato</span>`
+              : `<div class="module-progress-mini"><div class="mini-bar"><div class="mini-fill" style="width:${modPct}%"></div></div><span>${modDone}/${modTotal}</span></div>`}
+          </div>
+          <div class="module-chevron">${icon('chevron-down', 18, 2)}</div>
+        </div>
+        <div class="activity-list">${rowsHtml}</div>
+        ${!isMaterial && items.some(it => it.type === 'quiz') ? `
+          <div class="module-footer">
+            <div class="left">${icon('alert-circle', 14)} Al termine dei quiz, carica gli screenshot dei risultati nella cartella condivisa.</div>
+            <button class="btn-upload" onclick="openUpload('${activeRole.uploadForm || ''}')">${icon('upload-cloud', 15)} Carica Risultato Quiz</button>
+          </div>` : ''}
+      </div>`;
+  });
+
+  html += `</div>`;
+  content.innerHTML = html;
+  content.querySelectorAll('.module-head').forEach((head, mi) => {
+    const key = activeRole.name + '||' + mi;
+    const moduleEl = head.closest('.module');
+    if (accordionOpen[key]) moduleEl.classList.add('open');
+    head.addEventListener('click', () => {
+      moduleEl.classList.toggle('open');
+      accordionOpen[key] = moduleEl.classList.contains('open');
+    });
+  });
+}
+
+/* ============================================================
+   Interactions
+   ============================================================ */
+const MODULE_COMPLETE_MESSAGES = [
+  "Stai andando alla grande! Ogni passo ti avvicina a diventare un professionista ADC. 🚀",
+  "Ottimo lavoro! La costanza è la chiave del successo — e tu ce l'hai. ⭐",
+  "Modulo superato! Il team ADC è fortunato ad averti. Vai avanti così! 💼",
+  "Fantastico! Stai costruendo una base solida giorno dopo giorno. 🏆",
+  "Bravo/a! Ogni modulo completato è un mattone in più nella tua crescita professionale. 🌟",
+  "Eccezionale! La tua dedizione è evidente. ADC Group è fiero di te! 🎯",
+  "Ce la stai facendo! Il percorso di formazione sta diventando realtà grazie al tuo impegno. 💡",
+];
+
+function handleCheck(mi, ii) {
+  const now = toggleDone(activeRole.name, mi, ii);
+  renderHeader();
+  renderRoles();
+  renderRoleDetail();
+  showToast(now ? 'Attività completata' : 'Attività rimossa dai completati');
+
+  if (now) {
+    const module = activeRole.modules[mi];
+    const items = module.items || [];
+    const checkableItems = items.filter(it => it.type !== 'heading');
+    const allDone = checkableItems.length > 0 && items.every((item, idx) => item.type === 'heading' || isDone(activeRole.name, mi, idx));
+    if (allDone) {
+      const msg = MODULE_COMPLETE_MESSAGES[mi % MODULE_COMPLETE_MESSAGES.length];
+      document.getElementById('moduleCompleteTitle').textContent = `Modulo ${module.numero} completato! 🎉`;
+      document.getElementById('moduleCompleteMsg').textContent = msg;
+      setTimeout(() => document.getElementById('moduleCompleteModal').classList.add('open'), 400);
+    }
+  }
+}
+
+function resetProgress() {
+  if (!activeRole) return;
+  document.getElementById('confirmResetModal').classList.add('open');
+}
+let _listinoUrl = '';
+function showListinoPopup(url) {
+  _listinoUrl = url;
+  document.getElementById('listinoModal').classList.add('open');
+}
+function openListino() {
+  document.getElementById('listinoModal').classList.remove('open');
+  window.open(_listinoUrl, '_blank', 'noopener');
+}
+
+function confirmReset() {
+  document.getElementById('confirmResetModal').classList.remove('open');
+  const prefix = activeRole.name + '||';
+  Object.keys(progress).forEach(k      => { if (k.startsWith(prefix)) delete progress[k]; });
+  Object.keys(pianoProgress).forEach(k => { if (k.startsWith(prefix)) delete pianoProgress[k]; });
+  Object.keys(objProgress).forEach(k   => { if (k.startsWith(prefix)) delete objProgress[k]; });
+  save(STORAGE_KEY, progress);
+  save(PIANO_KEY,   pianoProgress);
+  save(OBJ_KEY,     objProgress);
+  renderHeader();
+  renderRoles();
+  renderRoleDetail();
+  showToast('Tutto il progresso azzerato');
+}
+
+let currentDriveUrl = '';
+function openUpload(url) {
+  currentDriveUrl = url || '';
+  document.getElementById('openDriveBtn').href = currentDriveUrl;
+  document.getElementById('uploadModal').classList.add('open');
+}
+
+function openPiano(roleName, activeTab) {
+  activeTab = activeTab || 'giorni';
+  const plan = PIANO_FORMATIVO[roleName] || [];
+  const objs = OBIETTIVI[roleName] || [];
+  document.getElementById('pianoTitle').textContent = `Piano Formativo — ${roleName}`;
+  document.getElementById('giorni-desc').innerHTML = `Percorso operativo di <strong>${plan.length} giorni</strong> di affiancamento: ogni giorno trovi le attività del mattino e del pomeriggio. Segna ogni giornata come <strong>Fatto</strong> una volta completata.`;
+
+  /* badge contatori nei tab */
+  document.getElementById('tabGiorniBadge').textContent = plan.length;
+  document.getElementById('tabObiettiviBadge').textContent = objs.length;
+  document.getElementById('tabObiettivi').style.display = objs.length ? '' : 'none';
+
+  /* giorni */
+  let cumulativeResp = [];
+  document.getElementById('pianoList').innerHTML = plan.map((day, idx) => {
+    const k = roleName + '||day_' + idx;
+    const done = !!pianoProgress[k];
+    const newResp  = day.responsabilita || [];
+    const prevResp = [...cumulativeResp];
+    cumulativeResp = [...cumulativeResp, ...newResp];
+    return `
+      <div class="piano-day${done ? ' done' : ''}" data-piano="${idx}">
+        <div class="num">Giorno ${idx + 1}</div>
+        <div class="content">
+          <div class="piano-time">
+            <span class="icon-wrap">${icon('sun', 14, 2)}</span>
+            <span class="lbl">Mattina</span>
+            <span class="txt">${day.mattina}</span>
+          </div>
+          <div class="piano-time">
+            <span class="icon-wrap">${icon('cloud-sun', 14, 2)}</span>
+            <span class="lbl">Pomeriggio</span>
+            <span class="txt">${day.pomeriggio}</span>
+          </div>
+          ${newResp.length ? `
+          <div class="piano-resp">
+            <span class="piano-resp-label">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Sei responsabile di:
+            </span>
+            ${prevResp.map(r => `<span class="piano-resp-item prev">${r}</span>`).join('')}
+            ${newResp.map(r => `<span class="piano-resp-item new"><strong>+ ${r}</strong></span>`).join('')}
+          </div>` : ''}
+        </div>
+        <button class="btn-check${done ? ' done' : ''}" onclick="togglePianoDay('${roleName}', ${idx})">
+          <span class="check-dot">${done ? icon('check', 9, 4) : ''}</span>${done ? 'Fatto' : 'Fatto?'}
+        </button>
+      </div>`;
+  }).join('');
+  updatePianoProgress(roleName);
+
+  /* obiettivi */
+  document.getElementById('obiettiviList').innerHTML = objs.map((o, idx) => {
+    const k = roleName + '||obj_' + idx;
+    const done = !!objProgress[k];
+    return `
+      <div class="obj-row${done ? ' done' : ''}">
+        <span class="obj-mod">Modulo ${o.modulo}</span>
+        <span class="obj-text">${o.obiettivo}</span>
+        <button class="btn-check${done ? ' done' : ''}" onclick="toggleObj('${roleName}', ${idx})">
+          <span class="check-dot">${done ? icon('check', 9, 4) : ''}</span>${done ? 'Raggiunto' : 'Raggiunto?'}
+        </button>
+      </div>`;
+  }).join('');
+  updateObjProgress(roleName);
+
+  switchPianoTab(activeTab);
+  document.getElementById('pianoModal').classList.add('open');
+}
+function ringHTML(pct, done, total, label, color, sub) {
+  const complete = pct === 100;
+  const stroke   = complete ? 'var(--success-deep)' : color;
+  const offset   = (100 - Math.min(pct, 100)).toFixed(2);
+  return `
+    <div class="ring-card">
+      <div class="ring-wrap">
+        <svg class="ring-svg" viewBox="0 0 36 36">
+          <circle class="ring-bg"   cx="18" cy="18" r="15.9155"/>
+          <circle class="ring-fill" cx="18" cy="18" r="15.9155"
+            stroke="${stroke}" stroke-dasharray="100" stroke-dashoffset="${offset}"/>
+        </svg>
+        <span class="ring-pct${complete ? ' complete' : ''}">${pct}%</span>
+      </div>
+      <div class="ring-label">${label}</div>
+      <div class="ring-sub">${sub || (done + ' / ' + total)}</div>
+    </div>`;
+}
+function switchPianoTab(tab) {
+  document.getElementById('panelGiorni').style.display    = tab === 'giorni'    ? '' : 'none';
+  document.getElementById('panelObiettivi').style.display = tab === 'obiettivi' ? '' : 'none';
+  document.getElementById('tabGiorni').classList.toggle('active',    tab === 'giorni');
+  document.getElementById('tabObiettivi').classList.toggle('active', tab === 'obiettivi');
+}
+function updatePianoProgress(roleName) {
+  const plan = PIANO_FORMATIVO[roleName] || [];
+  const done = plan.filter((_, i) => pianoProgress[roleName + '||day_' + i]).length;
+  const pct = plan.length ? Math.round(done / plan.length * 100) : 0;
+  document.getElementById('pianoFill').style.width = pct + '%';
+  document.getElementById('pianoText').textContent = `${done} / ${plan.length} giorni completati`;
+}
+function togglePianoDay(roleName, idx) {
+  const k = roleName + '||day_' + idx;
+  pianoProgress[k] = !pianoProgress[k];
+  save(PIANO_KEY, pianoProgress);
+  openPiano(roleName, 'giorni');
+  renderRoleDetail();
+  showToast(pianoProgress[k] ? 'Giorno completato' : 'Giorno rimosso');
+}
+
+function updateObjProgress(roleName) {
+  const list = OBIETTIVI[roleName] || [];
+  const done = list.filter((_, i) => objProgress[roleName + '||obj_' + i]).length;
+  const pct = list.length ? Math.round(done / list.length * 100) : 0;
+  document.getElementById('obiettiviFill').style.width = pct + '%';
+  document.getElementById('obiettiviText').textContent = `${done} / ${list.length} obiettivi raggiunti`;
+}
+function toggleObj(roleName, idx) {
+  const k = roleName + '||obj_' + idx;
+  objProgress[k] = !objProgress[k];
+  save(OBJ_KEY, objProgress);
+  openPiano(roleName, 'obiettivi');
+  renderRoleDetail();
+  showToast(objProgress[k] ? 'Obiettivo raggiunto!' : 'Obiettivo rimosso');
+}
+
+/* Toast */
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.innerHTML = `<span class="check-glyph">${icon('check', 11, 3.5)}</span>${msg}`;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* Modal close handlers */
+function bindCloseModal(modalId, closeBtnId) {
+  const modal = document.getElementById(modalId);
+  document.getElementById(closeBtnId).onclick = () => modal.classList.remove('open');
+  modal.onclick = (e) => { if (e.target === modal) modal.classList.remove('open'); };
+}
+bindCloseModal('uploadModal', 'uploadClose');
+bindCloseModal('pianoModal', 'pianoClose');
+
+/* Boot */
+renderHeader();
+renderRoles();
+</script>
+</body>
+</html>
