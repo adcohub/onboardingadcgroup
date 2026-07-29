@@ -1451,7 +1451,7 @@ function renderHeader() {
     </div>`;
 }
 function logout() {
-  fetch('/logout', { method: 'POST' }).finally(() => { window.location.href = '/login'; });
+  fetch('/api/logout', { method: 'POST' }).finally(() => { window.location.href = '/login.html'; });
 }
 function goHome() {
   activeRole = null;
