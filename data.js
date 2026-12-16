@@ -397,5 +397,20 @@
         ]
       }
     ]
+  },
+  {
+    "name": "ASO",
+    "uploadForm": "",
+    "modules": []
+  },
+  {
+    "name": "Odontoiatri",
+    "uploadForm": "",
+    "modules": []
+  },
+  {
+    "name": "Igienisti",
+    "uploadForm": "",
+    "modules": []
   }
 ];

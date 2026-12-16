@@ -297,7 +297,7 @@
 
     /* ===== Role grid ===== */
     .roles-grid {
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
       margin-bottom: 40px;
     }
     @media (max-width: 1100px) {
@@ -1174,6 +1174,9 @@ const ICONS = {
   'chevron-down':'<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
   sun:           '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>',
   'cloud-sun':   '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"/><path d="M5.22 5.22l1.42 1.42"/><path d="M20 12h2"/><path d="M15.97 5.97 17.39 4.55"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg>',
+  users:         '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  stethoscope:   '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>',
+  sparkles:      '<svg viewBox="0 0 24 24" width="ICONSIZE" height="ICONSIZE" fill="none" stroke="currentColor" stroke-width="ICONSW" stroke-linecap="round" stroke-linejoin="round"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></svg>',
 };
 function icon(name, size, sw) {
   const tpl = ICONS[name] || '';
@@ -1188,7 +1191,10 @@ const ROLE_ICONS = {
   "Centralino": "phone",
   "Check In": "log-in",
   "Check Out": "log-out",
-  "Finance / Amministrazione / Contabilità": "trending-up"
+  "Finance / Amministrazione / Contabilità": "trending-up",
+  "ASO": "users",
+  "Odontoiatri": "stethoscope",
+  "Igienisti": "sparkles"
 };
 const TYPE_CONFIG = {
   video:      { icon: "play",            label: "Video",     bg: "var(--tp-video-bg)",       fg: "var(--tp-video-fg)" },
@@ -1612,6 +1618,15 @@ function renderRoleDetail() {
           </div>` : ''}
       </div>`;
   });
+
+  if (!activeRole.modules.length) {
+    html += `
+      <div class="module" style="padding:36px 24px;text-align:center;color:var(--text-muted);">
+        <div style="margin-bottom:10px;">${icon('layers', 28, 1.75)}</div>
+        <h3 style="margin-bottom:6px;color:var(--text-primary);">Contenuti in preparazione</h3>
+        <p>I moduli di formazione per questa funzione saranno disponibili a breve.</p>
+      </div>`;
+  }
 
   html += `</div>`;
   content.innerHTML = html;
