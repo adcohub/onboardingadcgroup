@@ -401,16 +401,76 @@
   {
     "name": "ASO",
     "uploadForm": "",
-    "modules": []
+    "modules": [
+      {
+        "numero": "1",
+        "title": "Video - Benvenuto + presentazione ADC Group",
+        "items": [
+          { "type": "video", "label": "Video - Benvenuto + presentazione ADC Group", "url": "https://notebooklm.google.com/notebook/dc2758d8-3a14-48e2-992f-da1bd17f5faf/artifact/62e84840-6c9f-49dc-8ee8-0b1104c33624" },
+          { "type": "flashcards", "label": "Flashcards - ADC Group", "url": "https://notebooklm.google.com/notebook/dc2758d8-3a14-48e2-992f-da1bd17f5faf/artifact/7bf059ea-2e85-404f-831d-0a73caf3cf21" },
+          { "type": "quiz", "label": "Quiz 1 - ADC Group", "url": "https://notebooklm.google.com/notebook/dc2758d8-3a14-48e2-992f-da1bd17f5faf/artifact/7492a53c-0667-4796-ab59-5518426d7d2e" }
+        ]
+      },
+      {
+        "numero": "2",
+        "title": "Causatività ed Eccellenza + Policies e valore",
+        "items": [
+          { "type": "video", "label": "Video - Causatività ed Eccellenza", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/bfe726e0-474a-44d5-8b54-2eb4640f5590" },
+          { "type": "video", "label": "Video - Policies e valore", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/72ef128d-d05c-4ad9-aab9-83b0eff8df65" },
+          { "type": "flashcards", "label": "Flashcards - Causatività ed Eccellenza + Policies e valore", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/960e6cae-a433-417f-9bf2-3d6d78ecc5bf" },
+          { "type": "quiz", "label": "Quiz 2 - Causatività ed Eccellenza + Policies e valore", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/0f16cdee-3f7b-488f-bba4-d549bcc8bc99" }
+        ]
+      }
+    ]
   },
   {
     "name": "Odontoiatri",
     "uploadForm": "",
-    "modules": []
+    "modules": [
+      {
+        "numero": "1",
+        "title": "Video - Benvenuto + presentazione ADC Group",
+        "items": [
+          { "type": "video", "label": "Video - Benvenuto + presentazione ADC Group", "url": "https://notebooklm.google.com/notebook/dc2758d8-3a14-48e2-992f-da1bd17f5faf/artifact/62e84840-6c9f-49dc-8ee8-0b1104c33624" },
+          { "type": "flashcards", "label": "Flashcards - ADC Group", "url": "https://notebooklm.google.com/notebook/dc2758d8-3a14-48e2-992f-da1bd17f5faf/artifact/7bf059ea-2e85-404f-831d-0a73caf3cf21" },
+          { "type": "quiz", "label": "Quiz 1 - ADC Group", "url": "https://notebooklm.google.com/notebook/dc2758d8-3a14-48e2-992f-da1bd17f5faf/artifact/7492a53c-0667-4796-ab59-5518426d7d2e" }
+        ]
+      },
+      {
+        "numero": "2",
+        "title": "Causatività ed Eccellenza + Policies e valore",
+        "items": [
+          { "type": "video", "label": "Video - Causatività ed Eccellenza", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/bfe726e0-474a-44d5-8b54-2eb4640f5590" },
+          { "type": "video", "label": "Video - Policies e valore", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/72ef128d-d05c-4ad9-aab9-83b0eff8df65" },
+          { "type": "flashcards", "label": "Flashcards - Causatività ed Eccellenza + Policies e valore", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/960e6cae-a433-417f-9bf2-3d6d78ecc5bf" },
+          { "type": "quiz", "label": "Quiz 2 - Causatività ed Eccellenza + Policies e valore", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/0f16cdee-3f7b-488f-bba4-d549bcc8bc99" }
+        ]
+      }
+    ]
   },
   {
     "name": "Igienisti",
     "uploadForm": "",
-    "modules": []
+    "modules": [
+      {
+        "numero": "1",
+        "title": "Video - Benvenuto + presentazione ADC Group",
+        "items": [
+          { "type": "video", "label": "Video - Benvenuto + presentazione ADC Group", "url": "https://notebooklm.google.com/notebook/dc2758d8-3a14-48e2-992f-da1bd17f5faf/artifact/62e84840-6c9f-49dc-8ee8-0b1104c33624" },
+          { "type": "flashcards", "label": "Flashcards - ADC Group", "url": "https://notebooklm.google.com/notebook/dc2758d8-3a14-48e2-992f-da1bd17f5faf/artifact/7bf059ea-2e85-404f-831d-0a73caf3cf21" },
+          { "type": "quiz", "label": "Quiz 1 - ADC Group", "url": "https://notebooklm.google.com/notebook/dc2758d8-3a14-48e2-992f-da1bd17f5faf/artifact/7492a53c-0667-4796-ab59-5518426d7d2e" }
+        ]
+      },
+      {
+        "numero": "2",
+        "title": "Causatività ed Eccellenza + Policies e valore",
+        "items": [
+          { "type": "video", "label": "Video - Causatività ed Eccellenza", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/bfe726e0-474a-44d5-8b54-2eb4640f5590" },
+          { "type": "video", "label": "Video - Policies e valore", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/72ef128d-d05c-4ad9-aab9-83b0eff8df65" },
+          { "type": "flashcards", "label": "Flashcards - Causatività ed Eccellenza + Policies e valore", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/960e6cae-a433-417f-9bf2-3d6d78ecc5bf" },
+          { "type": "quiz", "label": "Quiz 2 - Causatività ed Eccellenza + Policies e valore", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/0f16cdee-3f7b-488f-bba4-d549bcc8bc99" }
+        ]
+      }
+    ]
   }
 ];
