@@ -484,6 +484,16 @@
           { "type": "flashcards", "label": "Flashcards - Causatività ed Eccellenza + Policies e valore", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/960e6cae-a433-417f-9bf2-3d6d78ecc5bf" },
           { "type": "quiz", "label": "Quiz 2 - Causatività ed Eccellenza + Policies e valore", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/0f16cdee-3f7b-488f-bba4-d549bcc8bc99" }
         ]
+      },
+      {
+        "numero": "3",
+        "title": "Manuale operativo",
+        "items": [
+          { "type": "doc", "label": "Manuale operativo", "url": "https://drive.google.com/file/d/1MtE7EN8zmIxSKZtmzLLg-0dI24wEYJsc/view?usp=sharing" },
+          { "type": "video", "label": "Video - Manuale operativo", "url": "https://drive.google.com/file/d/1yYDAjFCH-MurEz7KaP94f6stSmmHO-vX/view?usp=sharing" },
+          { "type": "flashcards", "label": "Flashcards - Procedure cliniche", "url": "https://notebooklm.google.com/notebook/ed7d0e74-479a-43aa-ab24-f976672f8d7b/artifact/e5545ade-3a42-4624-9be2-9e350eb89581" },
+          { "type": "quiz", "label": "Quiz 3 - Protocollo clinico", "url": "https://notebooklm.google.com/notebook/ed7d0e74-479a-43aa-ab24-f976672f8d7b/artifact/0779d06e-b4af-41b6-9a37-244d7ccd7377" }
+        ]
       }
     ]
   }
