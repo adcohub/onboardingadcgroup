@@ -420,6 +420,20 @@
           { "type": "flashcards", "label": "Flashcards - Causatività ed Eccellenza + Policies e valore", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/960e6cae-a433-417f-9bf2-3d6d78ecc5bf" },
           { "type": "quiz", "label": "Quiz 2 - Causatività ed Eccellenza + Policies e valore", "url": "https://notebooklm.google.com/notebook/16b9513a-3e6d-4ec9-8400-3bd6516d3fbf/artifact/0f16cdee-3f7b-488f-bba4-d549bcc8bc99" }
         ]
+      },
+      {
+        "numero": "3",
+        "title": "Mansionario ASO + Manuale operativo",
+        "items": [
+          { "type": "doc", "label": "Mansionario ASO", "url": "https://drive.google.com/file/d/1kphVlZRG3zGqqR2EwRFlYjizsFchjDLX/view?usp=sharing" },
+          { "type": "video", "label": "Video - Mansionario ASO: Dietro le quinte", "url": "https://notebooklm.google.com/notebook/ed7d0e74-479a-43aa-ab24-f976672f8d7b/artifact/6cf1a44e-995a-4faa-85cc-174d9c443482" },
+          { "type": "flashcards", "label": "Flashcards - Orisdent", "url": "https://notebooklm.google.com/notebook/ed7d0e74-479a-43aa-ab24-f976672f8d7b/artifact/bd32f932-0db3-4301-9896-0440151eb5cc" },
+          { "type": "quiz", "label": "Quiz 3 - Mansionario ASO", "url": "https://notebooklm.google.com/notebook/ed7d0e74-479a-43aa-ab24-f976672f8d7b/artifact/3f7942e0-a4c1-46f6-a9ba-30a2c2ad32d1" },
+          { "type": "doc", "label": "Manuale operativo", "url": "https://drive.google.com/file/d/1MtE7EN8zmIxSKZtmzLLg-0dI24wEYJsc/view?usp=sharing" },
+          { "type": "video", "label": "Video - Manuale operativo", "url": "https://drive.google.com/file/d/1yYDAjFCH-MurEz7KaP94f6stSmmHO-vX/view?usp=sharing" },
+          { "type": "flashcards", "label": "Flashcards - Procedure cliniche", "url": "https://notebooklm.google.com/notebook/ed7d0e74-479a-43aa-ab24-f976672f8d7b/artifact/e5545ade-3a42-4624-9be2-9e350eb89581" },
+          { "type": "quiz", "label": "Quiz 4 - Protocollo clinico", "url": "https://notebooklm.google.com/notebook/ed7d0e74-479a-43aa-ab24-f976672f8d7b/artifact/0779d06e-b4af-41b6-9a37-244d7ccd7377" }
+        ]
       }
     ]
   },
